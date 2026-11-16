@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout para tu tienda: Mercado Pago o Webpay | GoGoDevS</title>
-  <meta name="description" content="¿Qué checkout conviene para una tienda en Chile? Comparamos Mercado Pago Checkout Pro y Webpay Plus, lo integramos y lo probamos con una compra real.">
+  <title>Integrar Mercado Pago y WhatsApp en tu página web | GoGoDevS</title>
+  <meta name="description" content="Integramos Mercado Pago Checkout Pro en tu página web y lo probamos con una compra real antes de publicar. También WhatsApp y correo con tu dominio.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="GoGoDevS">
   <meta name="theme-color" content="#0A1428">
@@ -16,16 +16,16 @@
   <meta property="og:locale" content="es_CL">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GoGoDevS">
-  <meta property="og:title" content="Checkout para tu tienda en Chile: Mercado Pago o Webpay | GoGoDevS">
-  <meta property="og:description" content="Cómo elegir entre Mercado Pago Checkout Pro y Webpay Plus para tu tienda, y cómo lo integramos en tu sitio junto con WhatsApp y correo corporativo.">
+  <meta property="og:title" content="Integraciones para tu página web: Mercado Pago, WhatsApp y correo | GoGoDevS">
+  <meta property="og:description" content="Mercado Pago Checkout Pro cobrando en producción, pedidos en línea que se confirman por WhatsApp y correo con tu dominio en tu Gmail.">
   <meta property="og:url" content="https://www.gogodevs.cl/servicios/integraciones/">
   <meta property="og:image" content="https://www.gogodevs.cl/assets/img/og-image-og.jpg">
   <meta property="og:image:alt" content="Servicio de integraciones de GoGoDevS">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Checkout para tu tienda en Chile: Mercado Pago o Webpay | GoGoDevS">
-  <meta name="twitter:description" content="Cómo elegir entre Mercado Pago Checkout Pro y Webpay Plus para tu tienda, y cómo lo integramos en tu sitio junto con WhatsApp y correo corporativo.">
+  <meta name="twitter:title" content="Integraciones para tu página web: Mercado Pago, WhatsApp y correo | GoGoDevS">
+  <meta name="twitter:description" content="Mercado Pago Checkout Pro cobrando en producción, pedidos en línea que se confirman por WhatsApp y correo con tu dominio en tu Gmail.">
   <meta name="twitter:image" content="https://www.gogodevs.cl/assets/img/og-image-og.jpg">
   <meta name="twitter:image:alt" content="Servicio de integraciones de GoGoDevS">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
       "name": "¿Qué pasarelas de pago integran?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mercado Pago Checkout Pro y Webpay Plus (Transbank). Se elige según lo que ya tenga habilitado el negocio o lo que le convenga más por comisión y tiempo de implementación."
+        "text": "Mercado Pago Checkout Pro, que ya cobra en producción en la tienda de Medina4x4, y Webpay Plus (Transbank). Se elige según lo que ya tenga habilitado el negocio o lo que le convenga más por comisión y tiempo de implementación."
       }
     },
     {
@@ -84,7 +84,7 @@
       "name": "¿Pueden conectar el sitio con WhatsApp?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, de formas distintas según el caso: botón directo con mensaje precargado, formulario que llega a WhatsApp, o automatización más avanzada como respuesta automática cuando alguien comenta en Instagram."
+        "text": "Sí, de formas distintas según el caso: botón directo con mensaje precargado, formulario que llega a WhatsApp o pedido en línea que después se confirma por WhatsApp con el cliente."
       }
     },
     {
@@ -133,6 +133,7 @@
     @media (max-width: 640px) { .price-table th, .price-table td { padding: .6rem .7rem; font-size: .85rem; } }
     /* Enlaces dentro de un parrafo: sin esto se leen como texto y nadie los toca. */
     .section-heading p a { color: var(--gg-blue); text-decoration: underline; text-underline-offset: 3px; }
+    .services-grid .service-card p a { color: var(--gg-blue); text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -174,7 +175,7 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <span class="eyebrow">Integraciones</span>
-          <h1 id="page-title">Integraciones para tu sitio: checkout, WhatsApp y correo corporativo</h1>
+          <h1 id="page-title">Integraciones para tu página web: pagos, WhatsApp y correo con tu dominio</h1>
           <p class="hero__text">
             Conectamos tu sitio o sistema con pasarelas de pago reales, WhatsApp, correo corporativo y otras plataformas, para que la operación no dependa de copiar y pegar información a mano.
           </p>
@@ -189,11 +190,11 @@
             <p class="hero-card__label" id="page-panel-title">Integraciones que ya construimos</p>
             <div class="hero-card__item">
               <strong>Pagos reales</strong>
-              <span>Mercado Pago Checkout Pro cobrando con tarjeta en producción, y Webpay Plus como opción.</span>
+              <span>Mercado Pago Checkout Pro cobrando con tarjeta en producción en la tienda de Medina4x4.</span>
             </div>
             <div class="hero-card__item">
-              <strong>WhatsApp automatizado</strong>
-              <span>desde un botón simple hasta respuesta automática cuando alguien comenta en Instagram.</span>
+              <strong>Pedidos y WhatsApp</strong>
+              <span>botón con mensaje listo y pedidos en línea que se confirman por WhatsApp.</span>
             </div>
             <div class="hero-card__item">
               <strong>Correo corporativo</strong>
@@ -249,10 +250,9 @@
           <h2 id="ejemplos-title">Integraciones ya construidas y en producción</h2>
         </div>
         <div class="services-grid" data-cascada="0.07">
-          <article class="service-card"><div class="service-card__icon" aria-hidden="true">01</div><h3>Mercado Pago Checkout Pro</h3><p>Cobro con tarjeta sin que el cliente necesite cuenta de Mercado Pago, en producción real.</p></article>
-          <article class="service-card"><div class="service-card__icon" aria-hidden="true">02</div><h3>Webpay Plus</h3><p>Pago con tarjeta vía Transbank, integrado como opción de pago dentro del checkout.</p></article>
-          <article class="service-card"><div class="service-card__icon" aria-hidden="true">03</div><h3>WhatsApp + Instagram</h3><p>Desde un botón con mensaje precargado hasta un sistema que responde solo cuando alguien comenta un post.</p></article>
-          <article class="service-card"><div class="service-card__icon" aria-hidden="true">04</div><h3>Correo con tu dominio</h3><p>Lo que llega a tus casillas @tunegocio.cl te llega al Gmail que ya usas, y respondes con esa dirección. DNS, SPF y DKIM configurados; el dominio queda a tu nombre.</p></article>
+          <article class="service-card"><div class="service-card__icon" aria-hidden="true">01</div><h3>Mercado Pago Checkout Pro</h3><p>Cobro con tarjeta sin que el cliente necesite cuenta de Mercado Pago, en producción real en la tienda de <a href="/proyectos/medina4x4/">Medina4x4</a>.</p></article>
+          <article class="service-card"><div class="service-card__icon" aria-hidden="true">02</div><h3>Pedido en línea, confirmado por WhatsApp</h3><p>El carrito arma el pedido completo y la disponibilidad, el pago y el despacho se coordinan con el cliente por WhatsApp. Así funciona el catálogo de <a href="/proyectos/popi/">Popi</a>.</p></article>
+          <article class="service-card"><div class="service-card__icon" aria-hidden="true">03</div><h3>Correo con tu dominio</h3><p>Lo que llega a tus casillas @tunegocio.cl te llega al Gmail que ya usas, y respondes con esa dirección. DNS, SPF y DKIM configurados; el dominio queda a tu nombre. Así funciona el correo de <a href="/proyectos/voa-chile/">VOA Chile</a> en voachile.cl.</p></article>
         </div>
       </div>
     </section>
@@ -262,7 +262,7 @@
         <div class="section-heading">
           <span class="eyebrow">Checkout en Chile</span>
           <h2 id="checkout-title">¿Qué proveedor de checkout conviene para una tienda en Chile?</h2>
-          <p>Para cobrar con tarjeta en una tienda chilena, las dos opciones que integramos son Mercado Pago Checkout Pro y Webpay Plus de Transbank. Ninguna es mejor en todos los casos: conviene la que calce con lo que tu negocio ya tiene y con las condiciones que te ofrezca cada proveedor.</p>
+          <p>Para cobrar con tarjeta en una tienda chilena, las dos opciones que integramos son Mercado Pago Checkout Pro, que ya cobra en producción en la tienda de Medina4x4, y Webpay Plus de Transbank. Ninguna es mejor en todos los casos: conviene la que calce con lo que tu negocio ya tiene y con las condiciones que te ofrezca cada proveedor.</p>
         </div>
         <div style="overflow-x: auto;">
           <table class="price-table" aria-label="Comparación de checkout para tiendas en Chile">
@@ -318,7 +318,7 @@
           </article>
           <article class="service-card">
             <h3>Ecommerce</h3>
-            <p>Toda tienda que construimos incluye la integración de pago real desde el inicio.</p>
+            <p>Si además necesitas la tienda completa: catálogo, carrito, pedidos y un panel para administrarla.</p>
             <p><a class="button button--secondary button--small" href="/servicios/ecommerce/">Conocer ecommerce</a></p>
           </article>
           <article class="service-card">
@@ -347,7 +347,7 @@
           </details>
           <details class="faq-item">
             <summary>¿Qué pasarelas de pago integran?</summary>
-            <p>Mercado Pago Checkout Pro y Webpay Plus (Transbank). Se elige según lo que ya tenga habilitado el negocio o lo que le convenga más por comisión y tiempo de implementación.</p>
+            <p>Mercado Pago Checkout Pro, que ya cobra en producción en la tienda de Medina4x4, y Webpay Plus (Transbank). Se elige según lo que ya tenga habilitado el negocio o lo que le convenga más por comisión y tiempo de implementación.</p>
           </details>
           <details class="faq-item">
             <summary>¿Qué checkout sirve para cobrar suscripciones o planes mensuales en Chile?</summary>
@@ -355,7 +355,7 @@
           </details>
           <details class="faq-item">
             <summary>¿Pueden conectar el sitio con WhatsApp?</summary>
-            <p>Sí, de formas distintas según el caso: botón directo con mensaje precargado, formulario que llega a WhatsApp, o automatización más avanzada como respuesta automática cuando alguien comenta en Instagram.</p>
+            <p>Sí, de formas distintas según el caso: botón directo con mensaje precargado, formulario que llega a WhatsApp o pedido en línea que después se confirma por WhatsApp con el cliente.</p>
           </details>
           <details class="faq-item">
             <summary>¿Integran con sistemas que ya tenemos?</summary>

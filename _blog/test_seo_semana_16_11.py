@@ -192,6 +192,16 @@ class Integraciones(unittest.TestCase):
         self.assertIn(tarjeta.group(1), norm(leer("proyectos/popi/index.html")))
         self.assertNotIn("envía al whatsapp", self.visible.lower())
 
+    def test_hub_de_servicios_no_ofrece_la_automatizacion_de_instagram(self):
+        """La tarjeta de Integraciones en /servicios/ decia "WhatsApp automatizado,
+        incluso desde Instagram": lo mismo que se saco de la pagina."""
+        hub = leer("servicios/index.html")
+        i = hub.find("<h3>Integraciones</h3>")
+        self.assertGreater(i, 0)
+        tarjeta = norm(hub[i:hub.find("</article>", i)]).lower()
+        self.assertNotIn("instagram", tarjeta)
+        self.assertIn("whatsapp", tarjeta)
+
     def test_faq_jsonld_igual_al_visible(self):
         ld = faq_jsonld(self.t)
         vis = faq_visible(self.t)

@@ -17,7 +17,7 @@ La estrategia define las prioridades y el agente de ingeniería las implementa
 
 | ID | Título | Prioridad | Depende de | Estado |
 |---|---|---|---|---|
-| ENG-01 | Oferta de mantención coherente (sin hosting incluido) | P0 | Texto aprobado por Diego | Pendiente de decisión |
+| ENG-01 | Oferta de mantención coherente (sin hosting incluido) | P0 | Texto aprobado por Diego | Texto preparado en `seo/eng01-mantencion` (23-11), espera aprobación |
 | ENG-02 | Leads medidos de punta a punta | P0 | Autorización de Diego para un envío de prueba | Pendiente |
 | ENG-03 | Entidad: página "Sobre", Diego como Person y schema unificado | P1 | Contenido y foto de Diego | Pendiente de contenido |
 | ENG-04 | Plantilla de caso con datos y guarda de permiso | P1 | — | Listo para implementar |
@@ -30,7 +30,7 @@ La estrategia define las prioridades y el agente de ingeniería las implementa
 | ENG-11 | Higiene de URLs (/index.html, /links/, /herramientas/) | P3 | — | Listo |
 | ENG-12 | `lastmod` real en el sitemap | P3 | — | Listo |
 | ENG-13 | Detalles on-page y de accesibilidad | P3 | Después del 01-12 para las URLs en medición | Listo |
-| ENG-14 | Que el servicio se quede con "mantención web" | P1 | ENG-01 y medición del 16-11 | Bloqueado |
+| ENG-14 | Que el servicio se quede con "mantención web" | P1 | ENG-01 y medición del 16-11 | Preparado en `seo/eng01-mantencion` (23-11), espera aprobación |
 | ENG-15 | Core Web Vitals de campo hacia GA4 (opcional) | P3 | Decisión: suma una dependencia | Propuesto |
 | ENG-16 | Operación de despliegue FTPS (main → gogodevs.cl) | P0 | — | Cerrado el 20-11 (lo pendiente sigue en ENG-18) |
 | ENG-18 | Endurecimiento de producción (herramientas/, cuenta FTP restringida, environment, main protegido) | P0 (H1) / P1 | Autorización de Diego en cada paso | H1 publicado con este cambio (20-11); H2 a H7 propuestos |

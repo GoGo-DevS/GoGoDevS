@@ -85,4 +85,5 @@ Responsables: **D** = Diego · **E** = agente de ingeniería (`ENGINEERING_BACKL
 
 | Fecha | URL | Cambio | Motivo |
 |---|---|---|---|
-| — | — | — | — |
+| Pendiente (preparado el 23-11, sin publicar) | /servicios/mantencion-web/ | Title, H1, description y copia; FAQ "¿Quién paga el servidor y el dominio?" | ENG-01 y ENG-14 (rama `seo/eng01-mantencion`) |
+| Pendiente (preparado el 23-11, sin publicar) | /blog/que-incluye-la-mantencion-de-una-pagina-web/ | Title vuelve a "¿Qué incluye la mantención de una página web?"; el enlace "mantención web" pasa a la sección "¿Cuándo vale la pena pagarla?" | ENG-14 |

@@ -85,5 +85,9 @@ Responsables: **D** = Diego · **E** = agente de ingeniería (`ENGINEERING_BACKL
 
 | Fecha | URL | Cambio | Motivo |
 |---|---|---|---|
-| Pendiente (preparado el 23-11, sin publicar) | /servicios/mantencion-web/ | Title, H1, description y copia; FAQ "¿Quién paga el servidor y el dominio?" | ENG-01 y ENG-14 (rama `seo/eng01-mantencion`) |
-| Pendiente (preparado el 23-11, sin publicar) | /blog/que-incluye-la-mantencion-de-una-pagina-web/ | Title vuelve a "¿Qué incluye la mantención de una página web?"; el enlace "mantención web" pasa a la sección "¿Cuándo vale la pena pagarla?" | ENG-14 |
+| 28-11-2026 | /servicios/mantencion-web/ | Title, H1, description y copia; FAQ "¿Quién paga el servidor y el dominio?" | ENG-01 y ENG-14 (aprobado por Diego el 28-11: "haz todo tú, te autorizo") |
+| 28-11-2026 | /blog/que-incluye-la-mantencion-de-una-pagina-web/ | Title vuelve a "¿Qué incluye la mantención de una página web?"; el enlace "mantención web" pasa a la sección "¿Cuándo vale la pena pagarla?" | ENG-14 |
+| 28-11-2026 | /servicios/integraciones/ | Title "Integrar Mercado Pago y WhatsApp en tu página web"; solo integraciones con caso en las tarjetas; Webpay Plus "en producción en una tienda WooCommerce que mantenemos" en el FAQ y el párrafo de checkout | Tanda del 16-11 (GOGO-REC-06) |
+| 28-11-2026 | /blog/mercado-pago-o-webpay-tienda-online/ | Description para "alternativa a webpay" | Tanda del 16-11 |
+
+La medición del 01-12 lee datos hasta el ~28-11: estos cambios casi no la tocan. Se miden el 15-12.

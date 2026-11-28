@@ -152,10 +152,21 @@ class Integraciones(unittest.TestCase):
     def test_un_solo_h1(self):
         self.assertEqual(len(re.findall(r"<h1[\s>]", self.t)), 1)
 
+    def test_webpay_en_produccion_sin_nombrar_un_caso_sin_permiso(self):
+        """28-11-2026: Webpay Plus SI cobra en produccion desde el 21-10 en una tienda
+        WooCommerce que mantenemos (compra real validada). Se dice en el FAQ y en el
+        parrafo de checkout, sin nombrar a la tienda: no tiene pagina de caso (ENG-04,
+        guarda de permiso), por eso tampoco va en las tarjetas de ejemplos."""
+        frase = "Webpay Plus (Transbank), que cobra en producción desde octubre de 2026 en una tienda WooCommerce"
+        self.assertIn(frase, self.visible)
+        respuestas = json.dumps(faq_jsonld(self.t), ensure_ascii=False)
+        self.assertIn(frase, respuestas)
+        self.assertNotIn("vizo", (self.visible + respuestas).lower())
+
     def test_en_produccion_solo_lo_verificado(self):
-        """Lo que se presenta como construido y en produccion: sin Webpay (Medina lo
-        descarto, Popi no lo integro) ni respuesta automatica a comentarios de
-        Instagram (espera la revision de Meta)."""
+        """Lo que se presenta como construido y en produccion: sin Webpay (no tiene caso
+        publicado que mostrar; ver la prueba de arriba) ni respuesta automatica a
+        comentarios de Instagram (espera la revision de Meta)."""
         for nombre, bloque in (("hero", bloque_hero_card(self.t)), ("ejemplos", seccion(self.t, "ejemplos-title"))):
             self.assertTrue(bloque, nombre)
             texto = norm(bloque).lower()

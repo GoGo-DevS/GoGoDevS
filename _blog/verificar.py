@@ -197,6 +197,11 @@ def main():
     import sitio_comun
     errores.extend(sitio_comun.revisar())
 
+    # 3b'. lastmod real (ENG-12, 28-11-2026): si el <main> de una pagina cambio,
+    # su lastmod tiene que moverse. Lo actualiza sitio_comun.py --aplicar.
+    import lastmod
+    errores.extend(lastmod.revisar())
+
     # 3c. GoGoDevS Tree sin web (11-11-2026): cada /t/<negocio>/ sale de su JSON
     # en _tree/negocios/ y nadie lo edita a mano; van con noindex y fuera del
     # sitemap. Si alguien toca t/ directo o se olvida de regenerar, no se sube.

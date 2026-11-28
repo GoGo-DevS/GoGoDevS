@@ -244,7 +244,11 @@ def aplicar():
             cambiadas.append(rel)
     if escribir_hub():
         cambiadas.append(HUB + "/index.html")
-    print("Paginas cambiadas: %d" % len(cambiadas))
+    # ENG-12 (28-11-2026): lastmod = fecha del ultimo cambio del <main>, no del pie.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # tambien con python -I
+    import lastmod
+    fechadas = lastmod.aplicar()
+    print("Paginas cambiadas: %d | lastmod nuevo: %d" % (len(cambiadas), len(fechadas)))
     return cambiadas
 
 

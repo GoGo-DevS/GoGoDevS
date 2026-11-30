@@ -149,7 +149,10 @@ class Portada(unittest.TestCase):
         self.assertLess(os.path.getsize(os.path.join(RAIZ, "assets", "js", "portada-3d-vivo.js")), 700 * 1024)
         # sin tarjeta de video utilizable o si el worker falla, se sigue con los cuadros
         self.assertTrue("failIfMajorPerformanceCaveat" in self.js, "no se dibuja WebGL por software: seria peor que los cuadros")
-        self.assertTrue("function aCuadros()" in self.js and "obrero.onerror = aCuadros" in self.js)
+        self.assertTrue("function aCuadros()" in self.js, "falta el camino de vuelta a los cuadros")
+        self.assertRegex(self.js[self.js.index("obrero.onerror"):][:200], r"aCuadros\(\)", "si el worker no carga hay que volver a los cuadros")
+        # la medicion en el equipo real no corre en el sitio publicado: solo con ?diag o en el puerto del servidor local
+        self.assertTrue("var DIAG = /[?&]diag\\b/.test(window.location.search) || window.location.port === '8765';" in self.js)
         # la fuente del worker es la escena de docs/, que no se despliega pero tiene que estar en el repo
         for nombre in ("nucleo.js", "vivo.js", "escena.js", "package.json"):
             self.assertTrue(os.path.isfile(os.path.join(RAIZ, "docs", "portada-3d", nombre)), nombre)

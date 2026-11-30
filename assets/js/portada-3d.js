@@ -16,12 +16,17 @@
    - La pagina se ve completa antes de que esto cargue: el primer cuadro es un
      <img> del HTML (el LCP) y este archivo llega con defer.
    - Nada de esto compite con la carga. Despues del evento load, y con el
-     navegador libre, se BAJAN (sin ejecutar) GSAP y los primeros 16 cuadros.
-     GSAP se ejecuta y el resto de los cuadros se pide recien con el primer
-     gesto de la persona (tocar, rueda, tecla, scroll): quien no baja no
-     descarga 2,4 MB ni gasta CPU en una animacion que no va a ver. Medido con
-     Lighthouse movil: ejecutarlo al quedar libre dejaba una tarea de 54 a 64 ms
-     pegada al final de la carga.
+     navegador libre, se BAJAN GSAP (sin ejecutar) y los cuadros, de grueso a
+     fino. GSAP se ejecuta con el primer gesto de la persona (tocar, rueda,
+     tecla, scroll): ejecutarlo al quedar libre dejaba una tarea de 54 a 64 ms
+     pegada al final de la carga (Lighthouse movil).
+     Los cuadros NO esperan al gesto: asi se hizo primero, y en una red real
+     el primer recorrido salia a saltos porque faltaban cuadros. Solo en 3G se
+     baja la primera tanda y el resto con el gesto.
+   - El pintado se cuida tanto como la carga. Medido en un Chrome sin
+     aceleracion de video (pinta por software): cada capa a pantalla completa
+     cuesta. Por eso el lienzo es opaco, el poster se esconde cuando ya hay
+     cuadros y no hay velos de pantalla completa sobre la escena.
    - El alto de la seccion lo reserva el CSS (html.historia-viva): nada salta.
    - Con "menos movimiento" no hay scroll animado. Se ofrece un boton para
      verlo, y recien ahi se activa (decision de quien mira, no nuestra).
@@ -76,19 +81,26 @@
 
   /* ---------------- cuadros ---------------- */
   var forma, imagenes, estado, generacion = 0;
-  var objetivo = 0, dibujado = -1, restoPedido = false;
-  var cola = [], enVuelo = 0, MAXIMO = 4;
+  var objetivo = 0, exacto = 0, dibujado = '', restoPedido = false;
+  var cola = [], enVuelo = 0, MAXIMO = 6;
+  /* Tiempo real entre un pintado y el siguiente mientras se baja. Con el equipo holgado
+     (menos de 22 ms) se mezclan dos cuadros vecinos y el movimiento se ve continuo; si va
+     justo (un Chrome sin aceleracion de video pinta cada 45-55 ms) se dibuja uno por vez:
+     mezclar seria el doble de trabajo justo donde no sobra. */
+  var msMedio = 16, ultimoPintado = 0, reposo = 0;
 
   function preparar() {
     generacion++;
     forma = apaisado.matches ? 'e' : 'm';
-    if (!ctx) ctx = lienzo.getContext('2d');
+    /* Opaco: el navegador no tiene que mezclar el lienzo con lo que hay debajo. */
+    if (!ctx) ctx = lienzo.getContext('2d', { alpha: false });
     lienzo.width = forma === 'e' ? 1440 : 720;
     lienzo.height = forma === 'e' ? 810 : 1280;
     imagenes = new Array(N);
     estado = new Uint8Array(N);          // 0 sin pedir, 1 en camino, 2 lista, 3 fallo
-    cola = []; dibujado = -1;
+    cola = []; dibujado = '';
     lienzo.classList.remove('hay-cuadros');
+    escenario.classList.remove('con-cuadros');
   }
   function ruta(i) {
     return '/assets/img/portada-3d/' + forma + '/' + ('00' + i).slice(-3) + '.webp?v=' + VERSION;
@@ -133,6 +145,7 @@
     for (var i = desde; i <= hasta; i += paso) pedir(i);
     bombear();
   }
+  /* De grueso a fino: primero un cuadro de cada 8 en toda la historia, despues el resto. */
   function pedirResto() {
     if (restoPedido) return; restoPedido = true;
     tanda(8, 0, N - 1); tanda(4, 0, N - 1); tanda(2, 0, N - 1); tanda(1, 0, N - 1);
@@ -146,19 +159,50 @@
     }
     return -1;
   }
+  /* Los cuadros se dibujan desde su <img> ya decodificado (img.decode() al cargar). Se probo
+     tener los vecinos como ImageBitmap y fue PEOR: createImageBitmap desde un <img> trabaja en
+     el hilo principal (con CPU x4: 17-22 tareas largas por recorrido contra 1-5 sin el). */
   function dibujar() {
-    var k = masCercano(objetivo);
-    if (k < 0 || k === dibujado) return;
-    ctx.drawImage(imagenes[k], 0, 0, lienzo.width, lienzo.height);
-    if (dibujado < 0) lienzo.classList.add('hay-cuadros');
-    dibujado = k;
+    if (!ctx || !estado) return;
+    var w = lienzo.width, h = lienzo.height;
+    var base = Math.floor(exacto), parte = Math.round((exacto - base) * 16) / 16;
+    var mezclar = msMedio < 22 && parte > 0 && parte < 1 && base + 1 < N && estado[base] === 2 && estado[base + 1] === 2;
+    var k = -1, clave;
+    if (mezclar) clave = base + ':' + parte;
+    else { k = masCercano(objetivo); if (k < 0) return; clave = String(k); }
+    if (clave === dibujado) return;
+    if (mezclar) {
+      ctx.drawImage(imagenes[base], 0, 0, w, h);
+      ctx.globalAlpha = parte;
+      ctx.drawImage(imagenes[base + 1], 0, 0, w, h);
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.drawImage(imagenes[k], 0, 0, w, h);
+    }
+    if (!dibujado) { lienzo.classList.add('hay-cuadros'); escenario.classList.add('con-cuadros'); }
+    dibujado = clave;
+  }
+  /* Al quedarse quieta la persona no puede quedar una mezcla de dos cuadros en pantalla:
+     se termina de llegar al cuadro entero mas cercano, en unos pocos pasos. */
+  function asentar() {
+    var falta = objetivo - exacto;
+    if (Math.abs(falta) < 0.04) { exacto = objetivo; dibujar(); return; }
+    exacto += falta * 0.4;
+    dibujar();
+    reposo = window.requestAnimationFrame(asentar);
   }
 
   /* ---------------- avance ---------------- */
   var avance = { p: 0 };
   function alAvanzar() {
-    var p = avance.p;
-    objetivo = Math.round(p * (N - 1));
+    var p = avance.p, ahora = performance.now(), dt = ahora - ultimoPintado;
+    ultimoPintado = ahora;
+    if (dt > 4 && dt < 120) msMedio += (dt - msMedio) * 0.12;    // solo cuenta el movimiento seguido
+    exacto = p * (N - 1);
+    objetivo = Math.round(exacto);
+    window.cancelAnimationFrame(reposo);
+    window.clearTimeout(alAvanzar.espera);
+    alAvanzar.espera = window.setTimeout(asentar, 140);
     dibujar();
     capas.portada.classList.toggle('esta-fuera', p > 0.06);
     capas.casos.classList.toggle('esta-activa', p > 0.9);
@@ -182,7 +226,7 @@
         trigger: raiz,
         start: function () { return 'top ' + altoCabecera() + 'px'; },
         end: function () { return '+=' + Math.max(1, raiz.offsetHeight - escenario.offsetHeight); },
-        scrub: 0.5,
+        scrub: 0.25,
         invalidateOnRefresh: true
       }
     });
@@ -364,6 +408,8 @@
   function partir() {
     if (!estado) preparar();
     tanda(2, 0, 30);
+    var red = (navigator.connection || {}).effectiveType || '';
+    if (red !== '3g') pedirResto();
     bajarGsap().catch(function () {});
     /* Pagina recargada o abierta a media historia: no hay gesto que esperar. */
     if (window.scrollY > 2 || gesto) activar();

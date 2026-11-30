@@ -24,13 +24,16 @@ import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 30-11-2026: el CSS suma las reglas de la campana que se ve desde el primer cuadro.
-CSS_VERSION = "20261130-cls"
+# 30-11-2026: el CSS suma la historia 3D de la portada (y antes, ese mismo dia, las reglas de la
+# campana que se ve desde el primer cuadro). Si el CSS cambia y la version no, quien lo tenia
+# guardado sigue con el viejo: la portada nueva saldria sin sus estilos.
+CSS_VERSION = "20261130-3d"
 # Los scripts se versionan igual que el CSS: medicion.js iba SIN versión, y el
 # navegador que lo tenía guardado seguía midiendo sin pedir consentimiento.
 # 11-11-2026: medicion.js expone window.gtag con consentimiento (el tree_click
 # de /links/ y /t/ no salia) y respeta data-tree-cliente.
-JS_VERSION = {"medicion.js": "20261116-movil", "chat-widget.js": "20261116-movil"}
+# 30-11-2026: chat-widget.js espera a que pase la historia 3D antes de abrirse solo.
+JS_VERSION = {"medicion.js": "20261116-movil", "chat-widget.js": "20261130-3d"}
 
 # slug -> (marca, rubro). El rubro sale de la descripcion de cada caso, no se
 # inventa: si un caso no dice su rubro, dice lo que si es ("marca gastronomica").

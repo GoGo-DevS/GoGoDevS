@@ -3257,3 +3257,25 @@ html.historia-viva .historia__controles {
 .historia .historia__sonido,
 .historia .historia__saltar,
 .historia .caso3d__nombre { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; }
+
+/* ---------------------------------------------------------------------------
+   Pintado barato mientras la historia esta en pantalla (30-11-2026)
+   Medido en un Chrome que pinta por software (sin aceleracion de video): la
+   historia iba a 15 cuadros por segundo. Cada capa a pantalla completa cuesta,
+   asi que mientras el escenario esta a la vista:
+   - no se dibuja el brillo que sigue al cursor (mezcla toda la pantalla) ni la nieve
+   - el menu no desenfoca lo que tiene detras
+   - el poster se esconde cuando el lienzo ya tiene cuadros (quedaba pintandose debajo)
+   - el texto de cada fase lleva sombra en vez de un velo del tamano del escenario
+   --------------------------------------------------------------------------- */
+html.historia-en-pantalla .gg-glow,
+html.historia-en-pantalla .campana-nieve { display: none !important; }
+html.historia-en-pantalla .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,20,40,0.97); }
+html.historia-viva .historia__escenario.con-cuadros .historia__fondo { visibility: hidden; }
+html.historia-viva .historia__capa--fase::before { display: none; }
+html.historia-viva .historia__capa--fase .historia__titulo,
+html.historia-viva .historia__capa--fase .historia__texto { text-shadow: 0 1px 2px rgba(10,20,40,0.95), 0 0 18px rgba(10,20,40,0.9), 0 0 40px rgba(10,20,40,0.75); }
+html.historia-viva .historia__velo { top: calc(100vh - var(--header-h) - 8rem); height: 8rem; background: linear-gradient(180deg, rgba(10,20,40,0) 0%, rgba(10,20,40,0.9) 100%); }
+@supports (height: 100lvh) {
+  html.historia-viva .historia__velo { top: calc(100lvh - var(--header-h) - 8rem); height: 8rem; }
+}

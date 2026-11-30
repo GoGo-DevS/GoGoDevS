@@ -205,25 +205,69 @@
     reposo = window.requestAnimationFrame(asentar);
   }
 
+  /* ---------------- medicion en el equipo real ----------------
+     Con ?diag en la direccion (o cuando sirve la pagina el servidor local de revision, puerto 8765)
+     se muestra un recuadro con lo que esta pasando en ESTE equipo y se manda a /__diag. Existe porque
+     dos veces se arreglo "a ojo" algo que en el telefono real seguia mal: lo que no se mide en el
+     equipo de quien reclama, no se sabe. En el sitio publicado no corre (no hay puerto ni ?diag). */
+  var DIAG = /[?&]diag\b/.test(window.location.search) || window.location.port === '8765';
+  var diag = { motivo: '', tarjeta: '', obrero: null, avances: 0, cuadrosPagina: 0, huecoPeor: 0, ultimoAvance: 0, largas: 0 };
+  function iniciarDiag() {
+    var caja = document.createElement('pre');
+    caja.setAttribute('aria-hidden', 'true');
+    caja.style.cssText = 'position:fixed;left:4px;top:72px;z-index:99;margin:0;padding:4px 6px;max-width:92vw;white-space:pre-wrap;font:10px/1.25 monospace;color:#9effa0;background:rgba(0,0,0,.72);border-radius:4px;pointer-events:none';
+    document.body.appendChild(caja);
+    var ant = performance.now();
+    (function cuenta(t) { diag.cuadrosPagina++; ant = t; window.requestAnimationFrame(cuenta); })(ant);
+    try { new PerformanceObserver(function (l) { diag.largas += l.getEntries().length; }).observe({ type: 'longtask' }); } catch (e) { /* sin soporte */ }
+    var id = Math.random().toString(36).slice(2, 8), n = 0;
+    window.setInterval(function () {
+      var o = diag.obrero || {};
+      var datos = {
+        id: id, n: n++, modo: modo || 'sin decidir', motivo: diag.motivo, listo: vivoListo, gsap: !!window.gsap,
+        tarjeta: o.tarjeta || diag.tarjeta, p: +avance.p.toFixed(3),
+        pagina_cps: diag.cuadrosPagina, avances_ps: diag.avances, hueco_peor_ms: Math.round(diag.huecoPeor), largas: diag.largas,
+        obrero_cps: o.cuadros || 0, obrero_ms: +(o.msMedio || 0).toFixed(1), obrero_peor_ms: +(o.msPeor || 0).toFixed(1),
+        con_tarjeta_ms: +(o.msConTarjeta || 0).toFixed(1), armado: o.armado || null, lienzo: o.tam || [lienzo.width, lienzo.height],
+        raf_obrero: o.raf, perdido: o.perdido || 0, ms_medio_cuadros: +msMedio.toFixed(1),
+        dpr: window.devicePixelRatio, vista: [window.innerWidth, window.innerHeight], ua: navigator.userAgent
+      };
+      diag.cuadrosPagina = 0; diag.avances = 0; diag.huecoPeor = 0; diag.largas = 0; diag.obrero = null;
+      caja.textContent = 'modo ' + datos.modo + (datos.motivo ? ' (' + datos.motivo + ')' : '') + '\n' + (datos.tarjeta || 'tarjeta ?').slice(0, 60) +
+        '\npagina ' + datos.pagina_cps + ' c/s  avances ' + datos.avances_ps + '/s  hueco ' + datos.hueco_peor_ms + ' ms' +
+        '\nescena ' + datos.obrero_cps + ' c/s  ' + datos.obrero_ms + ' ms (peor ' + datos.obrero_peor_ms + ', con tarjeta ' + datos.con_tarjeta_ms + ')' +
+        '\nlienzo ' + datos.lienzo.join('x') + '  dpr ' + datos.dpr + '  p ' + datos.p;
+      try {
+        var cuerpo = JSON.stringify(datos);
+        if (navigator.sendBeacon) navigator.sendBeacon('/__diag', cuerpo);
+        else fetch('/__diag', { method: 'POST', body: cuerpo, keepalive: true }).catch(function () {});
+      } catch (e) { /* sin red: queda el recuadro */ }
+    }, 1000);
+  }
+
   /* ---------------- en vivo ----------------
      La escena se dibuja en un worker sobre un lienzo propio. Aca solo se decide si se
      puede, se le pasa el tamano y el avance, y se vuelve a los cuadros si algo falla. */
   var modo = '', obrero = null, lienzoVivo = null, vivoListo = false, vigia = 0, tamano = null;
 
   function puedeVivo() {
-    if (/[?&]cuadros\b/.test(window.location.search)) return false;      // para comparar los dos caminos a mano
-    if (!window.Worker || !window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
+    /* diag.motivo guarda POR QUE no se pudo: es lo primero que hay que saber cuando en un equipo va mal. */
+    if (/[?&]cuadros\b/.test(window.location.search)) { diag.motivo = 'forzado con ?cuadros'; return false; }   // para comparar los dos caminos a mano
+    if (!window.Worker) { diag.motivo = 'sin Worker'; return false; }
+    if (!window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) { diag.motivo = 'sin OffscreenCanvas'; return false; }
     try {
       /* failIfMajorPerformanceCaveat: si WebGL iria por software, no hay contexto. */
       var prueba = document.createElement('canvas');
       var gl = prueba.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || prueba.getContext('webgl', { failIfMajorPerformanceCaveat: true });
-      if (!gl) return false;
+      if (!gl) { diag.motivo = 'sin WebGL con tarjeta (aceleracion apagada o tarjeta en lista negra)'; return false; }
       var info = gl.getExtension('WEBGL_debug_renderer_info');
       var tarjeta = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      diag.tarjeta = tarjeta;
       var soltar = gl.getExtension('WEBGL_lose_context');
       if (soltar) soltar.loseContext();
-      return !/swiftshader|basic render|llvmpipe|software|warp/i.test(tarjeta);
-    } catch (e) { return false; }
+      if (/swiftshader|basic render|llvmpipe|software|warp/i.test(tarjeta)) { diag.motivo = 'WebGL por software'; return false; }
+      return true;
+    } catch (e) { diag.motivo = 'error al probar WebGL: ' + e; return false; }
   }
   function tamanoVivo() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -250,14 +294,15 @@
           lienzoVivo.classList.add('hay-cuadros');
           /* el poster se esconde cuando el lienzo ya termino de aparecer encima */
           window.setTimeout(function () { if (modo === 'vivo') escenario.classList.add('con-cuadros'); }, 450);
-        } else if (e.data.tipo === 'error') { aCuadros(); }
+        } else if (e.data.tipo === 'diag') { diag.obrero = e.data; }
+        else if (e.data.tipo === 'error') { diag.motivo = 'el worker fallo: ' + e.data.detalle; aCuadros(); }
       };
-      obrero.onerror = aCuadros;
+      obrero.onerror = function (e) { diag.motivo = 'el worker no cargo: ' + ((e && e.message) || ''); aCuadros(); };
       obrero.postMessage({
-        tipo: 'iniciar', lienzo: fuera, ancho: tamano.ancho, alto: tamano.alto,
+        tipo: 'iniciar', lienzo: fuera, ancho: tamano.ancho, alto: tamano.alto, diag: DIAG,
         logo: '/assets/img/portada-3d/logo-3d.webp?v=' + VERSION, fuente: '/assets/fonts/montserrat-latin.woff2'
       }, [fuera]);
-      vigia = window.setTimeout(function () { if (!vivoListo) aCuadros(); }, 12000);
+      vigia = window.setTimeout(function () { if (!vivoListo) { diag.motivo = 'el worker no estuvo listo en 12 s'; aCuadros(); } }, 12000);
       if (window.ResizeObserver) {
         var espera = 0;
         new ResizeObserver(function () {
@@ -271,7 +316,7 @@
           }, 160);
         }).observe(lienzoVivo);
       }
-    } catch (e) { aCuadros(); }
+    } catch (e) { diag.motivo = 'error al partir en vivo: ' + e; aCuadros(); }
   }
   /* Si la escena en vivo no parte o se cae, se sigue con los cuadros: la historia no se pierde. */
   function aCuadros() {
@@ -296,6 +341,11 @@
   var avance = { p: 0 };
   function alAvanzar() {
     var p = avance.p;
+    if (DIAG) {
+      var ya = performance.now();
+      if (diag.ultimoAvance && ya - diag.ultimoAvance < 400 && ya - diag.ultimoAvance > diag.huecoPeor) diag.huecoPeor = ya - diag.ultimoAvance;
+      diag.ultimoAvance = ya; diag.avances++;
+    }
     if (modo === 'vivo') {
       if (vivoListo) obrero.postMessage({ tipo: 'p', p: p });
     } else {
@@ -510,6 +560,7 @@
   /* ---------------- arranque: despues del load, cuando el navegador queda libre ---------------- */
   var gesto = false;
   function partir() {
+    if (DIAG) iniciarDiag();
     modo = puedeVivo() ? 'vivo' : 'cuadros';
     if (modo === 'vivo') iniciarVivo(); else partirCuadros();
     bajarGsap().catch(function () {});

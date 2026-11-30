@@ -12,8 +12,10 @@ Cache-Control.
 No se despliega: `docs/` esta excluido del mirror.
 """
 import gzip
+import json
 import os
 import sys
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -62,6 +64,26 @@ class Manejador(SimpleHTTPRequestHandler):
         self.wfile.write(datos)
 
     do_HEAD = do_GET
+
+    def do_POST(self):
+        """/__diag: lo que la portada mide en el equipo que la esta mirando (ver assets/js/portada-3d.js).
+        Queda en docs/portada-3d/salida/diag.jsonl, una linea por segundo y por equipo."""
+        largo = min(int(self.headers.get('Content-Length') or 0), 20000)
+        cuerpo = self.rfile.read(largo) if largo else b''
+        if self.path.split('?')[0] == '/__diag' and cuerpo:
+            destino = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'salida')
+            os.makedirs(destino, exist_ok=True)
+            try:
+                dato = json.loads(cuerpo.decode('utf-8', 'replace'))
+                dato['hora'] = time.strftime('%H:%M:%S')
+                dato['desde'] = self.client_address[0]
+                with open(os.path.join(destino, 'diag.jsonl'), 'a', encoding='utf-8') as f:
+                    f.write(json.dumps(dato, ensure_ascii=False) + '\n')
+            except ValueError:
+                pass
+        self.send_response(204)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
 
 
 if __name__ == '__main__':

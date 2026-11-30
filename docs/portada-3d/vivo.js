@@ -13,6 +13,9 @@ import { crearEscena } from './nucleo.js';
 import silueta from './fuentes/logo-silueta.json';
 
 let lienzo = null, logo = null, escena = null, ancho = 0, alto = 0, avance = 0, creando = false, pendiente = 0, otraVez = false;
+/* Medicion (solo si la pagina la pide): cuanto tarda cada cuadro de verdad en este equipo. */
+let medir = false;
+const med = { cuadros: 0, suma: 0, peor: 0, gpu: 0, nGpu: 0, armado: {}, perdido: 0 };
 const alCuadro = self.requestAnimationFrame ? (f) => self.requestAnimationFrame(f) : (f) => setTimeout(f, 0);
 const formaDe = (w, h) => (w / h >= 1 ? 'escritorio' : 'movil');
 
@@ -32,21 +35,42 @@ async function crear() {
         nuevoLienzo: (w, h) => new OffscreenCanvas(w, h),
       });
     } while (otraVez);
+    /* Precalentar: se pinta una vez cada fase antes de avisar "listo". Asi los sombreadores se
+       compilan y las texturas se suben ahora, y no a mitad del scroll (cada compilacion que cae
+       en medio del recorrido es un tiron de 100 a 300 ms en un celular). El lienzo aun no se ve. */
+    const t0 = performance.now();
+    for (const p of [0.2, 0.34, 0.5, 0.6, 0.76, 0.9, 1]) escena.pintar(p);
+    escena.renderer.getContext().finish();
+    med.armado.calentar = Math.round(performance.now() - t0);
     escena.pintar(avance);
   } finally { creando = false; }
 }
 
+function pintar() {
+  if (!medir) { escena.pintar(avance); return; }
+  const t0 = performance.now();
+  escena.pintar(avance);
+  const dt = performance.now() - t0;
+  med.cuadros++; med.suma += dt; if (dt > med.peor) med.peor = dt;
+  /* Uno de cada 15 cuadros se espera a la tarjeta: asi se sabe cuanto tarda ella, no solo el JS. */
+  if (med.cuadros % 15 === 0) {
+    escena.renderer.getContext().finish();
+    med.gpu += performance.now() - t0; med.nGpu++;
+  }
+}
+
 function pintarPronto() {
   if (pendiente) return;
-  pendiente = alCuadro(() => { pendiente = 0; if (escena && !creando) escena.pintar(avance); });
+  pendiente = alCuadro(() => { pendiente = 0; if (escena && !creando) pintar(); });
 }
 
 self.onmessage = async (e) => {
   const m = e.data;
   try {
     if (m.tipo === 'iniciar') {
-      lienzo = m.lienzo; ancho = m.ancho; alto = m.alto;
-      lienzo.addEventListener('webglcontextlost', () => avisarError('se perdio el contexto de video'));
+      lienzo = m.lienzo; ancho = m.ancho; alto = m.alto; medir = !!m.diag;
+      const tInicio = performance.now();
+      lienzo.addEventListener('webglcontextlost', () => { med.perdido++; avisarError('se perdio el contexto de video'); });
       /* La letra de los textos de la escena. Si no llega, se dibuja con la del sistema. */
       try {
         if (self.FontFace && self.fonts) {
@@ -57,8 +81,20 @@ self.onmessage = async (e) => {
       } catch (sinLetra) { /* sigue con la del sistema */ }
       const blob = await (await fetch(m.logo)).blob();
       logo = await createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none' });
+      med.armado.letraYLogo = Math.round(performance.now() - tInicio);
       await crear();
+      med.armado.total = Math.round(performance.now() - tInicio);
       self.postMessage({ tipo: 'listo' });
+      if (medir) {
+        let gl = null, tarjeta = '';
+        try { gl = escena.renderer.getContext(); const x = gl.getExtension('WEBGL_debug_renderer_info'); tarjeta = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : ''; } catch (e) { /* sin dato */ }
+        setInterval(() => {
+          self.postMessage({ tipo: 'diag', cuadros: med.cuadros, msMedio: med.cuadros ? med.suma / med.cuadros : 0, msPeor: med.peor,
+            msConTarjeta: med.nGpu ? med.gpu / med.nGpu : 0, armado: med.armado, perdido: med.perdido, tarjeta, tam: [ancho, alto],
+            forma: escena ? escena.forma : '', raf: !!self.requestAnimationFrame });
+          med.cuadros = 0; med.suma = 0; med.peor = 0; med.gpu = 0; med.nGpu = 0;
+        }, 1000);
+      }
     } else if (m.tipo === 'p') {
       avance = m.p;
       pintarPronto();
@@ -66,7 +102,7 @@ self.onmessage = async (e) => {
       const cambiaForma = formaDe(m.ancho, m.alto) !== formaDe(ancho, alto);
       ancho = m.ancho; alto = m.alto;
       if (cambiaForma || !escena) await crear();
-      else { escena.redimensionar(ancho, alto); escena.pintar(avance); }
+      else { escena.redimensionar(ancho, alto); pintar(); }
     }
   } catch (err) { avisarError(err); }
 };

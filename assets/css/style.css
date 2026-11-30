@@ -3327,3 +3327,24 @@ html.historia-viva .caso3d { will-change: transform; }
     background: radial-gradient(70% 130% at 82% 50%, rgba(10,20,40,0.92) 0%, rgba(10,20,40,0.7) 46%, rgba(10,20,40,0) 80%);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Tope de alto para pantallas altisimas (30-11-2026)
+   La historia mide en alturas de pantalla. Google captura las paginas con una
+   pantalla de mas de 12.000 px de alto: ahi la seccion llegaba a 63.000 px y
+   empujaba todo el resto de la portada hacia abajo. Con el tope queda en unos
+   11.000. A una persona no le cambia nada: el tope del escenario (2.400 px) esta
+   por encima de un monitor 4K y el del recorrido (9.000 px) tambien.
+   --------------------------------------------------------------------------- */
+html.historia-viva .historia { --historia-viaje: min(420vh, 9000px); --historia-alto-vivo: min(calc(100vh - var(--header-h)), 2400px); }
+html.historia-viva .historia__fondo,
+html.historia-viva .historia__lienzo { height: min(calc(100vh - var(--header-h)), 2400px); }
+html.historia-viva .historia__velo { top: calc(min(100vh - var(--header-h), 2400px) - 8rem); }
+@supports (height: 100svh) {
+  html.historia-viva .historia { --historia-viaje: min(420svh, 9000px); --historia-alto-vivo: min(calc(100svh - var(--header-h)), 2400px); }
+}
+@supports (height: 100lvh) {
+  html.historia-viva .historia__fondo,
+  html.historia-viva .historia__lienzo { height: min(calc(100lvh - var(--header-h)), 2400px); }
+  html.historia-viva .historia__velo { top: calc(min(100lvh - var(--header-h), 2400px) - 8rem); }
+}

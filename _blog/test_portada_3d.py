@@ -157,6 +157,17 @@ class Portada(unittest.TestCase):
         for nombre in ("nucleo.js", "vivo.js", "escena.js", "package.json"):
             self.assertTrue(os.path.isfile(os.path.join(RAIZ, "docs", "portada-3d", nombre)), nombre)
 
+    def test_un_robot_de_buscador_no_paga_la_historia(self):
+        # Un robot dibuja sin tarjeta de video (cae al respaldo con cuadros) y no hace gestos. Medido el 30-11-2026:
+        # pedia los 121 cuadros (2,4 MB por visita) y, con la pantalla de 12.140 px con que Google captura, la
+        # seccion media 63.000 px. El resto de los cuadros se pide solo con un gesto, y el alto tiene tope en px.
+        llamadas = [l.strip() for l in self.js.splitlines() if "pedirResto()" in l and "function pedirResto" not in l]
+        sueltas = [l for l in llamadas if not l.startswith("if (activado)")]
+        self.assertEqual(len(sueltas), 1, "pedirResto() sin gesto: %r" % sueltas)
+        self.assertIn(sueltas[0], self.js[self.js.index("function activar()"):][:700], "el resto de los cuadros solo se pide con un gesto")
+        self.assertRegex(self.css, r"--historia-viaje: min\(420svh, \d+px\)", "el recorrido necesita un tope en px")
+        self.assertRegex(self.css, r"--historia-alto-vivo: min\(calc\(100svh - var\(--header-h\)\), \d+px\)", "el escenario necesita un tope en px")
+
     def test_el_sonido_no_se_descarga_solo(self):
         self.assertNotRegex(self.home, r"\.mp3")
         self.assertNotIn("<audio", self.home)

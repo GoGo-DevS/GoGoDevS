@@ -33,9 +33,8 @@
      de grueso a fino) y se BAJA GSAP sin ejecutar. GSAP se ejecuta con el
      primer gesto de la persona (tocar, rueda, tecla, scroll): ejecutarlo al
      quedar libre dejaba una tarea de 54 a 64 ms pegada al final de la carga.
-     En el respaldo los cuadros NO esperan al gesto: asi se hizo primero, y en
-     una red real el primer recorrido salia a saltos porque faltaban cuadros.
-     Solo en 3G se baja la primera tanda y el resto con el gesto.
+     En el respaldo se bajan 16 cuadros al cargar y el resto con el primer
+     gesto: un robot de buscador (sin tarjeta de video ni gestos) pedia los 121.
    - El pintado se cuida tanto como la carga. Medido en un Chrome sin
      aceleracion de video (pinta por software): cada capa a pantalla completa
      cuesta. Por eso el lienzo es opaco, el poster se esconde cuando ya hay
@@ -333,9 +332,13 @@
   }
   function partirCuadros() {
     if (!estado) preparar();
+    /* Sin gesto se bajan solo los primeros 16 cuadros (unos 320 KB). El resto llega con el primer
+       gesto, de grueso a fino. Asi quien no baja no descarga 2,4 MB, y eso incluye a los robots de
+       los buscadores: dibujan sin tarjeta de video, caen a este respaldo y no hacen gestos. El costo
+       es que en una red lenta el primer recorrido parte con cuadros de menos; se acepta porque este
+       camino ya es solo el respaldo (lo normal es la escena en vivo, que no baja cuadros). */
     tanda(2, 0, 30);
-    var red = (navigator.connection || {}).effectiveType || '';
-    if (red !== '3g' || activado) pedirResto();
+    if (activado) pedirResto();
     if (activado) { exacto = avance.p * (N - 1); objetivo = Math.round(exacto); dibujar(); }
   }
 

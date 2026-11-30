@@ -258,14 +258,16 @@
     try {
       /* failIfMajorPerformanceCaveat: si WebGL iria por software, no hay contexto. */
       var prueba = document.createElement('canvas');
-      var gl = prueba.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || prueba.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+      /* ?vivo fuerza la escena en vivo aunque WebGL vaya por software: solo para medir si conviene. */
+      var forzar = /[?&]vivo/.test(window.location.search);
+      var gl = prueba.getContext('webgl2', { failIfMajorPerformanceCaveat: !forzar }) || prueba.getContext('webgl', { failIfMajorPerformanceCaveat: !forzar });
       if (!gl) { diag.motivo = 'sin WebGL con tarjeta (aceleracion apagada o tarjeta en lista negra)'; return false; }
       var info = gl.getExtension('WEBGL_debug_renderer_info');
       var tarjeta = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
       diag.tarjeta = tarjeta;
       var soltar = gl.getExtension('WEBGL_lose_context');
       if (soltar) soltar.loseContext();
-      if (/swiftshader|basic render|llvmpipe|software|warp/i.test(tarjeta)) { diag.motivo = 'WebGL por software'; return false; }
+      if (!forzar && /swiftshader|basic render|llvmpipe|software|warp/i.test(tarjeta)) { diag.motivo = 'WebGL por software'; return false; }
       return true;
     } catch (e) { diag.motivo = 'error al probar WebGL: ' + e; return false; }
   }

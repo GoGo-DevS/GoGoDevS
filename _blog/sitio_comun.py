@@ -24,7 +24,8 @@ import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS_VERSION = "20261116-movil"
+# 30-11-2026: el CSS suma las reglas de la campana que se ve desde el primer cuadro.
+CSS_VERSION = "20261130-cls"
 # Los scripts se versionan igual que el CSS: medicion.js iba SIN versión, y el
 # navegador que lo tenía guardado seguía midiendo sin pedir consentimiento.
 # 11-11-2026: medicion.js expone window.gtag con consentimiento (el tree_click
@@ -239,6 +240,7 @@ def aplicar():
                            lambda mm: "<title>%s| %s | GoGoDevS</title>" % (mm.group(1), rubro[0].upper() + rubro[1:]), n)
             if m:
                 n = _con_bloque_rubro(n, m.group(1))
+        n = con_campana_temprana(n)
         if n != t:
             _escribir(ruta, n)
             cambiadas.append(rel)
@@ -250,6 +252,49 @@ def aplicar():
     fechadas = lastmod.aplicar()
     print("Paginas cambiadas: %d | lastmod nuevo: %d" % (len(cambiadas), len(fechadas)))
     return cambiadas
+
+
+# ---------------------------------------------------------------------------
+# Campana sin salto de diseno (CLS), 30-11-2026
+# ---------------------------------------------------------------------------
+# Lighthouse midio CLS 0,917 en la portada: campana.js (con defer) mostraba la
+# franja y la seccion de Navidad DESPUES de pintar y empujaba todo el <main>.
+# La regla de seguridad sigue igual (todo nace [hidden]; sin JS o fuera de
+# fecha no se ve nada): este script en linea del <head> solo marca <html> con
+# la clase de la campana ANTES del primer cuadro, y style.css muestra los
+# bloques con esa clase. campana.js despues rellena el contador y la apaga si
+# vence con la pestana abierta. Las fechas se leen de campana.js: un solo lugar.
+CAMPANA_RE = re.compile(r"<!-- campana-temprano -->.*?<!-- /campana-temprano -->", re.S)
+
+
+def fechas_campana():
+    js = _leer(os.path.join(RAIZ, "assets", "js", "campana.js"))
+    def ventana(nombre):
+        m = re.search(r'%s:\s*\{\s*inicio:\s*"([^"]+)",\s*fin:\s*"([^"]+)"' % nombre, js)
+        return (m.group(1), m.group(2)) if m else None
+    tema = re.search(r'tema:\s*"([^"]+)"', js)
+    return ventana("decoracion"), ventana("oferta"), tema.group(1) if tema else ""
+
+
+def campana_temprana_html():
+    deco, oferta, tema = fechas_campana()
+    if not oferta:
+        return ""
+    partes = ["var d=new Date(),h=document.documentElement;"]
+    if deco and tema:
+        partes.append('if(d>=new Date("%s")&&d<=new Date("%s"))h.classList.add("%s");' % (deco[0], deco[1], tema))
+    partes.append('if(d>=new Date("%s")&&d<=new Date("%s"))h.classList.add("campana-activa");' % oferta)
+    return "<!-- campana-temprano --><script>(function(){%s})();</script><!-- /campana-temprano -->" % "".join(partes)
+
+
+def con_campana_temprana(texto):
+    """Pone (o actualiza) el script en linea en las paginas que cargan campana.js."""
+    if "campana.js" not in texto or "</head>" not in texto:
+        return CAMPANA_RE.sub("", texto)
+    bloque = campana_temprana_html()
+    if CAMPANA_RE.search(texto):
+        return CAMPANA_RE.sub(lambda m: bloque, texto, count=1)
+    return texto.replace("</head>", bloque + "</head>", 1) if bloque else texto
 
 
 # (?:\r?\n)? y no \n?: en Windows el repo sale con CRLF y el \n? dejaba el \r,

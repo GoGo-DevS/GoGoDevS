@@ -2632,6 +2632,18 @@ tr[data-campana] td { background: rgba(255, 182, 39, .06); }
 [data-campana][hidden],
 [data-campana-normal][hidden] { display: none !important; }
 
+/* Sin salto de diseno (30-11-2026, CLS 0,917 medido con Lighthouse): el script en
+   linea del <head> (lo pone _blog/sitio_comun.py --aplicar, con las fechas de
+   campana.js) marca <html> con .campana-activa ANTES de pintar, y estas reglas
+   muestran los bloques desde el primer cuadro. Sin JS o fuera de fecha no hay
+   clase y el contrato de arriba sigue mandando: no se ve nada. */
+html.campana-activa [data-campana][hidden] { display: inline !important; }
+html.campana-activa section[data-campana][hidden],
+html.campana-activa div[data-campana][hidden] { display: block !important; }
+html.campana-activa .campana-barra[data-campana][hidden] { display: flex !important; }
+html.campana-activa .campana-sello[data-campana][hidden] { display: inline-block !important; }
+html.campana-activa [data-campana-normal] { display: none !important; }
+
 /* Los contenedores que reciben estos bloques ya pintan sus <span>: por ejemplo
    `.hero-card__item span` (0,1,1) le ganaba a `.campana-sello` (0,1,0) y la
    palabra CYBER salia gris claro sobre dorado, ilegible. Se ve MIRANDO la

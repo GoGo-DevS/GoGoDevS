@@ -215,7 +215,7 @@
   function iniciarDiag() {
     var caja = document.createElement('pre');
     caja.setAttribute('aria-hidden', 'true');
-    caja.style.cssText = 'position:fixed;left:4px;top:72px;z-index:99;margin:0;padding:4px 6px;max-width:92vw;white-space:pre-wrap;font:10px/1.25 monospace;color:#9effa0;background:rgba(0,0,0,.72);border-radius:4px;pointer-events:none';
+    caja.style.cssText = 'position:fixed;left:4px;bottom:52px;z-index:99;margin:0;padding:4px 6px;max-width:92vw;white-space:pre-wrap;font:10px/1.25 monospace;color:#9effa0;background:rgba(0,0,0,.72);border-radius:4px;pointer-events:none';
     document.body.appendChild(caja);
     var ant = performance.now();
     (function cuenta(t) { diag.cuadrosPagina++; ant = t; window.requestAnimationFrame(cuenta); })(ant);
@@ -392,22 +392,23 @@
     tl.to(capas.portada, { opacity: 0, duration: 0.04 }, FASES.portadaSale);
     tl.to(cajaPortada, { y: -46, duration: 0.04, ease: 'power1.in' }, FASES.portadaSale);
 
-    /* cada fase: el texto entra frenando y sale antes de que cambie la escena */
+    /* cada fase: el texto entra frenando y sale antes de que cambie la escena.
+       OJO: se anima SOLO la caja del texto, que tiene capa propia (will-change en el CSS), y solo
+       opacidad y desplazamiento. Animar la opacidad de la capa entera, sin capa propia, hacia que el
+       navegador repintara el escenario completo en cada paso: en un telefono la pagina caia de 60 a
+       10-33 cuadros por segundo justo en estos tramos, y la escena se quedaba sin avances. */
     ['fase-1', 'fase-2', 'fase-3'].forEach(function (nombre, n) {
-      var capa = capas[nombre];
-      var caja = capa.querySelector('.historia__caja');
+      var caja = capas[nombre].querySelector('.historia__caja');
       var tiempos = [FASES.fase1, FASES.fase2, FASES.fase3][n];
-      tl.fromTo(capa, { opacity: 0 }, { opacity: 1, duration: 0.03 }, tiempos[0]);
-      tl.fromTo(caja, { y: 30 }, { y: 0, duration: 0.045, ease: 'power2.out' }, tiempos[0]);
-      tl.to(capa, { opacity: 0, duration: 0.03 }, tiempos[1]);
-      tl.to(caja, { y: -22, duration: 0.03, ease: 'power1.in' }, tiempos[1]);
+      tl.fromTo(caja, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, tiempos[0]);
+      tl.to(caja, { opacity: 0, y: -22, duration: 0.03, ease: 'power1.in' }, tiempos[1]);
     });
 
-    /* casos: el titulo y despues cada tarjeta, una tras otra */
-    var titulo = capas.casos.querySelector('.historia__titulo');
+    /* casos: aparece la caja (con su velo) y las tarjetas suben una tras otra */
+    var cajaCasos = capas.casos.querySelector('.historia__caja');
     var tarjetas = capas.casos.querySelectorAll('.caso3d');
-    tl.fromTo(titulo, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out' }, FASES.casos);
-    tl.fromTo(tarjetas, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out', stagger: 0.008 }, FASES.casos + 0.008);
+    tl.fromTo(cajaCasos, { opacity: 0 }, { opacity: 1, duration: 0.025 }, FASES.casos);
+    tl.fromTo(tarjetas, { y: 34 }, { y: 0, duration: 0.03, ease: 'power2.out', stagger: 0.008 }, FASES.casos + 0.004);
 
     /* Si alguien llega a una tarjeta con el teclado, se le lleva al final de la historia. */
     capas.casos.addEventListener('focusin', function () {
@@ -561,6 +562,12 @@
   var gesto = false;
   function partir() {
     if (DIAG) iniciarDiag();
+    /* Las tarjetas del final se arman ahora, con la pagina ya cargada y el navegador libre: sus
+       imagenes se bajan y decodifican aca y no en el momento en que aparecen. */
+    capas.casos.classList.add('esta-lista');
+    Array.prototype.forEach.call(capas.casos.querySelectorAll('img'), function (img) {
+      if (img.decode) img.decode().catch(function () {});
+    });
     modo = puedeVivo() ? 'vivo' : 'cuadros';
     if (modo === 'vivo') iniciarVivo(); else partirCuadros();
     bajarGsap().catch(function () {});

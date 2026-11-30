@@ -3282,3 +3282,48 @@ html.historia-viva .historia__velo { top: calc(100vh - var(--header-h) - 8rem); 
 @supports (height: 100lvh) {
   html.historia-viva .historia__velo { top: calc(100lvh - var(--header-h) - 8rem); height: 8rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   Textos de la historia con capa propia (30-11-2026, medido en un telefono real)
+   La escena en vivo se dibujaba en 3,5 ms, pero la pagina caia de 60 a 10-33
+   cuadros por segundo cada vez que entraba o salia un texto: se animaba la
+   opacidad de un elemento sin capa propia y el navegador repintaba el escenario
+   entero en cada paso (a dpr 3,25 son casi 3 millones de pixeles, con sombras
+   difuminadas). Ahora:
+   - se anima solo la caja del texto, con will-change: tiene su capa y moverla o
+     desvanecerla no repinta nada
+   - el velo que da contraste va DENTRO de esa caja (se pinta una vez, con ella)
+   - la sombra del texto es chica (la difuminada de 40 px era lo mas caro)
+   - las tarjetas del final existen desde que la pagina cargo, no aparecen de golpe
+   --------------------------------------------------------------------------- */
+html.historia-viva .historia__capa--fase { opacity: 1; }
+html.historia-viva .historia__capa--portada { will-change: opacity; }
+html.historia-viva .historia__capa--portada .historia__caja { will-change: transform; }
+html.historia-viva .historia__capa--fase .historia__caja {
+  opacity: 0; will-change: transform, opacity;
+  width: 100%; max-width: none; margin: 0; padding: 1.1rem 1rem 2.4rem;
+  background: linear-gradient(180deg, rgba(10,20,40,0.94) 0%, rgba(10,20,40,0.72) 60%, rgba(10,20,40,0) 100%);
+}
+html.historia-viva .historia__capa--fase .historia__titulo,
+html.historia-viva .historia__capa--fase .historia__texto,
+html.historia-viva .historia__capa--casos .historia__titulo { text-shadow: 0 1px 3px rgba(10,20,40,0.85); }
+html.historia-viva .historia__capa--casos { display: none; }
+html.historia-viva .historia__capa--casos.esta-lista { display: flex; }
+html.historia-viva .historia__capa--casos.esta-activa { pointer-events: auto; }
+html.historia-viva .historia__capa--casos::before { display: none; }
+html.historia-viva .historia__capa--casos .historia__caja {
+  opacity: 0; will-change: opacity;
+  width: 100%; max-width: none; margin: 0; padding: 2.6rem 1rem 3.4rem;
+  background: linear-gradient(180deg, rgba(10,20,40,0) 0%, rgba(10,20,40,0.9) 3rem, rgba(10,20,40,0.96) 100%);
+}
+html.historia-viva .caso3d { will-change: transform; }
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  html.historia-viva .historia__capa--fase .historia__caja {
+    padding: 3rem max(1rem, calc((100% - var(--container)) / 2));
+    background: radial-gradient(62% 130% at 14% 50%, rgba(10,20,40,0.86) 0%, rgba(10,20,40,0.6) 45%, rgba(10,20,40,0) 78%);
+  }
+  html.historia-viva .historia__capa--casos .historia__caja {
+    padding: 2.5rem calc(max(1rem, (100% - var(--container)) / 2) + 5.5rem) 2.5rem 1rem;
+    background: radial-gradient(70% 130% at 82% 50%, rgba(10,20,40,0.92) 0%, rgba(10,20,40,0.7) 46%, rgba(10,20,40,0) 80%);
+  }
+}

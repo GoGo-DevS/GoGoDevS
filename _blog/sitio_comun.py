@@ -59,6 +59,7 @@ SERVICIOS = [
     ("automatizacion-de-procesos", "Automatización de procesos"),
     ("integraciones", "Integraciones de pago"),
     ("mantencion-web", "Mantención web"),
+    ("webs-con-animacion-3d", "Webs con animación 3D"),
     ("link-en-bio", "Link en bio (Tree)"),
     ("seo-tecnico", "SEO técnico"),
     ("consultoria", "Consultoría / auditoría"),

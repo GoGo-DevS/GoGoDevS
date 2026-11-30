@@ -1,7 +1,7 @@
 {
  "https://www.gogodevs.cl/": {
-  "fecha": "2026-11-20",
-  "huella": "2a53dbbccbbe5c4d"
+  "fecha": "2026-11-30",
+  "huella": "6158c5a4293edc99"
  },
  "https://www.gogodevs.cl/contacto/": {
   "fecha": "2026-11-01",
@@ -108,8 +108,8 @@
   "huella": "436b31c021a9ed92"
  },
  "https://www.gogodevs.cl/servicios/": {
-  "fecha": "2026-11-28",
-  "huella": "2b21f9d678d57e62"
+  "fecha": "2026-11-30",
+  "huella": "a60241c772f6bb56"
  },
  "https://www.gogodevs.cl/servicios/apps-a-medida/": {
   "fecha": "2026-09-11",
@@ -150,6 +150,10 @@
  "https://www.gogodevs.cl/servicios/sistemas-a-medida/": {
   "fecha": "2026-11-04",
   "huella": "cf4903f09392aac7"
+ },
+ "https://www.gogodevs.cl/servicios/webs-con-animacion-3d/": {
+  "fecha": "2026-11-30",
+  "huella": "c3c28b568d1c98a4"
  },
  "https://www.gogodevs.cl/sobre-gogodevs/": {
   "fecha": "2026-09-01",

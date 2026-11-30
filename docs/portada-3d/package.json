@@ -1,0 +1,9 @@
+{
+  "name": "portada-3d-gogodevs",
+  "private": true,
+  "description": "Escena 3D que genera los cuadros de la portada de gogodevs.cl. No se despliega (docs/ esta excluido del mirror).",
+  "dependencies": {
+    "gsap": "3.13.0",
+    "three": "0.170.0"
+  }
+}

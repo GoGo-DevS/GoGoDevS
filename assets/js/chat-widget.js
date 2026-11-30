@@ -268,8 +268,16 @@
       if (sessionStorage.getItem('gg_chat_autoabierto')) return;
     } catch (e) { return; }   // sin sessionStorage no hay memoria: mejor no abrir
 
-    setTimeout(function () {
+    setTimeout(function intentarAbrir() {
       if (panel.classList.contains('gg-open')) return;
+      // 30-11-2026: la portada tiene una historia 3D que ocupa la pantalla, y el panel
+      // se abria justo encima del telefono de la escena. Mientras la historia esta en
+      // pantalla no se abre; lo intenta de nuevo cuando la persona ya la paso
+      // (assets/js/portada-3d.js avisa con el evento gg:historia-fuera).
+      if (document.documentElement.classList.contains('historia-en-pantalla')) {
+        document.addEventListener('gg:historia-fuera', function () { setTimeout(intentarAbrir, 1500); }, { once: true });
+        return;
+      }
       // Con el aviso de cookies en pantalla no se abre: una cosa a la vez. No
       // se marca como abierto, asi que lo intenta de nuevo en la proxima pagina.
       if (document.querySelector('.gg-consent')) return;

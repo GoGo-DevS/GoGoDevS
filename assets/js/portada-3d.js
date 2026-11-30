@@ -1,0 +1,387 @@
+/* ===========================================================================
+   Portada 3D de gogodevs.cl: la historia que avanza con el scroll (30-11-2026)
+   ===========================================================================
+
+   QUE HACE
+   La portada cuenta en tres fases como una web rota vuelve a traer clientes.
+   Son 121 cuadros webp por forma (celular / apaisado), dibujados en un <canvas>
+   segun cuanto se ha bajado. Los cuadros salen de docs/portada-3d/ (escena.js +
+   renderizar.py); ahi estan los tiempos de cada fase, que aca se repiten en FASES.
+
+   POR QUE CUADROS Y NO UN <video>
+   Mover video.currentTime con el scroll se traba en celulares: el decodificador
+   solo salta bien a cuadros clave. Con imagenes, cada posicion es un drawImage.
+
+   LO QUE NO SE NEGOCIA
+   - La pagina se ve completa antes de que esto cargue: el primer cuadro es un
+     <img> del HTML (el LCP) y este archivo llega con defer.
+   - Nada de esto compite con la carga. Despues del evento load, y con el
+     navegador libre, se BAJAN (sin ejecutar) GSAP y los primeros 16 cuadros.
+     GSAP se ejecuta y el resto de los cuadros se pide recien con el primer
+     gesto de la persona (tocar, rueda, tecla, scroll): quien no baja no
+     descarga 2,4 MB ni gasta CPU en una animacion que no va a ver. Medido con
+     Lighthouse movil: ejecutarlo al quedar libre dejaba una tarea de 54 a 64 ms
+     pegada al final de la carga.
+   - El alto de la seccion lo reserva el CSS (html.historia-viva): nada salta.
+   - Con "menos movimiento" no hay scroll animado. Se ofrece un boton para
+     verlo, y recien ahi se activa (decision de quien mira, no nuestra).
+   - El sonido no existe hasta que alguien aprieta "Activar sonido": ni se
+     descarga.
+   =========================================================================== */
+(function () {
+  'use strict';
+
+  var raiz = document.querySelector('[data-historia]');
+  if (!raiz) return;
+  var html = document.documentElement;
+  var VERSION = '20261130-3d';
+  var menos = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Version quieta: lo unico que se ofrece es verla animada, si la persona quiere. */
+  if (!html.classList.contains('historia-viva')) {
+    var activar = raiz.querySelector('[data-historia-activar]');
+    var conexion = navigator.connection || {};
+    if (activar && menos.matches && !conexion.saveData) {
+      activar.hidden = false;
+      activar.addEventListener('click', function () {
+        try { sessionStorage.setItem('gg_historia', 'si'); } catch (e) { return; }
+        window.scrollTo(0, 0);
+        window.location.reload();
+      });
+    }
+    return;
+  }
+
+  /* Navegador sin fetch ni Promise (muy viejo): se queda con la version quieta. */
+  if (!window.fetch || !window.Promise) { html.classList.remove('historia-viva'); return; }
+
+  var escenario = raiz.querySelector('.historia__escenario');
+  var lienzo = raiz.querySelector('.historia__lienzo');
+  var ctx = null;                      // el lienzo no se toca hasta despues del load
+  var N = parseInt(raiz.getAttribute('data-cuadros'), 10) || 121;
+  var apaisado = window.matchMedia('(min-aspect-ratio: 1/1)');
+  var capas = {};
+  Array.prototype.forEach.call(raiz.querySelectorAll('[data-capa]'), function (c) {
+    capas[c.getAttribute('data-capa')] = c;
+  });
+
+  /* Los mismos tiempos que TIEMPOS en docs/portada-3d/escena.js. */
+  var FASES = {
+    portadaSale: 0.035,
+    fase1: [0.085, 0.325],
+    fase2: [0.375, 0.635],
+    fase3: [0.685, 0.895],
+    casos: 0.935
+  };
+
+  /* ---------------- cuadros ---------------- */
+  var forma, imagenes, estado, generacion = 0;
+  var objetivo = 0, dibujado = -1, restoPedido = false;
+  var cola = [], enVuelo = 0, MAXIMO = 4;
+
+  function preparar() {
+    generacion++;
+    forma = apaisado.matches ? 'e' : 'm';
+    if (!ctx) ctx = lienzo.getContext('2d');
+    lienzo.width = forma === 'e' ? 1440 : 720;
+    lienzo.height = forma === 'e' ? 810 : 1280;
+    imagenes = new Array(N);
+    estado = new Uint8Array(N);          // 0 sin pedir, 1 en camino, 2 lista, 3 fallo
+    cola = []; dibujado = -1;
+    lienzo.classList.remove('hay-cuadros');
+  }
+  function ruta(i) {
+    return '/assets/img/portada-3d/' + forma + '/' + ('00' + i).slice(-3) + '.webp?v=' + VERSION;
+  }
+  function pedir(i) {
+    if (i < 0 || i >= N || estado[i]) return;
+    estado[i] = 1; cola.push(i);
+  }
+  function bombear() {
+    while (enVuelo < MAXIMO && cola.length) {
+      /* primero lo mas cercano a donde esta mirando la persona */
+      var mejor = 0, distancia = Infinity;
+      for (var k = 0; k < cola.length; k++) {
+        var d = Math.abs(cola[k] - objetivo);
+        if (d < distancia) { distancia = d; mejor = k; }
+      }
+      cargar(cola.splice(mejor, 1)[0], generacion);
+    }
+  }
+  function cargar(i, gen) {
+    enVuelo++;
+    var img = new Image();
+    img.decoding = 'async';
+    var terminado = false;
+    function fin(ok) {
+      if (terminado) return; terminado = true;
+      enVuelo--;
+      if (gen === generacion) {
+        if (ok) { imagenes[i] = img; estado[i] = 2; dibujar(); }
+        else { estado[i] = 3; }
+      }
+      bombear();
+    }
+    img.onload = function () {
+      if (img.decode) img.decode().then(function () { fin(true); }, function () { fin(true); });
+      else fin(true);
+    };
+    img.onerror = function () { fin(false); };
+    img.src = ruta(i);
+  }
+  function tanda(paso, desde, hasta) {
+    for (var i = desde; i <= hasta; i += paso) pedir(i);
+    bombear();
+  }
+  function pedirResto() {
+    if (restoPedido) return; restoPedido = true;
+    tanda(8, 0, N - 1); tanda(4, 0, N - 1); tanda(2, 0, N - 1); tanda(1, 0, N - 1);
+  }
+  /* El cuadro listo mas cercano al que toca: asi nunca queda en blanco mientras carga. */
+  function masCercano(i) {
+    if (estado[i] === 2) return i;
+    for (var d = 1; d < N; d++) {
+      if (i - d >= 0 && estado[i - d] === 2) return i - d;
+      if (i + d < N && estado[i + d] === 2) return i + d;
+    }
+    return -1;
+  }
+  function dibujar() {
+    var k = masCercano(objetivo);
+    if (k < 0 || k === dibujado) return;
+    ctx.drawImage(imagenes[k], 0, 0, lienzo.width, lienzo.height);
+    if (dibujado < 0) lienzo.classList.add('hay-cuadros');
+    dibujado = k;
+  }
+
+  /* ---------------- avance ---------------- */
+  var avance = { p: 0 };
+  function alAvanzar() {
+    var p = avance.p;
+    objetivo = Math.round(p * (N - 1));
+    dibujar();
+    capas.portada.classList.toggle('esta-fuera', p > 0.06);
+    capas.casos.classList.toggle('esta-activa', p > 0.9);
+    if (sonido.activo) sonido.avance(p);
+  }
+
+  function altoCabecera() {
+    var cab = document.querySelector('.site-header');
+    return cab ? cab.offsetHeight : 68;
+  }
+
+  function armarScroll() {
+    var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+    if (!gsap || !ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: raiz,
+        start: function () { return 'top ' + altoCabecera() + 'px'; },
+        end: function () { return '+=' + Math.max(1, raiz.offsetHeight - escenario.offsetHeight); },
+        scrub: 0.5,
+        invalidateOnRefresh: true
+      }
+    });
+    tl.to(avance, { p: 1, duration: 1, onUpdate: alAvanzar }, 0);
+
+    /* portada: se va hacia arriba cuando la camara empieza a acercarse */
+    var cajaPortada = capas.portada.querySelector('.historia__caja');
+    tl.to(capas.portada, { opacity: 0, duration: 0.04 }, FASES.portadaSale);
+    tl.to(cajaPortada, { y: -46, duration: 0.04, ease: 'power1.in' }, FASES.portadaSale);
+
+    /* cada fase: el texto entra frenando y sale antes de que cambie la escena */
+    ['fase-1', 'fase-2', 'fase-3'].forEach(function (nombre, n) {
+      var capa = capas[nombre];
+      var caja = capa.querySelector('.historia__caja');
+      var tiempos = [FASES.fase1, FASES.fase2, FASES.fase3][n];
+      tl.fromTo(capa, { opacity: 0 }, { opacity: 1, duration: 0.03 }, tiempos[0]);
+      tl.fromTo(caja, { y: 30 }, { y: 0, duration: 0.045, ease: 'power2.out' }, tiempos[0]);
+      tl.to(capa, { opacity: 0, duration: 0.03 }, tiempos[1]);
+      tl.to(caja, { y: -22, duration: 0.03, ease: 'power1.in' }, tiempos[1]);
+    });
+
+    /* casos: el titulo y despues cada tarjeta, una tras otra */
+    var titulo = capas.casos.querySelector('.historia__titulo');
+    var tarjetas = capas.casos.querySelectorAll('.caso3d');
+    tl.fromTo(titulo, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out' }, FASES.casos);
+    tl.fromTo(tarjetas, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out', stagger: 0.008 }, FASES.casos + 0.008);
+
+    /* Si alguien llega a una tarjeta con el teclado, se le lleva al final de la historia. */
+    capas.casos.addEventListener('focusin', function () {
+      var st = tl.scrollTrigger;
+      if (st && st.progress < 0.97) window.scrollTo({ top: st.end, behavior: 'auto' });
+    });
+
+    alAvanzar();
+  }
+
+  /* Celular que se gira o ventana que cambia de proporcion: se cambia de juego de cuadros.
+     Va fuera de armarScroll porque puede pasar antes de que GSAP se haya ejecutado. */
+  function alCambiarForma() {
+    if (!estado) return;                    // todavia no se pidio nada: preparar() leera la forma al partir
+    if ((apaisado.matches ? 'e' : 'm') === forma) return;
+    preparar();
+    restoPedido = false;
+    tanda(2, 0, 30);
+    if (activado) pedirResto();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+  if (apaisado.addEventListener) apaisado.addEventListener('change', alCambiarForma);
+  else if (apaisado.addListener) apaisado.addListener(alCambiarForma);
+
+  /* GSAP se baja como texto y se ejecuta despues, cada parte en su propia tarea:
+     asi ninguna pasa de unos pocos milisegundos y el primer gesto no se traba. */
+  var GUIONES = ['/assets/js/vendor/gsap.min.js?v=3.13.0', '/assets/js/vendor/ScrollTrigger.min.js?v=3.13.0'];
+  var bajada = null, activado = false;
+  function bajarGsap() {
+    if (!bajada) {
+      bajada = Promise.all(GUIONES.map(function (url) {
+        return fetch(url).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.text(); });
+      }));
+    }
+    return bajada;
+  }
+  function ejecutar(codigo) {
+    var s = document.createElement('script');
+    s.text = codigo;
+    document.head.appendChild(s);
+  }
+  function activar() {
+    if (activado) return; activado = true;
+    /* Un gesto puede llegar despues del load pero antes de partir(): los cuadros se
+       preparan aca si hace falta, una sola vez. */
+    if (!estado) preparar();
+    pedirResto();
+    bajarGsap().then(function (codigos) {
+      ejecutar(codigos[0]);
+      window.setTimeout(function () {
+        ejecutar(codigos[1]);
+        window.setTimeout(armarScroll, 0);
+      }, 0);
+    }).catch(sinGsap);
+  }
+  /* Si GSAP no llega, la seccion vuelve a su forma quieta, pero solo si la persona
+     sigue arriba: achicar la pagina con alguien leyendo mas abajo lo dejaria perdido. */
+  function sinGsap() {
+    if (window.scrollY < window.innerHeight * 0.5) html.classList.remove('historia-viva');
+  }
+
+  /* ---------------- sonido (no existe hasta que se pide) ----------------
+     Seis efectos reales, CC0 (docs/portada-3d/sonidos.py dice de donde sale cada uno),
+     40 KB en total. Suenan al cruzar su punto de la historia BAJANDO; subiendo no. */
+  var sonido = {
+    activo: false, cargado: false, ctx: null, salida: null, pistas: {}, ultimo: 0,
+    /* [avance, archivo, volumen, tono] */
+    marcas: [
+      [0.172, 'error', 0.5, 1], [0.240, 'error', 0.5, 0.94],
+      [0.300, 'quiebre', 0.4, 1],
+      [0.450, 'escaner', 0.55, 1],
+      [0.625, 'listo', 0.5, 1],
+      [0.692, 'toque', 0.6, 1],
+      [0.730, 'mensaje', 0.5, 1.00], [0.752, 'mensaje', 0.45, 1.08], [0.773, 'mensaje', 0.5, 0.95],
+      [0.794, 'mensaje', 0.45, 1.12], [0.815, 'mensaje', 0.5, 1.02], [0.836, 'mensaje', 0.45, 0.92],
+      [0.857, 'mensaje', 0.5, 1.06], [0.878, 'mensaje', 0.45, 0.98], [0.899, 'mensaje', 0.5, 1.10]
+    ],
+    encender: function (boton) {
+      var yo = this;
+      var Contexto = window.AudioContext || window.webkitAudioContext;
+      if (!Contexto) { boton.hidden = true; return; }
+      if (!yo.ctx) {
+        yo.ctx = new Contexto();
+        yo.salida = yo.ctx.createGain();
+        yo.salida.gain.value = 0.9;
+        yo.salida.connect(yo.ctx.destination);
+      }
+      if (yo.ctx.state === 'suspended') yo.ctx.resume();
+      yo.activo = true; yo.ultimo = avance.p;
+      if (yo.cargado) { yo.tocar('toque', 0.6, 1); return; }
+      yo.cargado = true;
+      ['toque', 'error', 'quiebre', 'escaner', 'listo', 'mensaje'].forEach(function (nombre) {
+        fetch('/assets/audio/portada-3d/' + nombre + '.mp3?v=' + VERSION)
+          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+          .then(function (datos) { return new Promise(function (ok, mal) { yo.ctx.decodeAudioData(datos, ok, mal); }); })
+          .then(function (pista) {
+            yo.pistas[nombre] = pista;
+            /* un toque al encender: confirma que el sonido quedo andando */
+            if (nombre === 'toque' && yo.activo) yo.tocar('toque', 0.6, 1);
+          })
+          .catch(function () { /* sin ese sonido: la historia sigue igual */ });
+      });
+    },
+    apagar: function () { this.activo = false; },
+    tocar: function (nombre, volumen, tono) {
+      var pista = this.pistas[nombre];
+      if (!pista || !this.ctx) return;
+      var fuente = this.ctx.createBufferSource();
+      var nivel = this.ctx.createGain();
+      fuente.buffer = pista; fuente.playbackRate.value = tono || 1;
+      nivel.gain.value = volumen;
+      fuente.connect(nivel); nivel.connect(this.salida);
+      fuente.start();
+    },
+    avance: function (p) {
+      /* solo suenan los puntos que se cruzan bajando, y nunca un salto largo entero */
+      if (p > this.ultimo && p - this.ultimo < 0.2) {
+        for (var i = 0; i < this.marcas.length; i++) {
+          var m = this.marcas[i];
+          if (m[0] > this.ultimo && m[0] <= p) this.tocar(m[1], m[2], m[3]);
+        }
+      }
+      this.ultimo = p;
+    }
+  };
+  var botonSonido = raiz.querySelector('[data-historia-sonido]');
+  if (botonSonido) {
+    botonSonido.addEventListener('click', function () {
+      var prender = botonSonido.getAttribute('aria-pressed') !== 'true';
+      botonSonido.setAttribute('aria-pressed', prender ? 'true' : 'false');
+      botonSonido.textContent = prender ? 'Quitar sonido' : 'Activar sonido';
+      if (prender) sonido.encender(botonSonido); else sonido.apagar();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!sonido.ctx || !sonido.activo) return;
+      if (document.hidden) sonido.ctx.suspend(); else sonido.ctx.resume();
+    });
+  }
+
+  /* El chat se abre solo en escritorio: mientras la historia ocupa la pantalla se le pide
+     esperar (chat-widget.js mira esta clase y escucha el evento). */
+  html.classList.add('historia-en-pantalla');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entradas) {
+      var dentro = entradas[0].isIntersecting;
+      html.classList.toggle('historia-en-pantalla', dentro);
+      if (!dentro) document.dispatchEvent(new CustomEvent('gg:historia-fuera'));
+    }, { threshold: 0.25 }).observe(escenario);
+  }
+
+  /* ---------------- arranque: despues del load, cuando el navegador queda libre ---------------- */
+  var gesto = false;
+  function partir() {
+    if (!estado) preparar();
+    tanda(2, 0, 30);
+    bajarGsap().catch(function () {});
+    /* Pagina recargada o abierta a media historia: no hay gesto que esperar. */
+    if (window.scrollY > 2 || gesto) activar();
+  }
+  function alQuedarLibre() {
+    if (window.requestIdleCallback) window.requestIdleCallback(partir, { timeout: 1500 });
+    else window.setTimeout(partir, 200);
+  }
+  if (document.readyState === 'complete') alQuedarLibre();
+  else window.addEventListener('load', alQuedarLibre, { once: true });
+
+  /* El primer gesto dice que la persona va a bajar: ahi se ejecuta GSAP y se pide el
+     resto de los cuadros. El de scroll se saca solo al primer aviso: no anima nada. */
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'].forEach(function (tipo) {
+    window.addEventListener(tipo, function alPrimerGesto() {
+      window.removeEventListener(tipo, alPrimerGesto);
+      gesto = true;
+      if (document.readyState === 'complete') activar();
+    }, { passive: true });
+  });
+})();

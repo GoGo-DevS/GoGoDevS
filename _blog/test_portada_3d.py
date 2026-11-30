@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Pruebas de la portada 3D y de /servicios/webs-con-animacion-3d/ (solo biblioteca estandar).
+
+POR QUE EXISTE
+  La portada pasa de un hero fijo a una historia que avanza con el scroll: 121
+  cuadros por forma, GSAP y sonido. Es facil que algo de eso se rompa sin que
+  se note mirando la pagina (un cuadro que falta, un numero inventado en una
+  tarjeta, la animacion metida a la fuerza a quien pidio menos movimiento).
+
+QUE REVISA
+  - Los cuadros: estan todos los que dice data-cuadros, en las dos formas, y
+    ninguno pasa de 60 KB ni el total de una forma de 3 MB.
+  - Lo primero que se ve: el <img> de la portada existe, pesa menos de 60 KB y
+    va precargado; el H1 sigue siendo el de siempre.
+  - Rendimiento: GSAP no esta en un <script src> del HTML (se baja despues del
+    load y se ejecuta con el primer gesto) y la portada no usa <video>.
+  - Menos movimiento: el <head> la revisa ANTES de activar la version animada,
+    y el CSS de la version animada cuelga entero de html.historia-viva.
+  - Los casos: las cuatro tarjetas enlazan a algo que existe y no traen mas
+    cifras que la de growth/casos.py del CRM ("mas de 2.000 productos").
+  - Texto: ni rayas largas ni comillas angulares en lo que se agrego.
+  - El servicio: title, canonical y og:url propios (no los del armazon), el
+    precio en UF igual en la tabla, el FAQ y el indice de servicios.
+
+Uso:  python -B _blog/test_portada_3d.py [--raiz RUTA] [-v]
+"""
+import html
+import json
+import os
+import re
+import sys
+import unittest
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+if "--raiz" in sys.argv:
+    i = sys.argv.index("--raiz")
+    RAIZ = os.path.abspath(sys.argv[i + 1])
+    del sys.argv[i:i + 2]
+
+
+def leer(*partes):
+    with open(os.path.join(RAIZ, *partes), encoding="utf-8") as f:
+        return f.read()
+
+
+def texto_visible(trozo):
+    sin = re.sub(r"<(script|style)\b.*?</\1>", " ", trozo, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sin))).strip()
+
+
+class Portada(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.home = leer("index.html")
+        m = re.search(r'<section class="historia".*?</section>', cls.home, re.S)
+        assert m, "la portada no tiene la seccion de la historia"
+        cls.seccion = m.group(0)
+        cls.js = leer("assets", "js", "portada-3d.js")
+        cls.css = leer("assets", "css", "style.css")
+
+    def test_estan_todos_los_cuadros_y_son_livianos(self):
+        n = int(re.search(r'data-cuadros="(\d+)"', self.seccion).group(1))
+        self.assertGreaterEqual(n, 60)
+        for forma in ("m", "e"):
+            carpeta = os.path.join(RAIZ, "assets", "img", "portada-3d", forma)
+            total = 0
+            for i in range(n):
+                ruta = os.path.join(carpeta, "%03d.webp" % i)
+                self.assertTrue(os.path.isfile(ruta), "falta el cuadro %s/%03d.webp" % (forma, i))
+                peso = os.path.getsize(ruta)
+                self.assertLess(peso, 60 * 1024, "%s/%03d.webp pesa %d KB" % (forma, i, peso // 1024))
+                total += peso
+            self.assertEqual(len([a for a in os.listdir(carpeta) if a.endswith(".webp")]), n,
+                             "hay cuadros de mas en %s/ (quedaron de un render anterior)" % forma)
+            self.assertLess(total, 3 * 1024 * 1024, "la forma %s pesa %.1f MB" % (forma, total / 1024 / 1024))
+
+    def test_la_portada_se_ve_antes_de_la_animacion(self):
+        for forma in ("m", "e"):
+            ruta = "/assets/img/portada-3d/%s-portada.webp" % forma
+            self.assertIn(ruta, self.seccion)
+            self.assertRegex(self.home, r'<link rel="preload" as="image" href="%s"' % re.escape(ruta))
+            self.assertLess(os.path.getsize(os.path.join(RAIZ, ruta.lstrip("/"))), 60 * 1024)
+        self.assertRegex(self.seccion, r'<img src="/assets/img/portada-3d/m-portada\.webp"[^>]*fetchpriority="high"')
+        self.assertEqual(len(re.findall(r"<h1\b", self.home)), 1)
+        h1 = texto_visible(re.search(r"<h1\b.*?</h1>", self.home, re.S).group(0))
+        h1 = re.sub(r"\s+([,.:;])", r"\1", h1)      # al sacar las etiquetas queda un espacio antes de la coma
+        self.assertTrue(h1.startswith("Sitios que venden, no solo que se ven bien"), h1)
+        self.assertIn("Diseño y desarrollo de páginas web en Chile", h1)
+
+    def test_gsap_no_compite_con_la_carga(self):
+        self.assertNotRegex(self.home, r'<script[^>]+src="[^"]*(gsap|ScrollTrigger)', "GSAP no va en un <script src>: se baja despues del load")
+        self.assertRegex(self.home, r'<script src="/assets/js/portada-3d\.js\?v=[^"]+" defer></script>')
+        for nombre in ("gsap.min.js", "ScrollTrigger.min.js"):
+            self.assertTrue(os.path.isfile(os.path.join(RAIZ, "assets", "js", "vendor", nombre)))
+        self.assertTrue("window.addEventListener('load'" in self.js, "el arranque espera al evento load")
+        self.assertFalse("<video" in self.seccion, "la portada no lleva <video>")
+        self.assertFalse("createElement('video')" in self.js, "los cuadros van en canvas, no en un video")
+
+    def test_menos_movimiento_se_respeta(self):
+        temprano = re.search(r"<!-- historia-temprano.*?</script>", self.home, re.S).group(0)
+        self.assertIn("prefers-reduced-motion: reduce", temprano)
+        self.assertIn("saveData", temprano)
+        self.assertLess(self.home.index("historia-temprano"), self.home.index("<body"), "la decision va en el <head>, antes del primer cuadro")
+        # sin la clase del <head>, el JS no arma nada animado
+        self.assertTrue("if (!html.classList.contains('historia-viva')) {" in self.js, "sin la clase del head no se anima nada")
+        # todo lo que pega el escenario y alarga la seccion cuelga de html.historia-viva
+        for regla in re.findall(r"([^{}]*)\{[^{}]*position:\s*sticky[^{}]*\}", self.css):
+            if "historia" in regla:
+                self.assertIn("html.historia-viva", regla)
+        self.assertRegex(self.css, r"html\.historia-viva \.historia \{[^}]*height:")
+        # cada fase tiene su imagen fija para la version quieta
+        self.assertEqual(len(re.findall(r'<picture class="historia__fija">', self.seccion)), 3)
+
+    def test_los_casos_son_reales_y_sin_cifras_inventadas(self):
+        tarjetas = re.findall(r'<a class="caso3d" href="([^"]+)"[^>]*>(.*?)</a>', self.seccion, re.S)
+        self.assertEqual(len(tarjetas), 4)
+        nombres = []
+        for href, cuerpo in tarjetas:
+            nombres.append(texto_visible(re.search(r'<strong class="caso3d__nombre">(.*?)</strong>', cuerpo, re.S).group(1)))
+            if href.startswith("/"):
+                self.assertTrue(os.path.isfile(os.path.join(RAIZ, href.strip("/"), "index.html")), href)
+            else:
+                self.assertTrue(href.startswith("https://"), href)
+                self.assertNotIn("onrender.com", href)
+            texto = texto_visible(cuerpo)
+            sin_nombre = texto.replace(nombres[-1], "")
+            self.assertEqual(re.findall(r"\d[\d.,]*", sin_nombre.replace("2.000", "")), [],
+                             "cifra que no viene de growth/casos.py: %r" % texto)
+        self.assertEqual(nombres, ["Medina4x4", "Punto Parcelas", "Sindicato AZA", "Vizo Glow"])
+        self.assertIn("más de 2.000 productos, carrito y pago con tarjeta", texto_visible(self.seccion))
+
+    def test_texto_sin_rayas_ni_comillas_angulares(self):
+        servicio = leer("servicios", "webs-con-animacion-3d", "index.html")
+        principal = re.search(r"<main\b.*?</main>", servicio, re.S).group(0)
+        for nombre, trozo in (("portada", self.seccion), ("servicio", principal)):
+            visible = texto_visible(trozo)
+            for signo in ("—", "–", "«", "»"):
+                self.assertNotIn(signo, visible, "%s: aparece %r" % (nombre, signo))
+
+    def test_el_sonido_no_se_descarga_solo(self):
+        self.assertNotRegex(self.home, r"\.mp3")
+        self.assertNotIn("<audio", self.home)
+        for nombre in re.findall(r"\['toque'[^\]]*\]", self.js)[0].strip("[]").replace("'", "").split(", "):
+            self.assertTrue(os.path.isfile(os.path.join(RAIZ, "assets", "audio", "portada-3d", nombre + ".mp3")), nombre)
+
+
+class Servicio(unittest.TestCase):
+    URL = "https://www.gogodevs.cl/servicios/webs-con-animacion-3d/"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = leer("servicios", "webs-con-animacion-3d", "index.html")
+
+    def test_lo_que_es_por_pagina_es_de_esta_pagina(self):
+        self.assertIn('<link rel="canonical" href="%s">' % self.URL, self.t)
+        self.assertIn('<meta property="og:url" content="%s">' % self.URL, self.t)
+        titulo = re.search(r"<title>(.*?)</title>", self.t).group(1)
+        self.assertIn("animación 3D", titulo)
+        self.assertLessEqual(len(titulo), 65)
+        cabeza = self.t[:self.t.index("<body")]
+        self.assertNotIn("mantencion-web", cabeza)
+        self.assertNotIn("Mantención", cabeza)
+        desc = re.search(r'<meta name="description" content="([^"]*)">', self.t).group(1)
+        self.assertLessEqual(len(desc), 160)
+        self.assertIn('<meta property="og:description" content="%s">' % desc, self.t)
+        self.assertIn('<meta name="twitter:description" content="%s">' % desc, self.t)
+        self.assertEqual(len(re.findall(r"<h1\b", self.t)), 1)
+
+    def test_el_precio_es_el_mismo_en_todas_partes(self):
+        principal = re.search(r"<main\b.*?</main>", self.t, re.S).group(0)
+        montos = set(re.findall(r"(\d+(?:,\d+)?) UF", texto_visible(principal)))
+        self.assertEqual(montos, {"6", "15", "20"}, "montos en UF publicados: %s" % sorted(montos))
+        indice = leer("servicios", "index.html")
+        tarjeta = re.search(r"<h3>Webs con animación 3D</h3>(.*?)</article>", indice, re.S).group(1)
+        self.assertIn("Desde 6 UF", tarjeta)
+        self.assertIn('href="/servicios/webs-con-animacion-3d/"', tarjeta)
+        self.assertIn("<loc>%s</loc>" % self.URL, leer("sitemap.xml"))
+
+    def test_el_faq_declarado_es_el_que_se_ve(self):
+        visibles = [texto_visible(p) for p in re.findall(r"<summary>(.*?)</summary>", self.t, re.S)]
+        declaradas = []
+        for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.t, re.S):
+            datos = json.loads(bloque)
+            if isinstance(datos, dict) and datos.get("@type") == "FAQPage":
+                declaradas = [q["name"] for q in datos["mainEntity"]]
+        self.assertTrue(declaradas)
+        self.assertEqual(declaradas, visibles)
+
+    def test_no_promete_lo_que_no_se_ofrece(self):
+        visible = texto_visible(re.search(r"<main\b.*?</main>", self.t, re.S).group(0)).lower()
+        for frase in ("hosting incluido", "dominio incluido", "primer año", "cuotas", "garantizado", "wix"):
+            self.assertNotIn(frase, visible)
+
+
+if __name__ == "__main__":
+    unittest.main()

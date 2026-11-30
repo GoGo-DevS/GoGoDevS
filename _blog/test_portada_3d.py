@@ -14,6 +14,8 @@ QUE REVISA
     va precargado; el H1 sigue siendo el de siempre.
   - Rendimiento: GSAP no esta en un <script src> del HTML (se baja despues del
     load y se ejecuta con el primer gesto) y la portada no usa <video>.
+  - La escena en vivo: estan el worker, su letra y su logo; el worker no va en
+    el HTML; y hay respaldo con cuadros si no hay tarjeta de video o si falla.
   - Menos movimiento: el <head> la revisa ANTES de activar la version animada,
     y el CSS de la version animada cuelga entero de html.historia-viva.
   - Los casos: las cuatro tarjetas enlazan a algo que existe y no traen mas
@@ -137,6 +139,20 @@ class Portada(unittest.TestCase):
             visible = texto_visible(trozo)
             for signo in ("—", "–", "«", "»"):
                 self.assertNotIn(signo, visible, "%s: aparece %r" % (nombre, signo))
+
+    def test_la_escena_en_vivo_tiene_todo_y_no_frena_la_pagina(self):
+        # el worker, la letra y el logo que le pide existen, y el worker va fuera del HTML
+        for partes in (("assets", "js", "portada-3d-vivo.js"), ("assets", "fonts", "montserrat-latin.woff2"), ("assets", "img", "portada-3d", "logo-3d.webp")):
+            self.assertTrue(os.path.isfile(os.path.join(RAIZ, *partes)), "/".join(partes))
+        self.assertFalse("portada-3d-vivo.js" in self.home, "el worker lo parte portada-3d.js despues del load, no el HTML")
+        self.assertTrue("new Worker('/assets/js/portada-3d-vivo.js" in self.js)
+        self.assertLess(os.path.getsize(os.path.join(RAIZ, "assets", "js", "portada-3d-vivo.js")), 700 * 1024)
+        # sin tarjeta de video utilizable o si el worker falla, se sigue con los cuadros
+        self.assertTrue("failIfMajorPerformanceCaveat" in self.js, "no se dibuja WebGL por software: seria peor que los cuadros")
+        self.assertTrue("function aCuadros()" in self.js and "obrero.onerror = aCuadros" in self.js)
+        # la fuente del worker es la escena de docs/, que no se despliega pero tiene que estar en el repo
+        for nombre in ("nucleo.js", "vivo.js", "escena.js", "package.json"):
+            self.assertTrue(os.path.isfile(os.path.join(RAIZ, "docs", "portada-3d", nombre)), nombre)
 
     def test_el_sonido_no_se_descarga_solo(self):
         self.assertNotRegex(self.home, r"\.mp3")

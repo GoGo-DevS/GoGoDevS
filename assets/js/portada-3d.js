@@ -3,26 +3,39 @@
    ===========================================================================
 
    QUE HACE
-   La portada cuenta en tres fases como una web rota vuelve a traer clientes.
-   Son 121 cuadros webp por forma (celular / apaisado), dibujados en un <canvas>
-   segun cuanto se ha bajado. Los cuadros salen de docs/portada-3d/ (escena.js +
-   renderizar.py); ahi estan los tiempos de cada fase, que aca se repiten en FASES.
+   La portada cuenta en tres fases como una web rota vuelve a traer clientes, y la
+   escena avanza segun cuanto se ha bajado. Hay dos formas de dibujarla:
 
-   POR QUE CUADROS Y NO UN <video>
-   Mover video.currentTime con el scroll se traba en celulares: el decodificador
-   solo salta bien a cuadros clave. Con imagenes, cada posicion es un drawImage.
+   1. EN VIVO (la normal). La escena 3D se dibuja de verdad, con la tarjeta de
+      video, dentro de un worker (assets/js/portada-3d-vivo.js, que sale de
+      docs/portada-3d/). La pagina solo le manda el avance. Pesa 142 KB
+      comprimido y no baja ningun cuadro.
+   2. CON CUADROS (respaldo). 121 imagenes webp por forma, dibujadas en un
+      <canvas>. Se usa cuando no hay tarjeta de video utilizable (un Chrome con
+      la aceleracion apagada dibuja WebGL por software y seria peor), cuando el
+      navegador no deja dibujar desde un worker, o si la escena en vivo falla.
+
+   POR QUE EN VIVO (30-11-2026)
+   La primera version usaba solo cuadros. Grabado en un Redmi 13C: la pagina
+   normal se movia a 50 cuadros por segundo y la historia a 2-8, porque cada
+   paso obligaba a decodificar una imagen de 720x1280. Ese telefono tiene
+   tarjeta de video de sobra para dibujar la escena misma.
+
+   POR QUE CUADROS Y NO UN <video> EN EL RESPALDO
+   Mover video.currentTime con el scroll se traba: el decodificador solo salta
+   bien a cuadros clave. Con imagenes, cada posicion es un drawImage.
 
    LO QUE NO SE NEGOCIA
    - La pagina se ve completa antes de que esto cargue: el primer cuadro es un
      <img> del HTML (el LCP) y este archivo llega con defer.
    - Nada de esto compite con la carga. Despues del evento load, y con el
-     navegador libre, se BAJAN GSAP (sin ejecutar) y los cuadros, de grueso a
-     fino. GSAP se ejecuta con el primer gesto de la persona (tocar, rueda,
-     tecla, scroll): ejecutarlo al quedar libre dejaba una tarea de 54 a 64 ms
-     pegada al final de la carga (Lighthouse movil).
-     Los cuadros NO esperan al gesto: asi se hizo primero, y en una red real
-     el primer recorrido salia a saltos porque faltaban cuadros. Solo en 3G se
-     baja la primera tanda y el resto con el gesto.
+     navegador libre, se parte el worker de la escena (o se bajan los cuadros,
+     de grueso a fino) y se BAJA GSAP sin ejecutar. GSAP se ejecuta con el
+     primer gesto de la persona (tocar, rueda, tecla, scroll): ejecutarlo al
+     quedar libre dejaba una tarea de 54 a 64 ms pegada al final de la carga.
+     En el respaldo los cuadros NO esperan al gesto: asi se hizo primero, y en
+     una red real el primer recorrido salia a saltos porque faltaban cuadros.
+     Solo en 3G se baja la primera tanda y el resto con el gesto.
    - El pintado se cuida tanto como la carga. Medido en un Chrome sin
      aceleracion de video (pinta por software): cada capa a pantalla completa
      cuesta. Por eso el lienzo es opaco, el poster se esconde cuando ya hay
@@ -192,18 +205,110 @@
     reposo = window.requestAnimationFrame(asentar);
   }
 
+  /* ---------------- en vivo ----------------
+     La escena se dibuja en un worker sobre un lienzo propio. Aca solo se decide si se
+     puede, se le pasa el tamano y el avance, y se vuelve a los cuadros si algo falla. */
+  var modo = '', obrero = null, lienzoVivo = null, vivoListo = false, vigia = 0, tamano = null;
+
+  function puedeVivo() {
+    if (/[?&]cuadros\b/.test(window.location.search)) return false;      // para comparar los dos caminos a mano
+    if (!window.Worker || !window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
+    try {
+      /* failIfMajorPerformanceCaveat: si WebGL iria por software, no hay contexto. */
+      var prueba = document.createElement('canvas');
+      var gl = prueba.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || prueba.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+      if (!gl) return false;
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      var tarjeta = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      var soltar = gl.getExtension('WEBGL_lose_context');
+      if (soltar) soltar.loseContext();
+      return !/swiftshader|basic render|llvmpipe|software|warp/i.test(tarjeta);
+    } catch (e) { return false; }
+  }
+  function tamanoVivo() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(2, Math.round(lienzoVivo.clientWidth * dpr)), h = Math.max(2, Math.round(lienzoVivo.clientHeight * dpr));
+    var tope = 2400000;                                   // pixeles: mas que eso no se nota y si se paga
+    if (w * h > tope) { var f = Math.sqrt(tope / (w * h)); w = Math.round(w * f); h = Math.round(h * f); }
+    return { ancho: w, alto: h };
+  }
+  function iniciarVivo() {
+    try {
+      lienzoVivo = document.createElement('canvas');
+      lienzoVivo.className = 'historia__lienzo historia__lienzo--vivo';
+      lienzoVivo.setAttribute('aria-hidden', 'true');
+      lienzo.parentNode.insertBefore(lienzoVivo, lienzo);
+      tamano = tamanoVivo();
+      lienzoVivo.width = tamano.ancho; lienzoVivo.height = tamano.alto;
+      var fuera = lienzoVivo.transferControlToOffscreen();
+      obrero = new Worker('/assets/js/portada-3d-vivo.js?v=' + VERSION);
+      obrero.onmessage = function (e) {
+        if (e.data.tipo === 'listo') {
+          vivoListo = true;
+          window.clearTimeout(vigia);
+          obrero.postMessage({ tipo: 'p', p: avance.p });
+          lienzoVivo.classList.add('hay-cuadros');
+          /* el poster se esconde cuando el lienzo ya termino de aparecer encima */
+          window.setTimeout(function () { if (modo === 'vivo') escenario.classList.add('con-cuadros'); }, 450);
+        } else if (e.data.tipo === 'error') { aCuadros(); }
+      };
+      obrero.onerror = aCuadros;
+      obrero.postMessage({
+        tipo: 'iniciar', lienzo: fuera, ancho: tamano.ancho, alto: tamano.alto,
+        logo: '/assets/img/portada-3d/logo-3d.webp?v=' + VERSION, fuente: '/assets/fonts/montserrat-latin.woff2'
+      }, [fuera]);
+      vigia = window.setTimeout(function () { if (!vivoListo) aCuadros(); }, 12000);
+      if (window.ResizeObserver) {
+        var espera = 0;
+        new ResizeObserver(function () {
+          window.clearTimeout(espera);
+          espera = window.setTimeout(function () {
+            if (modo !== 'vivo' || !obrero) return;
+            var nuevo = tamanoVivo();
+            if (nuevo.ancho === tamano.ancho && nuevo.alto === tamano.alto) return;
+            tamano = nuevo;
+            obrero.postMessage({ tipo: 'tamano', ancho: nuevo.ancho, alto: nuevo.alto });
+          }, 160);
+        }).observe(lienzoVivo);
+      }
+    } catch (e) { aCuadros(); }
+  }
+  /* Si la escena en vivo no parte o se cae, se sigue con los cuadros: la historia no se pierde. */
+  function aCuadros() {
+    if (modo === 'cuadros') return;
+    modo = 'cuadros'; vivoListo = false;
+    window.clearTimeout(vigia);
+    if (obrero) { obrero.terminate(); obrero = null; }
+    if (lienzoVivo && lienzoVivo.parentNode) lienzoVivo.parentNode.removeChild(lienzoVivo);
+    lienzoVivo = null;
+    escenario.classList.remove('con-cuadros');
+    partirCuadros();
+  }
+  function partirCuadros() {
+    if (!estado) preparar();
+    tanda(2, 0, 30);
+    var red = (navigator.connection || {}).effectiveType || '';
+    if (red !== '3g' || activado) pedirResto();
+    if (activado) { exacto = avance.p * (N - 1); objetivo = Math.round(exacto); dibujar(); }
+  }
+
   /* ---------------- avance ---------------- */
   var avance = { p: 0 };
   function alAvanzar() {
-    var p = avance.p, ahora = performance.now(), dt = ahora - ultimoPintado;
-    ultimoPintado = ahora;
-    if (dt > 4 && dt < 120) msMedio += (dt - msMedio) * 0.12;    // solo cuenta el movimiento seguido
-    exacto = p * (N - 1);
-    objetivo = Math.round(exacto);
-    window.cancelAnimationFrame(reposo);
-    window.clearTimeout(alAvanzar.espera);
-    alAvanzar.espera = window.setTimeout(asentar, 140);
-    dibujar();
+    var p = avance.p;
+    if (modo === 'vivo') {
+      if (vivoListo) obrero.postMessage({ tipo: 'p', p: p });
+    } else {
+      var ahora = performance.now(), dt = ahora - ultimoPintado;
+      ultimoPintado = ahora;
+      if (dt > 4 && dt < 120) msMedio += (dt - msMedio) * 0.12;  // solo cuenta el movimiento seguido
+      exacto = p * (N - 1);
+      objetivo = Math.round(exacto);
+      window.cancelAnimationFrame(reposo);
+      window.clearTimeout(alAvanzar.espera);
+      alAvanzar.espera = window.setTimeout(asentar, 140);
+      dibujar();
+    }
     capas.portada.classList.toggle('esta-fuera', p > 0.06);
     capas.casos.classList.toggle('esta-activa', p > 0.9);
     if (sonido.activo) sonido.avance(p);
@@ -266,7 +371,7 @@
   /* Celular que se gira o ventana que cambia de proporcion: se cambia de juego de cuadros.
      Va fuera de armarScroll porque puede pasar antes de que GSAP se haya ejecutado. */
   function alCambiarForma() {
-    if (!estado) return;                    // todavia no se pidio nada: preparar() leera la forma al partir
+    if (modo !== 'cuadros' || !estado) return;   // en vivo el worker se entera por el tamano; sin cuadros pedidos no hay nada que cambiar
     if ((apaisado.matches ? 'e' : 'm') === forma) return;
     preparar();
     restoPedido = false;
@@ -296,10 +401,9 @@
   }
   function activar() {
     if (activado) return; activado = true;
-    /* Un gesto puede llegar despues del load pero antes de partir(): los cuadros se
-       preparan aca si hace falta, una sola vez. */
-    if (!estado) preparar();
-    pedirResto();
+    /* Con cuadros: el primer gesto pide lo que falte (en 3G se esperaba hasta aca). Si el gesto
+       llega antes de partir(), todavia no hay modo: partirCuadros() ve que ya hubo gesto. */
+    if (modo === 'cuadros') { if (!estado) preparar(); pedirResto(); }
     bajarGsap().then(function (codigos) {
       ejecutar(codigos[0]);
       window.setTimeout(function () {
@@ -406,10 +510,8 @@
   /* ---------------- arranque: despues del load, cuando el navegador queda libre ---------------- */
   var gesto = false;
   function partir() {
-    if (!estado) preparar();
-    tanda(2, 0, 30);
-    var red = (navigator.connection || {}).effectiveType || '';
-    if (red !== '3g') pedirResto();
+    modo = puedeVivo() ? 'vivo' : 'cuadros';
+    if (modo === 'vivo') iniciarVivo(); else partirCuadros();
     bajarGsap().catch(function () {});
     /* Pagina recargada o abierta a media historia: no hay gesto que esperar. */
     if (window.scrollY > 2 || gesto) activar();

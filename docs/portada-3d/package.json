@@ -1,9 +1,15 @@
 {
   "name": "portada-3d-gogodevs",
   "private": true,
-  "description": "Escena 3D que genera los cuadros de la portada de gogodevs.cl. No se despliega (docs/ esta excluido del mirror).",
+  "description": "Escena 3D de la portada de gogodevs.cl: la que se dibuja en vivo (npm run empaquetar) y la que saca los cuadros de respaldo (renderizar.py). No se despliega (docs/ esta excluido del mirror).",
   "dependencies": {
     "gsap": "3.13.0",
     "three": "0.170.0"
+  },
+  "scripts": {
+    "empaquetar": "esbuild vivo.js --bundle --minify --format=iife --target=es2019 --outfile=../../assets/js/portada-3d-vivo.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
   }
 }

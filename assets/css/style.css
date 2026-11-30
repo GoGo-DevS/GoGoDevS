@@ -3272,6 +3272,9 @@ html.historia-en-pantalla .gg-glow,
 html.historia-en-pantalla .campana-nieve { display: none !important; }
 html.historia-en-pantalla .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,20,40,0.97); }
 html.historia-viva .historia__escenario.con-cuadros .historia__fondo { visibility: hidden; }
+/* El lienzo de la escena en vivo se dibuja a la proporcion real del escenario (no hay que recortar)
+   y aparece sobre el poster con un fundido corto. */
+html.historia-viva .historia__lienzo--vivo { object-fit: fill; transition: opacity 320ms ease; }
 html.historia-viva .historia__capa--fase::before { display: none; }
 html.historia-viva .historia__capa--fase .historia__titulo,
 html.historia-viva .historia__capa--fase .historia__texto { text-shadow: 0 1px 2px rgba(10,20,40,0.95), 0 0 18px rgba(10,20,40,0.9), 0 0 40px rgba(10,20,40,0.75); }

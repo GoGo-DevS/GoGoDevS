@@ -1,0 +1,7 @@
+montserrat-latin.woff2
+  Montserrat (variable, pesos 100 a 900, subconjunto latino), de The Montserrat Project Authors.
+  Licencia: SIL Open Font License 1.1  https://openfontlicense.org/open-font-license-official-text/
+  Origen: Google Fonts (el mismo archivo que el sitio carga desde fonts.gstatic.com).
+
+  Por que esta aca: la escena 3D de la portada se dibuja dentro de un worker, y un worker no ve las
+  fuentes de la pagina. assets/js/portada-3d-vivo.js la carga desde esta ruta.

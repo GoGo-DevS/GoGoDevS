@@ -1,4 +1,14 @@
 {
- "movil": {"cuadros": 121, "kb_total": 2411, "kb_promedio": 19.9, "portada_kb": 25.5},
- "escritorio": {"cuadros": 121, "kb_total": 2698, "kb_promedio": 22.3, "portada_kb": 29.8}
+ "movil": {
+  "cuadros": 121,
+  "kb_total": 2400,
+  "kb_promedio": 19.8,
+  "portada_kb": 25.5
+ },
+ "escritorio": {
+  "cuadros": 121,
+  "kb_total": 2698,
+  "kb_promedio": 22.3,
+  "portada_kb": 29.8
+ }
 }

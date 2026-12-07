@@ -55,6 +55,11 @@ CASOS_SITIO = {
 # Sin dominio propio: Villarreal solo tiene el subdominio de Render (prohibido
 # enlazarlo) y La Dolce Mammina no tiene sitio publicado.
 SIN_SITIO_PROPIO = {"villarreal", "la-dolce-mammina"}
+# Sitio del cliente CAIDO: el caso se queda en /proyectos/, pero sin el boton
+# "Visitar" que lleva a un error. 07-12-2026: saferoom.cl responde 503 desde
+# que Render suspendio el servicio el 01-12. Cuando vuelva, sacarlo de aca y
+# reponer el boton en proyectos/saferoom/index.html.
+SITIO_SUSPENDIDO = {"saferoom"}
 
 
 def texto_visible(t):
@@ -146,6 +151,11 @@ def main():
         if caso in SIN_SITIO_PROPIO:
             continue
         dominio = CASOS_SITIO.get(caso)
+        if caso in SITIO_SUSPENDIDO:
+            t = open(ruta, encoding="utf-8", errors="replace").read()
+            if dominio and re.search(r'href="https?://(www\.)?%s' % re.escape(dominio), t):
+                errores.append("/proyectos/%s/: enlaza a %s, que esta caido (SITIO_SUSPENDIDO)" % (caso, dominio))
+            continue
         if not dominio:
             errores.append("/proyectos/%s/: agregarlo a CASOS_SITIO (su dominio) o a SIN_SITIO_PROPIO en verificar.py" % caso)
             continue

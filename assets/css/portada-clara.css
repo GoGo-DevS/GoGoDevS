@@ -166,7 +166,16 @@ body.portada-clara .nav-toggle span { background: #475569; }
 .pc-hero__sub { max-width: 560px; font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.75; color: var(--pc-text); }
 .pc-hero__sub strong { color: var(--pc-ink); }
 .pc-hero__acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
-.pc-hero__wsp { margin-top: .75rem; }
+.pc-btn--wsp-borde svg { color: var(--pc-wsp); width: 20px; height: 20px; }
+.pc-btn--wsp-borde:hover { border-color: var(--pc-wsp); color: var(--pc-ink); }
+.pc-hero__casos {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.1rem;
+  font-size: .9rem; font-weight: 700; color: var(--pc-muted); text-decoration: none;
+  border-bottom: 1px dashed var(--pc-line-2); padding-bottom: 2px;
+}
+.pc-hero__casos:hover { color: var(--pc-blue); border-bottom-color: var(--pc-blue); }
+.pc-hero__casos svg { transition: transform 160ms ease; }
+.pc-hero__casos:hover svg { transform: translateY(2px); }
 
 .pc-cifras {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
@@ -386,7 +395,10 @@ body.portada-clara .nav-toggle span { background: #475569; }
   .pc-cta__caja { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .pc-hero__acciones .pc-btn, .pc-hero__wsp { width: 100%; }
+  .pc-hero__acciones { flex-wrap: nowrap; gap: .6rem; }
+  .pc-hero__acciones .pc-btn { flex: 1 1 0; min-width: 0; padding-left: .7rem; padding-right: .7rem; font-size: .9rem; white-space: nowrap; }
+  .pc-hero__acciones .pc-btn--primario { flex-grow: 1.3; }
+  .pc-hero__acciones .pc-btn--primario svg { display: none; }
   .pc-cifras { gap: .6rem; }
   .pc-cifras dt { font-size: 1.25rem; white-space: nowrap; }
   .pc-cifras dd { font-size: .74rem; }
@@ -405,4 +417,8 @@ body.portada-clara .nav-toggle span { background: #475569; }
   .pc-nosotros__sello { margin: 0 auto; }
   .pc-nosotros .pc-checks { text-align: left; }
   .pc-cta__acciones .pc-btn { width: 100%; }
+}
+@media (max-width: 380px) {
+  .pc-hero__acciones .pc-btn { font-size: .86rem; }
+  .pc-cifras dt { font-size: 1.12rem; }
 }

@@ -131,6 +131,9 @@ body:not(.portada-clara) .project-card__media::after { background: linear-gradie
 /* ---------- Precios y textos dorados: el ámbar no se lee sobre blanco ---------- */
 body:not(.portada-clara) :is(.pricing-card__price, .svc-card__price) { color: #0A1428; }
 body:not(.portada-clara) :is(.blog-card__link, .blog-featured__tag, .article-prose a) { color: var(--gg-blue); }
+/* El "Leer" del destacado del blog trae color:var(--color-gold) en linea (lo escribe
+   publicar.py): se le cambia la variable en ese bloque, no el dorado de todo el sitio. */
+body:not(.portada-clara) .blog-featured .article-meta { --color-gold: var(--gg-blue); }
 body:not(.portada-clara) .estrellas { color: #F59E0B; }
 body:not(.portada-clara) .campana-ahora.campana-ahora { color: var(--tc-amber-texto); }
 

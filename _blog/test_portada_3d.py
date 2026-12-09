@@ -51,6 +51,8 @@ def texto_visible(trozo):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", sin))).strip()
 
 
+@unittest.skip("09-12-2026: la historia 3D salio de la portada (portada clara, b3fbf6a). "
+               "Si vuelve a la home, quitar este skip: las pruebas siguen siendo las correctas.")
 class Portada(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -34,6 +34,22 @@ CSS_VERSION = "20261130-3d"
 # de /links/ y /t/ no salia) y respeta data-tree-cliente.
 # 30-11-2026: chat-widget.js espera a que pase la historia 3D antes de abrirse solo.
 JS_VERSION = {"medicion.js": "20261116-movil", "chat-widget.js": "20261130-3d"}
+# 09-12-2026: tema claro en todo el sitio (la portada lo estreno con portada-clara.css).
+# Va DESPUES de style.css en cada pagina que lo carga, salvo la portada, que tiene su hoja.
+TEMA_VERSION = "20261209"
+TEMA_LINK = '<link rel="stylesheet" href="/assets/css/tema-claro.css?v=%s">' % TEMA_VERSION
+TEMA_RE = re.compile(r'\r?\n?[ \t]*<link rel="stylesheet" href="/assets/css/tema-claro\.css(?:\?v=[0-9A-Za-z_-]+)?">')
+STYLE_LINK_RE = re.compile(r'([ \t]*)(<link[^>]*href="/?assets/css/style\.css\?v=[0-9A-Za-z_-]+"[^>]*>)(\r?\n)?')
+
+
+def con_tema_claro(texto):
+    """Inserta (o reubica) la hoja del tema claro justo despues de style.css."""
+    sin = TEMA_RE.sub("", texto)
+    if 'class="portada-clara"' in sin or not STYLE_LINK_RE.search(sin):
+        return sin
+    salto = "\r\n" if "\r\n" in sin else "\n"
+    return STYLE_LINK_RE.sub(lambda m: m.group(1) + m.group(2) + salto + m.group(1) + TEMA_LINK + (m.group(3) or ""),
+                             sin, count=1)
 
 # slug -> (marca, rubro). El rubro sale de la descripcion de cada caso, no se
 # inventa: si un caso no dice su rubro, dice lo que si es ("marca gastronomica").
@@ -245,6 +261,7 @@ def aplicar():
             if m:
                 n = _con_bloque_rubro(n, m.group(1))
         n = con_campana_temprana(n)
+        n = con_tema_claro(n)
         if n != t:
             _escribir(ruta, n)
             cambiadas.append(rel)
@@ -432,6 +449,8 @@ def revisar():
             continue
         if any(f != footer for f in encontrados):
             errores.append("%s: el footer no es el comun (se edita en _blog/sitio_comun.py y se corre --aplicar)" % rel)
+        if con_tema_claro(t) != t:
+            errores.append("%s: falta la hoja del tema claro o no va despues de style.css (correr --aplicar)" % rel)
     return errores
 
 

@@ -1,0 +1,169 @@
+/* =========================================================
+   TEMA CLARO PARA TODO EL SITIO (09-12-2026)
+   La portada estrenó el estilo claro (portada-clara.css). Diego: "pensé que en
+   todas aplicarías lo mismo". Esta capa lleva el mismo lenguaje al resto:
+   fondo claro, tarjetas blancas con borde fino, texto azul marino.
+
+   CÓMO FUNCIONA
+   - Se carga DESPUÉS de style.css en cada página (lo inserta
+     _blog/sitio_comun.py --aplicar, igual que el footer común).
+   - Casi todo style.css pinta con variables (--color-bg, --color-text...):
+     aquí se redefinen en <body> y el sitio cambia de paleta solo. Lo demás son
+     los pocos colores escritos a mano (menú, tarjetas translúcidas, campos).
+   - Todo va bajo body:not(.portada-clara): la portada tiene su propia hoja y
+     no se toca. El prefijo además gana en especificidad a los <style> en línea
+     de cada página (ej. los enlaces dorados del blog).
+   - El footer, la franja de campaña y las bandas de Navidad siguen OSCUROS a
+     propósito: se les devuelven las variables originales.
+   ========================================================= */
+
+body:not(.portada-clara) {
+  --color-bg:          #F5F7FB;
+  --color-surface:     #FFFFFF;
+  --color-surface-2:   #EEF2F8;
+  --color-card:        #FFFFFF;
+  --color-text:        #0A1428;
+  --color-text-muted:  #475569;
+  --color-text-soft:   #64748B;
+  --color-line:        #E2E8F0;
+  --gg-white:          #0A1428;
+  --tc-line-2:         #D5DDEA;
+  --tc-blue-soft:      #EAF1FF;
+  --tc-amber-texto:    #B45309;
+  --shadow-lg: 0 4px 10px rgba(10,20,40,.06), 0 30px 70px rgba(10,20,40,.14);
+  --shadow-md: 0 2px 6px rgba(10,20,40,.06), 0 18px 40px rgba(10,20,40,.10);
+  --shadow-sm: 0 1px 2px rgba(10,20,40,.06), 0 4px 14px rgba(10,20,40,.05);
+  background: var(--color-bg);
+  background-image: none;
+  color: #334155;
+}
+body:not(.portada-clara) ::selection { background: rgba(37,99,235,.18); color: #0A1428; }
+
+/* ---------- Menú ---------- */
+body:not(.portada-clara) .site-header {
+  background: rgba(255,255,255,.86);
+  border-bottom: 1px solid var(--color-line);
+}
+body:not(.portada-clara) .site-header.is-scrolled {
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 1px 0 var(--color-line), 0 10px 30px rgba(10,20,40,.08);
+}
+body:not(.portada-clara) .nav-list a { color: #475569; }
+body:not(.portada-clara) .nav-list a:hover,
+body:not(.portada-clara) .nav-list a[aria-current="page"] { color: var(--gg-blue); background: var(--tc-blue-soft); }
+body:not(.portada-clara) .nav-submenu {
+  background: #fff;
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-md);
+}
+body:not(.portada-clara) .nav-toggle { border-color: var(--tc-line-2); }
+body:not(.portada-clara) .nav-toggle span { background: #475569; }
+@media (max-width: 960px) {
+  body:not(.portada-clara) .nav-menu {
+    background: #fff;
+    border-color: var(--color-line);
+    box-shadow: var(--shadow-md);
+  }
+}
+/* Botón "Cotizar" del menú: el mismo de la portada */
+body:not(.portada-clara) .navbar .button--small {
+  min-height: 40px; margin-left: .6rem; padding: .55rem 1rem;
+  border-radius: 10px; border: 1px solid #0A1428; background: #0A1428; color: #fff;
+  font-size: .82rem; font-weight: 800; letter-spacing: .01em; text-transform: none;
+  box-shadow: 0 6px 16px rgba(10,20,40,.16);
+}
+body:not(.portada-clara) .navbar .button--small::after { content: "→"; margin-left: .45rem; transition: transform 160ms ease; }
+body:not(.portada-clara) .navbar .button--small:hover {
+  background: var(--gg-blue); border-color: var(--gg-blue);
+  box-shadow: 0 8px 20px rgba(37,99,235,.28); transform: translateY(-1px);
+}
+body:not(.portada-clara) .navbar .button--small:hover::after { transform: translateX(2px); }
+
+/* ---------- Encabezado de cada página ---------- */
+body:not(.portada-clara) .hero-home__bg {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(60% 60% at 78% 0%, rgba(37,99,235,.10) 0%, transparent 60%),
+    radial-gradient(40% 50% at 5% 100%, rgba(255,182,39,.10) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.90) 0%, rgba(245,247,251,.96) 100%),
+    var(--hero-photo, none),
+    linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%);
+}
+body:not(.portada-clara) .hero-home__bg::after {
+  background-image:
+    linear-gradient(rgba(10,20,40,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,20,40,.05) 1px, transparent 1px);
+}
+body:not(.portada-clara) .hero-home__title .txt-accent,
+body:not(.portada-clara) .hero h1 span { text-shadow: none; }
+body:not(.portada-clara) .hero-home__badge {
+  background: #fff; border: 1px solid var(--color-line); box-shadow: var(--shadow-sm); color: #0A1428;
+}
+body:not(.portada-clara) .hero-home__glass span { background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(37,99,235,.02)); }
+body:not(.portada-clara) .hero::before { opacity: .45; }
+body:not(.portada-clara) .hero--photo::before {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(245,247,251,.95) 100%),
+    var(--hero-photo, none);
+}
+body:not(.portada-clara) .gg-glow { display: none; }
+body:not(.portada-clara) .gg-grain { display: none; }
+
+/* ---------- Tarjetas: blancas con borde fino ---------- */
+body:not(.portada-clara) :is(.hero-card, .service-card, .project-card, .tech-card, .case-card,
+  .pricing-card, .metric, .contact, .cta-inner, .contact-card, .trust-card, .contact-form-card,
+  .faq-item, .cot-opt, .svc-card, .blog-card, .blog-featured) {
+  background: #fff;
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-sm);
+}
+body:not(.portada-clara) :is(.service-card, .project-card, .case-card, .svc-card, .blog-card):hover {
+  border-color: rgba(37,99,235,.35);
+  box-shadow: var(--shadow-md);
+}
+/* La grilla tecnica pintaba sus lineas con el fondo del contenedor: el hueco de una
+   fila incompleta quedaba como un bloque gris. Ahora cada celda dibuja su linea. */
+body:not(.portada-clara) .tech-grid { gap: 0; background: #fff; }
+body:not(.portada-clara) .tech-grid > .tech-card { box-shadow: 1px 0 0 var(--color-line), 0 1px 0 var(--color-line); }
+body:not(.portada-clara) .tech-card__label { text-shadow: none; }
+body:not(.portada-clara) .project-card__media::after { background: linear-gradient(to bottom, transparent 60%, rgba(10,20,40,.18)); }
+
+/* ---------- Precios y textos dorados: el ámbar no se lee sobre blanco ---------- */
+body:not(.portada-clara) :is(.pricing-card__price, .svc-card__price) { color: #0A1428; }
+body:not(.portada-clara) :is(.blog-card__link, .blog-featured__tag, .article-prose a) { color: var(--gg-blue); }
+body:not(.portada-clara) .estrellas { color: #F59E0B; }
+body:not(.portada-clara) .campana-ahora.campana-ahora { color: var(--tc-amber-texto); }
+
+/* ---------- Formularios y cotizador ---------- */
+body:not(.portada-clara) :is(.form-field input, .form-field select, .form-field textarea,
+  .cot-campo input, .cot-campo select, .cot-campo textarea) {
+  background: #fff;
+  border-color: var(--tc-line-2);
+  color: #0A1428;
+}
+body:not(.portada-clara) :is(.form-field input, .form-field select, .form-field textarea,
+  .cot-campo input, .cot-campo select, .cot-campo textarea):focus {
+  background: #fff;
+  border-color: var(--gg-blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+body:not(.portada-clara) :is(.form-field, .cot-campo) ::placeholder { color: #94A3B8; }
+body:not(.portada-clara) .cot-paso__n { background: #EEF2F8; }
+body:not(.portada-clara) .contact-form__result a { color: var(--gg-blue); }
+
+/* ---------- Lo que sigue OSCURO a propósito ---------- */
+/* El footer ancla el sitio: navy, como en la portada. Se le devuelven las variables. */
+body:not(.portada-clara) :is(.site-footer, .tc-oscuro, .cta-final, .navidad-oferta__caja) {
+  --color-bg:          #0A1428;
+  --color-surface:     #0d1a30;
+  --color-surface-2:   #0f1f38;
+  --color-card:        rgba(255,255,255,0.03);
+  --color-text:        #FFFFFF;
+  --color-text-muted:  #A8B3CF;
+  --color-text-soft:   #7d8bab;
+  --color-line:        rgba(37,99,235,0.12);
+  --gg-white:          #FFFFFF;
+  color: #A8B3CF;
+}
+body:not(.portada-clara) .site-footer { background: #050d1a; }
+body:not(.portada-clara) :is(.site-footer, .tc-oscuro, .cta-final, .navidad-oferta__caja) .campana-ahora.campana-ahora { color: #FFB627; }

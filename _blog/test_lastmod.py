@@ -47,12 +47,38 @@ class Calcular(unittest.TestCase):
         self.assertEqual(cambiadas, [])
         self.assertIn("<lastmod>2026-10-07</lastmod>", nuevo)
 
-    def test_el_blog_no_se_toca(self):
+    def test_articulo_editado_sin_tocar_modificado_recibe_hoy(self):
+        # El caso real del 15-12: el articulo de mantencion cambio su title el 23-11
+        # y publicar.py lo seguia fechando con su `modificado: 2026-11-10`.
         loc = S + "/blog/un-articulo/"
-        sm = sitemap((loc, "2026-11-20"))
-        nuevo, est, _ = lastmod.calcular(sm, {}, HOY, lambda l: PAG)
-        self.assertEqual(nuevo, sm)
-        self.assertEqual(est, {})
+        estado = {loc: {"huella": lastmod.huella_main(PAG), "fecha": "2026-11-10"}}
+        otra = PAG.replace("Texto", "Texto nuevo")
+        nuevo, est, cambiadas = lastmod.calcular(sitemap((loc, "2026-11-10")), estado, HOY, lambda l: otra)
+        self.assertIn("<lastmod>2026-11-28</lastmod>", nuevo)
+        self.assertEqual(cambiadas, [loc])
+
+    def test_en_el_blog_publicar_no_hace_retroceder_la_fecha(self):
+        # publicar.py corre antes que --aplicar y reescribe el lastmod con `modificado:`.
+        loc = S + "/blog/un-articulo/"
+        estado = {loc: {"huella": lastmod.huella_main(PAG), "fecha": "2026-11-23"}}
+        nuevo, est, cambiadas = lastmod.calcular(sitemap((loc, "2026-11-10")), estado, HOY, lambda l: PAG)
+        self.assertIn("<lastmod>2026-11-23</lastmod>", nuevo)
+        self.assertEqual(cambiadas, [])
+        self.assertEqual(est, estado)
+
+    def test_en_el_blog_un_modificado_mas_nuevo_se_respeta(self):
+        loc = S + "/blog/un-articulo/"
+        estado = {loc: {"huella": lastmod.huella_main(PAG), "fecha": "2026-11-23"}}
+        nuevo, est, _ = lastmod.calcular(sitemap((loc, "2026-12-01")), estado, HOY, lambda l: PAG)
+        self.assertIn("<lastmod>2026-12-01</lastmod>", nuevo)
+        self.assertEqual(est[loc]["fecha"], "2026-11-23")
+
+    def test_fuera_del_blog_manda_solo_el_main(self):
+        # Sin segundo dueno: un lastmod mas nuevo a mano no se queda.
+        loc = S + "/servicios/"
+        estado = {loc: {"huella": lastmod.huella_main(PAG), "fecha": "2026-11-03"}}
+        nuevo, _, _ = lastmod.calcular(sitemap((loc, "2026-12-01")), estado, HOY, lambda l: PAG)
+        self.assertIn("<lastmod>2026-11-03</lastmod>", nuevo)
 
     def test_url_sin_lastmod_lo_recibe_respetando_crlf(self):
         loc = S + "/paginas-web-por-rubro/"
@@ -79,6 +105,19 @@ class Repo(unittest.TestCase):
         self.assertGreater(len(estado), 30)
         fechas = sorted({v["fecha"] for v in estado.values()})
         self.assertGreater(len(fechas), 3, "si todas tienen la misma fecha, la carga inicial no leyo el historial")
+
+    def test_el_blog_esta_en_el_estado(self):
+        estado = lastmod.cargar_estado()
+        blog = [u for u in estado if lastmod.es_blog(u)]
+        self.assertGreater(len(blog), 30)
+        self.assertGreater(len({estado[u]["fecha"] for u in blog}), 3)
+
+    def test_el_articulo_de_mantencion_declara_su_cambio_del_23_11(self):
+        loc = S + "/blog/que-incluye-la-mantencion-de-una-pagina-web/"
+        with open(lastmod.SITEMAP, encoding="utf-8") as f:
+            sm = f.read()
+        bloque = next(m.group(1) for m in lastmod.URL_RE.finditer(sm) if "<loc>%s</loc>" % loc in m.group(1))
+        self.assertGreaterEqual(lastmod._fecha_en(bloque), "2026-11-23")
 
 
 if __name__ == "__main__":

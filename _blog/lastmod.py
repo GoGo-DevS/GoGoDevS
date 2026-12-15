@@ -8,10 +8,18 @@ POR QUE EXISTE
   del 26-11 encontro esa pagina sin rastrear desde el 18-10.
 
 QUE HACE
-  Por cada URL del sitemap que NO es del blog (el blog lo fecha publicar.py con
-  la fecha de cada articulo) guarda una huella del <main> de su HTML. Si la
+  Por cada URL del sitemap guarda una huella del <main> de su HTML. Si la
   huella cambia, el lastmod pasa a ser hoy; si no, queda la fecha guardada. El
   pie comun, el CSS o los scripts no cuentan: solo el contenido principal.
+
+  EL BLOG (desde el 15-12-2026): antes quedaba fuera porque publicar.py le pone
+  la fecha del articulo o su `modificado:`. Pero editar un articulo sin tocar
+  `modificado:` no movia nada: el de mantencion cambio su title el 23-11 y el
+  sitemap siguio diciendo 2026-11-10; Google no lo volvio a rastrear desde el
+  20-11 (ronda SEO del 15-12). Ahora el blog tambien se fecha por su <main>, y
+  como publicar.py sigue escribiendo su fecha en cada corrida, en el blog vale
+  la MAS NUEVA de las dos: ninguna de las dos lo hace retroceder. La carga
+  inicial del blog salio del historial de git, igual que la del 28-11.
 
   El estado vive en _blog/lastmod_main.json (URL -> huella y fecha). La primera
   carga (28-11) salio del historial de git: la fecha del ultimo commit que
@@ -33,6 +41,7 @@ SITEMAP = os.path.join(RAIZ, "sitemap.xml")
 URL_RE = re.compile(r"<url>(.*?)</url>", re.S)
 LOC_RE = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
 LASTMOD_RE = re.compile(r"<lastmod>[^<]*</lastmod>")
+LASTMOD_VAL_RE = re.compile(r"<lastmod>([^<]*)</lastmod>")
 MAIN_RE = re.compile(r"<main\b.*?</main>", re.S)
 
 
@@ -57,8 +66,19 @@ def huella_main(texto):
 
 
 def gestionada(loc):
-    """Las URLs del blog las fecha publicar.py (fecha del articulo)."""
-    return loc.startswith(SITIO + "/") and not loc.startswith(SITIO + "/blog/")
+    """Todas las URLs del sitio, el blog incluido (15-12-2026)."""
+    return loc.startswith(SITIO + "/")
+
+
+def es_blog(loc):
+    """El blog tiene un segundo dueno del lastmod: publicar.py, que escribe la fecha
+    del articulo o su `modificado:`. Ahi gana la fecha mas nueva de las dos."""
+    return loc.startswith(SITIO + "/blog/")
+
+
+def _fecha_en(bloque):
+    m = LASTMOD_VAL_RE.search(bloque)
+    return m.group(1).strip() if m else ""
 
 
 def ruta_de(loc, raiz=RAIZ):
@@ -93,6 +113,8 @@ def calcular(sitemap, estado, hoy, leer_main):
             fecha = hoy.isoformat()
             nuevo_estado[loc] = {"huella": h, "fecha": fecha}
             cambiadas.append(loc)
+        if es_blog(loc) and _fecha_en(bloque) > fecha:
+            fecha = _fecha_en(bloque)  # el `modificado:` de publicar.py es mas nuevo
         if LASTMOD_RE.search(bloque):
             bloque = LASTMOD_RE.sub("<lastmod>%s</lastmod>" % fecha, bloque, count=1)
         else:
@@ -147,9 +169,11 @@ def revisar():
         if html is None:
             continue
         previo = estado.get(loc)
-        lm = re.search(r"<lastmod>([^<]*)</lastmod>", m.group(1))
+        lm = _fecha_en(m.group(1))
         if not previo or previo.get("huella") != huella_main(html):
             errores.append("%s: su <main> cambio y el lastmod no (corre python _blog/sitio_comun.py --aplicar)" % loc)
-        elif not lm or lm.group(1) != previo["fecha"]:
-            errores.append("%s: lastmod %s distinto del estado %s (corre --aplicar)" % (loc, lm.group(1) if lm else "-", previo["fecha"]))
+        elif es_blog(loc) and lm < previo["fecha"]:
+            errores.append("%s: lastmod %s anterior al ultimo cambio del <main> %s (corre --aplicar)" % (loc, lm or "-", previo["fecha"]))
+        elif not es_blog(loc) and lm != previo["fecha"]:
+            errores.append("%s: lastmod %s distinto del estado %s (corre --aplicar)" % (loc, lm or "-", previo["fecha"]))
     return errores

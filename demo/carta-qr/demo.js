@@ -27,4 +27,8 @@
     avisar(enlace.dataset.demo);
   });
   caja.addEventListener("click", () => caja.classList.remove("visible"));
+  // Atajo de la franja: abre el primer plato que tiene 3D.
+  const atajo = document.querySelector("[data-demo-3d]");
+  const primero = document.querySelector(".boton-3d");
+  if (atajo && primero) atajo.addEventListener("click", () => primero.click());
 })();

@@ -1,0 +1,7 @@
+# Demo de la carta QR para restaurantes (Mostrador de GoGoDevS).
+# Restaurante, platos y precios inventados: la pagina no se indexa.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>
+# Los modelos 3D (.glb) con su tipo correcto, para el visor y la realidad aumentada.
+AddType model/gltf-binary .glb

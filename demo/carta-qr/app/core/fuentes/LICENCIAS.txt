@@ -1,0 +1,7 @@
+Fuentes de la carta pública de Mostrador, servidas desde este mismo servidor.
+
+- Bricolage Grotesque (Mathieu Triay, Ateliers Triay)
+- Figtree (Erik Kennedy)
+
+Ambas bajo la SIL Open Font License 1.1: https://openfontlicense.org
+Bajadas de Google Fonts (subconjunto latino) el 15-12-2026.

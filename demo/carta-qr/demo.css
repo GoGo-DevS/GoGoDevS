@@ -1,0 +1,46 @@
+/* Capa de la demo estática (exportar_carta). Usa los mismos tokens de publico.css. */
+.cinta-demo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px 10px 18px; background: #0b1316; color: #e9eff1; font-size: 0.88rem;
+}
+.cinta-demo p { margin: 0; line-height: 1.3; }
+.cinta-demo .boton { min-height: 38px; padding: 0 0.95rem; font-size: 0.85rem; background: #fff; color: #0e1a20; flex: none; }
+.hoja-demo-cuerpo { display: grid; gap: 12px; padding: 14px 20px calc(18px + var(--abajo)); }
+.hoja-demo-cuerpo h2 { font-size: 1.6rem; font-weight: 750; text-wrap: balance; }
+.demo-rotulo { color: var(--acento); font-weight: 700; font-size: 0.85rem; margin: 0; }
+.intro-pasos { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 10px; }
+.intro-pasos li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.intro-pasos .opcion-icono { width: 44px; height: 44px; border-radius: 14px; }
+.intro-pasos .opcion-icono .icono { width: 22px; height: 22px; }
+.hoja-demo .boton-texto { justify-self: center; }
+.hoja-demo .tarjeta { box-shadow: none; background: var(--superficie-2); }
+.hoja-demo .contador-chico { background: var(--superficie); }
+.hoja-demo-enviado { justify-items: center; text-align: center; }
+.hoja-demo-enviado .pasos { width: 100%; text-align: left; background: var(--superficie-2); box-shadow: none; padding: 6px 16px; border-radius: var(--radio); }
+.hoja-demo-enviado .paso { transition: color 0.4s; }
+.hoja-demo-enviado .paso-marca { background: var(--superficie); box-shadow: inset 0 0 0 1.5px var(--linea); transition: background-color 0.4s, color 0.4s, box-shadow 0.4s; }
+.hoja-demo-enviado .paso.alcanzado:not(.actual) .paso-marca { box-shadow: none; }
+.hoja-demo-enviado .paso-marca .icono { transition: opacity 0.3s; }
+.hoja-demo-enviado .paso:not(.alcanzado) .paso-marca .icono { opacity: 0; }
+/* El título recibe el foco al abrir la hoja (lectores de pantalla), sin anillo visible. */
+.hoja-demo [tabindex="-1"]:focus { outline: none; }
+.comanda-demo {
+  width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--radio-foto);
+  background: var(--superficie); border: 1.5px dashed var(--linea); font-variant-numeric: tabular-nums;
+}
+.comanda-cabeza { display: flex; gap: 10px; align-items: baseline; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--linea); }
+.comanda-cabeza strong { font-family: var(--fuente-titulo); font-size: 1.3rem; }
+.comanda-cabeza span { font-weight: 700; color: var(--acento); }
+.comanda-cabeza time { margin-left: auto; color: var(--texto-2); font-size: 0.85rem; }
+.comanda-demo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.comanda-demo b { display: inline-block; min-width: 1.6rem; }
+.demo-local { display: grid; gap: 8px; width: 100%; text-align: left; margin-top: 6px; }
+.llamado-demo { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; border: 1.5px dashed var(--linea); }
+.llamado-demo > span:last-child { display: grid; line-height: 1.25; }
+.llamado-demo small { color: var(--texto-2); }
+.creditos-demo { max-width: 820px; margin: 0 auto; padding: 0 16px 8px; font-size: 0.82rem; color: var(--texto-3); }
+.creditos-demo summary { cursor: pointer; font-weight: 650; color: var(--texto-2); min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.creditos-demo ul { padding-left: 1.1rem; margin: 6px 0 0; }
+.creditos-demo a { color: inherit; }
+.pagina-carta .creditos-demo { margin-top: -90px; position: relative; }
+.pagina-carta .creditos-demo + .pie-publico { margin-top: 0; }

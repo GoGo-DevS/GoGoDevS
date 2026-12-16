@@ -4,185 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Menu · Caleta Demo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="mostrador.css">
+  
+  <meta name="theme-color" content="#1F5F7A">
+  <link rel="preload" href="app/core/fuentes/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="app/core/fuentes/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app/core/publico.css">
+
   
   <meta name="robots" content="noindex">
+  <link rel="preload" as="image" href="fotos/cc6cb886497947bb9f2bd8b8a1ca50bc.webp" fetchpriority="high">
 
 
+  <link rel="stylesheet" href="demo.css">
 </head>
-<body style="--primario: #1F5F7A">
-<div class="franja-demo"><p><strong>This is a demo</strong>A QR menu for restaurants: a code on every table, photos, dishes in 3D and in English.</p><div class="franja-acciones"><button type="button" class="boton boton-secundario boton-chico" data-demo-3d>See a dish in 3D</button><a class="boton boton-chico" href="https://wa.me/56956392509?text=Hi%2C%20I%20saw%20the%20QR%20menu%20demo%20and%20I%27m%20interested%20for%20my%20restaurant" target="_blank" rel="noopener">I want this menu</a></div></div>
+<body style="--primario: #1F5F7A; --sobre-primario: #ffffff">
+<div class="cinta-demo"><p>This is how your restaurant&#x27;s menu could look</p><a class="boton" href="https://wa.me/56956392509?text=Hi%2C%20I%20saw%20the%20QR%20menu%20demo%20and%20I%27m%20interested%20for%20my%20restaurant" target="_blank" rel="noopener">I want this menu</a></div>
   
-<div class="con-barra-mesa">
-<header class="cabecera-publica">
-  <a class="marca" href="en.html">
-    <span class="marca-emoji">🍽️</span>
-    <span>
-      <strong>Caleta Demo</strong>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-buscar" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="i-cerrar" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-mas" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol>
+<symbol id="i-menos" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol>
+<symbol id="i-garzon" viewBox="0 0 256 256"><path d="M168,224a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224ZM227.39,60.32a111.36,111.36,0,0,0-39.12-43.08,8,8,0,1,0-8.54,13.53,94.13,94.13,0,0,1,33.46,36.91,8,8,0,0,0,14.2-7.36ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.53A111.36,111.36,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z"/></symbol>
+<symbol id="i-cuenta" viewBox="0 0 256 256"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol>
+<symbol id="i-pedido" viewBox="0 0 256 256"><path d="M216,64H176a48,48,0,0,0-96,0H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm88,168H40V80H216Z"/></symbol>
+<symbol id="i-tres-d" viewBox="0 0 256 256"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></symbol>
+<symbol id="i-del_mar" viewBox="0 0 256 256"><path d="M168,76a12,12,0,1,1-12-12A12,12,0,0,1,168,76Zm48.72,67.64c-19.37,34.9-55.44,53.76-107.24,56.1l-22,51.41A8,8,0,0,1,80.1,256l-.51,0a8,8,0,0,1-7.19-5.78L57.6,198.39,5.8,183.56a8,8,0,0,1-1-15.05l51.41-22c2.35-51.78,21.21-87.84,56.09-107.22,24.75-13.74,52.74-15.84,71.88-15.18,18.64.64,36,4.27,38.86,6a8,8,0,0,1,2.83,2.83c1.69,2.85,5.33,20.21,6,38.85C232.55,90.89,230.46,118.89,216.72,143.64Zm-55.18,29a52.11,52.11,0,0,1-33.4-44.78A52.09,52.09,0,0,1,83.37,94.47q-10.45,23.79-11.3,57.59a8,8,0,0,1-4.85,7.17L31.83,174.37l34.45,9.86a8,8,0,0,1,5.49,5.5l9.84,34.44,15.16-35.4a8,8,0,0,1,7.17-4.84Q137.71,183.12,161.54,172.64ZM212.42,43.57c-14.15-3-64.1-11-100.3,14.75a81.21,81.21,0,0,0-16,15.07,36,36,0,0,0,39.35,38.44,8,8,0,0,1,8.73,8.73,36,36,0,0,0,38.47,39.34,80.81,80.81,0,0,0,15-16C223.42,107.73,215.42,57.74,212.42,43.57Z"/></symbol>
+<symbol id="i-vegetariano" viewBox="0 0 256 256"><path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.93,116.21,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22.09-36.47,74.6-56.44,141.31-54.06C210.2,114.89,190.22,167.41,153.75,189.5Z"/></symbol>
+<symbol id="i-vegano" viewBox="0 0 256 256"><path d="M247.63,47.89a8,8,0,0,0-7.52-7.52c-51.76-3-93.32,12.74-111.18,42.22-11.8,19.49-11.78,43.16-.16,65.74a71.34,71.34,0,0,0-14.17,27L98.33,159c7.82-16.33,7.52-33.35-1-47.49-13.2-21.79-43.67-33.47-81.5-31.25a8,8,0,0,0-7.52,7.52c-2.23,37.83,9.46,68.3,31.25,81.5A45.82,45.82,0,0,0,63.44,176,54.58,54.58,0,0,0,87,170.33l25,25V224a8,8,0,0,0,16,0V194.51a55.61,55.61,0,0,1,12.27-35,73.91,73.91,0,0,0,33.31,8.4,60.9,60.9,0,0,0,31.83-8.86C234.89,141.21,250.67,99.65,247.63,47.89ZM47.81,155.6C32.47,146.31,23.79,124.32,24,96c28.32-.24,50.31,8.47,59.6,23.81,4.85,8,5.64,17.33,2.46,26.94L61.65,122.34a8,8,0,0,0-11.31,11.31l24.41,24.41C65.14,161.24,55.82,160.45,47.81,155.6Zm149.31-10.22c-13.4,8.11-29.15,8.73-45.15,2l53.69-53.7a8,8,0,0,0-11.31-11.31L140.65,136c-6.76-16-6.15-31.76,2-45.15,13.94-23,47-35.82,89.33-34.83C232.94,98.34,220.14,131.44,197.12,145.38Z"/></symbol>
+<symbol id="i-sin_gluten" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38l9.73,10.71Q49.91,56,48,56a8,8,0,0,0-8,8v80a88.1,88.1,0,0,0,88,88h0a87.82,87.82,0,0,0,61.21-24.78l12.87,14.16a8,8,0,1,0,11.84-10.76ZM136.29,149A88.17,88.17,0,0,0,128,163.37a88.16,88.16,0,0,0-72-51V72.44a71.31,71.31,0,0,1,13.18,2.75ZM120,215.56A72.1,72.1,0,0,1,56,144V128.44A72.1,72.1,0,0,1,120,200Zm16,0V200a72.09,72.09,0,0,1,11.36-38.81l31.08,34.19A71.85,71.85,0,0,1,136,215.56ZM216,144a88.13,88.13,0,0,1-3.15,23.4,8,8,0,0,1-7.71,5.88A7.79,7.79,0,0,1,203,173a8,8,0,0,1-5.59-9.83A72.55,72.55,0,0,0,200,144V128.43a71.07,71.07,0,0,0-24.56,7.33,8,8,0,1,1-7.24-14.26,86.64,86.64,0,0,1,31.8-9.14V72.45a72.33,72.33,0,0,0-50.35,29.36,8,8,0,1,1-13-9.39,88.15,88.15,0,0,1,25.16-23.3C152.62,49.8,135.45,37.74,128,33.2A100.2,100.2,0,0,0,104.6,53.14,8,8,0,1,1,92.39,42.81a112.32,112.32,0,0,1,32-26,8,8,0,0,1,7.16,0c1.32.66,30.27,15.43,44.59,45.15A87.91,87.91,0,0,1,208,56a8,8,0,0,1,8,8Z"/></symbol>
+<symbol id="i-picante" viewBox="0 0 256 256"><path d="M167.27,40.42A40.06,40.06,0,0,0,128,8a8,8,0,0,0,0,16,24,24,0,0,1,22.85,16.66A64.08,64.08,0,0,0,96,104c0,46.75-25.75,78-76.53,93a16,16,0,0,0,1.77,31.13A264.8,264.8,0,0,0,66.75,232c40.78,0,86.16-9.15,117.53-35.46C210.64,174.44,224,143.3,224,104h0A64.07,64.07,0,0,0,167.27,40.42ZM160,56a48.07,48.07,0,0,1,45.37,32.37L192,95,163.58,80.83a8,8,0,0,0-7.16,0L128,95l-13.37-6.68A48.08,48.08,0,0,1,160,56Zm14,128.3c-18,15.07-43.6,25.26-74.12,29.47A254.08,254.08,0,0,1,24,212.37h0v0c57.23-16.87,87.63-54,88-107.42l12.44,6.22a8,8,0,0,0,7.16,0L160,96.93l28.42,14.21a8,8,0,0,0,7.16,0l12.41-6.2C207.78,138.84,196.35,165.54,174,184.29Z"/></symbol>
+<symbol id="i-para_compartir" viewBox="0 0 256 256"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol>
+<symbol id="i-listo" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-listo-circulo" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-volver" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+<symbol id="i-seguir" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+<symbol id="i-cocina" viewBox="0 0 256 256"><path d="M240,112a56.06,56.06,0,0,0-56-56c-1.77,0-3.54.1-5.29.26a56,56,0,0,0-101.42,0C75.54,56.1,73.77,56,72,56A56,56,0,0,0,48,162.59V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V162.59A56.09,56.09,0,0,0,240,112Zm-48,96H64V167.42a55.49,55.49,0,0,0,8,.58H184a55.49,55.49,0,0,0,8-.58Zm-8-56H170.25l5.51-22.06a8,8,0,0,0-15.52-3.88L153.75,152H136V128a8,8,0,0,0-16,0v24H102.25l-6.49-25.94a8,8,0,1,0-15.52,3.88L85.75,152H72a40,40,0,0,1,0-80l.58,0A55.21,55.21,0,0,0,72,80a8,8,0,0,0,16,0,40,40,0,0,1,80,0,8,8,0,0,0,16,0,55.21,55.21,0,0,0-.58-8l.58,0a40,40,0,0,1,0,80Z"/></symbol>
+<symbol id="i-mesa" viewBox="0 0 256 256"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol>
+<symbol id="i-foto" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol>
+<symbol id="i-ubicacion" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="i-estrella" viewBox="0 0 256 256"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
+<symbol id="i-tocar" viewBox="0 0 256 256"><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></symbol>
+<symbol id="i-olla" viewBox="0 0 256 256"><path d="M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z"/></symbol>
+</svg>
+
+<div class="pagina-publica pagina-carta con-mesa">
+  
+  <header class="portada">
+    <img class="portada-foto" src="fotos/cc6cb886497947bb9f2bd8b8a1ca50bc.webp" alt="" fetchpriority="high" decoding="async">
+    <div class="portada-velo" aria-hidden="true"></div>
+    <div class="portada-arriba">
+      <span></span>
+      <nav class="idiomas" aria-label="Idioma · Language">
+        <a href="index.html" lang="es" aria-label="Español">ES</a>
+        <a href="en.html" lang="en" aria-label="English" aria-current="true">EN</a>
+      </nav>
+    </div>
+    <div class="portada-texto">
+      <span class="pildora-vidrio"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mesa"></use></svg>You are at Mesa 4</span>
+      <h1>Caleta Demo</h1>
       
-        <small>Cocina de mar · carta de ejemplo · Todos los días 12:30 a 22:00</small>
+        <p>Cocina de mar · carta de ejemplo · Todos los días 12:30 a 22:00</p>
       
-    </span>
-  </a>
+    </div>
+  </header>
+
   
-  <div class="cabecera-acciones">
-    <a class="enlace-idioma" href="index.html"
-       lang="es">Español</a>
+  <main class="contenido-publico">
     
-      <a class="enlace-carrito" href="#" data-demo="carrito" aria-label="View order">
-        🛒 
-      </a>
-    
-  </div>
+<div class="hoja-carta">
+  <h2 class="visualmente-oculto">Menu</h2>
 
-</header>
-<div class="aviso-demo">Sample menu: platform demo</div>
-
-
-<main class="contenido-publico">
-  
-  <div class="carta-hero">
-    <h1 class="titulo-seccion">Menu</h1>
-    <p>You are at <strong>Mesa 4</strong></p>
-  </div>
-
-  
-    <section class="favoritos">
-      <h2>House favorites</h2>
-      <div class="favoritos-lista">
-        
-          <article class="favorito "
-                   data-etiquetas="del_mar ">
-            <div class="marco-foto">
-              <img class="foto-plato" src="fotos/fb83843f7d184c59a7e64f790aec7ea5.webp" alt="Cheese &amp; shrimp empanada" loading="lazy" decoding="async">
-
-              
-            </div>
-            <div class="favorito-cuerpo">
-              <h3>Cheese &amp; shrimp empanada</h3>
-              <p class="suave">Fried to order, with shrimp and melted cheese</p>
-              <div class="favorito-pie">
-                <span class="precio"><strong>$3.900</strong></span>
-                <div class="plato-pie">
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-</div>
-              </div>
-            </div>
-          </article>
-        
-          <article class="favorito "
-                   data-etiquetas="del_mar ">
-            <div class="marco-foto">
-              <img class="foto-plato" src="fotos/505cdfbb8d0c405ea2b91259c356234d.webp" alt="Seafood stew" loading="lazy" decoding="async">
-
-              
-            </div>
-            <div class="favorito-cuerpo">
-              <h3>Seafood stew</h3>
-              <p class="suave">Shellfish and catch of the day broth, served in clay</p>
-              <div class="favorito-pie">
-                <span class="precio"><strong>$14.900</strong></span>
-                <div class="plato-pie">
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-</div>
-              </div>
-            </div>
-          </article>
-        
-          <article class="favorito "
-                   data-etiquetas="vegetariano ">
-            <div class="marco-foto">
-              <img class="foto-plato" src="fotos/395189fff56444c9b9746bae189698f3.webp" alt="Chocolate strawberry cake" loading="lazy" decoding="async">
-
-              <span class="sello-3d">3D</span>
-            </div>
-            <div class="favorito-cuerpo">
-              <h3>Chocolate strawberry cake</h3>
-              <p class="suave">Chocolate sponge with fresh strawberries</p>
-              <div class="favorito-pie">
-                <span class="precio"><strong>$4.900</strong></span>
-                <div class="plato-pie">
-  <button type="button" class="boton-3d" data-modelo="3d/1b6223ab0c9e405d8ccdad99bcbcbedb.glb"
-          data-nombre="Chocolate strawberry cake" data-poster="fotos/395189fff56444c9b9746bae189698f3.webp">View in 3D</button>
-
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-</div>
-              </div>
-            </div>
-          </article>
-        
-          <article class="favorito "
-                   data-etiquetas="del_mar para_compartir ">
-            <div class="marco-foto">
-              <img class="foto-plato" src="fotos/90e84ae50efc4ad1bf35dec30a046485.webp" alt="Razor clams parmesan" loading="lazy" decoding="async">
-
-              
-            </div>
-            <div class="favorito-cuerpo">
-              <h3>Razor clams parmesan</h3>
-              <p class="suave">Twelve clams baked with parmesan cheese</p>
-              <div class="favorito-pie">
-                <span class="precio"><strong>$10.900</strong></span>
-                <div class="plato-pie">
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-</div>
-              </div>
-            </div>
-          </article>
-        
-          <article class="favorito "
-                   data-etiquetas="del_mar ">
-            <div class="marco-foto">
-              <img class="foto-plato" src="fotos/35876624eb824b9fbe90d0cc55bfb9e5.webp" alt="Crab pie" loading="lazy" decoding="async">
-
-              
-            </div>
-            <div class="favorito-cuerpo">
-              <h3>Crab pie</h3>
-              <p class="suave">Crab meat, cream and baked cheese</p>
-              <div class="favorito-pie">
-                <span class="precio"><strong>$12.500</strong></span>
-                <div class="plato-pie">
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-</div>
-              </div>
-            </div>
-          </article>
-        
-      </div>
-    </section>
-  
-
-  
-    <nav class="chips" aria-label="Categorías">
+  <div class="barra-secciones" data-barra>
+    <button type="button" class="boton-icono" data-abrir-busqueda aria-label="Search the menu" aria-expanded="false" aria-controls="busqueda"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-buscar"></use></svg></button>
+    <div class="busqueda" id="busqueda" data-busqueda hidden>
+      <label class="visualmente-oculto" for="buscar-plato">Search the menu</label>
+      <input id="buscar-plato" type="search" placeholder="Find a dish" autocomplete="off" enterkeyhint="search" data-buscar>
+      <button type="button" class="boton-texto" data-cerrar-busqueda>Cancel</button>
+    </div>
+    <nav class="pestanas" aria-label="Categories" data-pestanas>
+      <a href="#favoritos"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"></use></svg>Favorites</a>
       
         <a href="#cat-11">Starters</a>
       
@@ -194,788 +98,827 @@
       
         <a href="#cat-15">Drinks</a>
       
+      
     </nav>
-  
-
-  
-    <div class="chips chips-filtro" role="group" aria-label="Filtrar">
-      
-        <button type="button" data-filtro="del_mar" aria-pressed="false">Seafood</button>
-      
-        <button type="button" data-filtro="vegetariano" aria-pressed="false">Vegetarian</button>
-      
-        <button type="button" data-filtro="vegano" aria-pressed="false">Vegan</button>
-      
-        <button type="button" data-filtro="sin_gluten" aria-pressed="false">Gluten free</button>
-      
-        <button type="button" data-filtro="picante" aria-pressed="false">Spicy</button>
-      
-        <button type="button" data-filtro="para_compartir" aria-pressed="false">To share</button>
-      
-    </div>
-  
-
-  
-    
-      <section id="cat-11" class="seccion-categoria">
-        <h2>Starters</h2>
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar ">
-  <div class="plato-datos">
-    <h3>Cheese &amp; shrimp empanada</h3>
-    <p class="suave">Fried to order, with shrimp and melted cheese</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.900</p>
-      
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
   </div>
-  
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/fb83843f7d184c59a7e64f790aec7ea5.webp" alt="Cheese &amp; shrimp empanada" loading="lazy" decoding="async">
 
+  
+    <div class="filtros" role="group" aria-label="Filter by">
+      
+        <button type="button" class="filtro" data-filtro="del_mar" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg>Seafood</button>
+      
+        <button type="button" class="filtro" data-filtro="vegetariano" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg>Vegetarian</button>
+      
+        <button type="button" class="filtro" data-filtro="vegano" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegano"></use></svg>Vegan</button>
+      
+        <button type="button" class="filtro" data-filtro="sin_gluten" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-sin_gluten"></use></svg>Gluten free</button>
+      
+        <button type="button" class="filtro" data-filtro="picante" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-picante"></use></svg>Spicy</button>
+      
+        <button type="button" class="filtro" data-filtro="para_compartir" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-para_compartir"></use></svg>To share</button>
       
     </div>
   
+
+  
+    <section id="favoritos" class="favoritos" data-seccion aria-labelledby="titulo-favoritos">
+      <h2 id="titulo-favoritos">House favorites</h2>
+      <div class="favoritos-carril">
+        
+          <article class="favorito" data-plato="28"
+                   data-etiquetas="del_mar "
+                   data-texto="Empanada de queso camarón Cheese &amp; shrimp empanada Fried to order, with shrimp and melted cheese">
+            <button type="button" class="favorito-abrir" data-abrir="28" aria-haspopup="dialog">
+              <img src="fotos/ab07b3d7a918417eb75821e8059d1335.webp" alt="" width="600" height="750" loading="lazy" decoding="async">
+              <span class="favorito-velo" aria-hidden="true"></span>
+              
+              <span class="favorito-texto">
+                <span class="favorito-nombre">Cheese &amp; shrimp empanada</span>
+                <span class="favorito-precio">$3.900</span>
+              </span>
+            </button>
+            
+<form class="sumar sumar-vidrio" method="post" action="#" data-agregar="28">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Cheese &amp; shrimp empanada"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
+          </article>
+        
+          <article class="favorito" data-plato="32"
+                   data-etiquetas="del_mar "
+                   data-texto="Paila marina Seafood stew Shellfish and catch of the day broth, served in clay">
+            <button type="button" class="favorito-abrir" data-abrir="32" aria-haspopup="dialog">
+              <img src="fotos/1d7134f049bf47628433ec64ff2186d3.webp" alt="" width="600" height="750" loading="lazy" decoding="async">
+              <span class="favorito-velo" aria-hidden="true"></span>
+              
+              <span class="favorito-texto">
+                <span class="favorito-nombre">Seafood stew</span>
+                <span class="favorito-precio">$14.900</span>
+              </span>
+            </button>
+            
+<form class="sumar sumar-vidrio" method="post" action="#" data-agregar="32">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Seafood stew"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
+          </article>
+        
+          <article class="favorito" data-plato="45"
+                   data-etiquetas="vegetariano "
+                   data-texto="Torta de chocolate con frutillas Chocolate strawberry cake Chocolate sponge with fresh strawberries">
+            <button type="button" class="favorito-abrir" data-abrir="45" aria-haspopup="dialog">
+              <img src="fotos/5250602161e74b8883ce37a071356969.webp" alt="" width="600" height="750" loading="lazy" decoding="async">
+              <span class="favorito-velo" aria-hidden="true"></span>
+              <span class="sello-3d"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>3D</span>
+              <span class="favorito-texto">
+                <span class="favorito-nombre">Chocolate strawberry cake</span>
+                <span class="favorito-precio">$4.900</span>
+              </span>
+            </button>
+            
+<form class="sumar sumar-vidrio" method="post" action="#" data-agregar="45">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Chocolate strawberry cake"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
+          </article>
+        
+          <article class="favorito" data-plato="29"
+                   data-etiquetas="del_mar para_compartir "
+                   data-texto="Machas a la parmesana Razor clams parmesan Twelve clams baked with parmesan cheese">
+            <button type="button" class="favorito-abrir" data-abrir="29" aria-haspopup="dialog">
+              <img src="fotos/390aebd17c944d26adc2d0abe5fb352d.webp" alt="" width="600" height="750" loading="lazy" decoding="async">
+              <span class="favorito-velo" aria-hidden="true"></span>
+              
+              <span class="favorito-texto">
+                <span class="favorito-nombre">Razor clams parmesan</span>
+                <span class="favorito-precio">$10.900</span>
+              </span>
+            </button>
+            
+<form class="sumar sumar-vidrio" method="post" action="#" data-agregar="29">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Razor clams parmesan"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
+          </article>
+        
+          <article class="favorito" data-plato="33"
+                   data-etiquetas="del_mar "
+                   data-texto="Pastel de jaiba Crab pie Crab meat, cream and baked cheese">
+            <button type="button" class="favorito-abrir" data-abrir="33" aria-haspopup="dialog">
+              <img src="fotos/b5e30ff72fdf4552b209e8bae8a2bca0.webp" alt="" width="600" height="750" loading="lazy" decoding="async">
+              <span class="favorito-velo" aria-hidden="true"></span>
+              
+              <span class="favorito-texto">
+                <span class="favorito-nombre">Crab pie</span>
+                <span class="favorito-precio">$12.500</span>
+              </span>
+            </button>
+            
+<form class="sumar sumar-vidrio" method="post" action="#" data-agregar="33">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Crab pie"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
+          </article>
+        
+      </div>
+    </section>
+  
+
+  
+    
+      <section id="cat-11" class="seccion-categoria" data-seccion aria-labelledby="titulo-cat-11">
+        <h2 id="titulo-cat-11">Starters</h2>
+        <div class="platos">
+          
+<article id="plato-28" class="plato con-foto"
+         data-plato="28"
+         data-etiquetas="del_mar "
+         data-texto="Empanada de queso camarón Cheese &amp; shrimp empanada Fried to order, with shrimp and melted cheese">
+  <button type="button" class="plato-abrir" data-abrir="28" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Cheese &amp; shrimp empanada</span>
+      <span class="plato-desc">Fried to order, with shrimp and melted cheese</span>
+      <span class="plato-linea">
+        <span class="precio">$3.900</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span>
+        
+      </span>
+      
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/ab07b3d7a918417eb75821e8059d1335.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
+  
+<form class="sumar" method="post" action="#" data-agregar="28">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Cheese &amp; shrimp empanada"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
+<article id="plato-29" class="plato con-foto"
+         data-plato="29"
+         data-etiquetas="del_mar para_compartir "
+         data-texto="Machas a la parmesana Razor clams parmesan Twelve clams baked with parmesan cheese">
+  <button type="button" class="plato-abrir" data-abrir="29" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Razor clams parmesan</span>
+      <span class="plato-desc">Twelve clams baked with parmesan cheese</span>
+      <span class="plato-linea">
+        <span class="precio">$10.900</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span><span class="marca-etiqueta" title="To share"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-para_compartir"></use></svg><span class="visualmente-oculto">To share</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar para_compartir ">
-  <div class="plato-datos">
-    <h3>Razor clams parmesan</h3>
-    <p class="suave">Twelve clams baked with parmesan cheese</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span><span class="etiqueta-plato">To share</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$10.900</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/390aebd17c944d26adc2d0abe5fb352d.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/90e84ae50efc4ad1bf35dec30a046485.webp" alt="Razor clams parmesan" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="29">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Razor clams parmesan"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
+<article id="plato-30" class="plato con-foto"
+         data-plato="30"
+         data-etiquetas="del_mar sin_gluten picante "
+         data-texto="Ceviche de reineta Reineta ceviche Local fish, lime, coriander and green chili">
+  <button type="button" class="plato-abrir" data-abrir="30" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Reineta ceviche</span>
+      <span class="plato-desc">Local fish, lime, coriander and green chili</span>
+      <span class="plato-linea">
+        <span class="precio">$9.500</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span><span class="marca-etiqueta" title="Gluten free"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-sin_gluten"></use></svg><span class="visualmente-oculto">Gluten free</span></span><span class="marca-etiqueta" title="Spicy"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-picante"></use></svg><span class="visualmente-oculto">Spicy</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar sin_gluten picante ">
-  <div class="plato-datos">
-    <h3>Reineta ceviche</h3>
-    <p class="suave">Local fish, lime, coriander and green chili</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span><span class="etiqueta-plato">Gluten free</span><span class="etiqueta-plato">Spicy</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$9.500</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/f52a8a3ff7cb4374b8fc7cf29937ba63.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/9206cb97c9f041628689fc5580ce186a.webp" alt="Reineta ceviche" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="30">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Reineta ceviche"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
+<article id="plato-31" class="plato con-foto"
+         data-plato="31"
+         data-etiquetas="vegetariano para_compartir "
+         data-texto="Pebre con sopaipillas Pebre with sopaipillas Six fried pumpkin breads with Chilean salsa">
+  <button type="button" class="plato-abrir" data-abrir="31" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Pebre with sopaipillas</span>
+      <span class="plato-desc">Six fried pumpkin breads with Chilean salsa</span>
+      <span class="plato-linea">
+        <span class="precio">$3.500</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span><span class="marca-etiqueta" title="To share"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-para_compartir"></use></svg><span class="visualmente-oculto">To share</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano para_compartir ">
-  <div class="plato-datos">
-    <h3>Pebre with sopaipillas</h3>
-    <p class="suave">Six fried pumpkin breads with Chilean salsa</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span><span class="etiqueta-plato">To share</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.500</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/76a635c357024739b422dfefdb9d2931.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/a0489771be1f4a6487c185ae48b2f614.webp" alt="Pebre with sopaipillas" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="31">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Pebre with sopaipillas"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
-        
+        </div>
       </section>
     
   
     
-      <section id="cat-12" class="seccion-categoria">
-        <h2>Mains</h2>
-        
+      <section id="cat-12" class="seccion-categoria" data-seccion aria-labelledby="titulo-cat-12">
+        <h2 id="titulo-cat-12">Mains</h2>
+        <div class="platos">
           
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar ">
-  <div class="plato-datos">
-    <h3>Seafood stew</h3>
-    <p class="suave">Shellfish and catch of the day broth, served in clay</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$14.900</p>
+<article id="plato-32" class="plato con-foto"
+         data-plato="32"
+         data-etiquetas="del_mar "
+         data-texto="Paila marina Seafood stew Shellfish and catch of the day broth, served in clay">
+  <button type="button" class="plato-abrir" data-abrir="32" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Seafood stew</span>
+      <span class="plato-desc">Shellfish and catch of the day broth, served in clay</span>
+      <span class="plato-linea">
+        <span class="precio">$14.900</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span>
+        
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/1d7134f049bf47628433ec64ff2186d3.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/505cdfbb8d0c405ea2b91259c356234d.webp" alt="Seafood stew" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="32">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Seafood stew"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
+<article id="plato-33" class="plato con-foto"
+         data-plato="33"
+         data-etiquetas="del_mar "
+         data-texto="Pastel de jaiba Crab pie Crab meat, cream and baked cheese">
+  <button type="button" class="plato-abrir" data-abrir="33" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Crab pie</span>
+      <span class="plato-desc">Crab meat, cream and baked cheese</span>
+      <span class="plato-linea">
+        <span class="precio">$12.500</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar ">
-  <div class="plato-datos">
-    <h3>Crab pie</h3>
-    <p class="suave">Crab meat, cream and baked cheese</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$12.500</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/b5e30ff72fdf4552b209e8bae8a2bca0.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/35876624eb824b9fbe90d0cc55bfb9e5.webp" alt="Crab pie" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="33">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Crab pie"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
+<article id="plato-34" class="plato con-foto"
+         data-plato="34"
+         data-etiquetas="del_mar sin_gluten "
+         data-texto="Reineta a la plancha Grilled reineta With Chilean salad or fries">
+  <button type="button" class="plato-abrir" data-abrir="34" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Grilled reineta</span>
+      <span class="plato-desc">With Chilean salad or fries</span>
+      <span class="plato-linea">
+        <span class="precio">$12.900</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span><span class="marca-etiqueta" title="Gluten free"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-sin_gluten"></use></svg><span class="visualmente-oculto">Gluten free</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="del_mar sin_gluten ">
-  <div class="plato-datos">
-    <h3>Grilled reineta</h3>
-    <p class="suave">With Chilean salad or fries</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span><span class="etiqueta-plato">Gluten free</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$12.900</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/b7037f8e2a3a4c90acc8dbf43ad1e352.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/6c483620d5da4bf18511c0f61637d411.webp" alt="Grilled reineta" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="34">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Grilled reineta"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
+<article id="plato-35" class="plato"
+         data-plato="35"
+         data-etiquetas="del_mar "
+         data-texto="Congrio frito con papas Fried conger eel Battered conger eel with homemade fries">
+  <button type="button" class="plato-abrir" data-abrir="35" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Fried conger eel</span>
+      <span class="plato-desc">Battered conger eel with homemade fries</span>
+      <span class="plato-linea">
+        <span class="precio">$13.900</span>
+        <span class="marca-etiqueta" title="Seafood"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-del_mar"></use></svg><span class="visualmente-oculto">Seafood</span></span>
         
-          
-<article class="tarjeta-plato agotada"
-         data-etiquetas="del_mar ">
-  <div class="plato-datos">
-    <h3>Fried conger eel</h3>
-    <p class="suave">Battered conger eel with homemade fries</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Seafood</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$13.900</p>
+      </span>
       
-
-  <span class="etiqueta-agotado">Sold out today</span>
-
-
-    </div>
-  </div>
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="35">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Fried conger eel"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
+<article id="plato-36" class="plato"
+         data-plato="36"
+         data-etiquetas="vegetariano sin_gluten "
+         data-texto="Risotto de champiñones Mushroom risotto Creamy rice with sautéed mushrooms">
+  <button type="button" class="plato-abrir" data-abrir="36" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Mushroom risotto</span>
+      <span class="plato-desc">Creamy rice with sautéed mushrooms</span>
+      <span class="plato-linea">
+        <span class="precio">$10.900</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span><span class="marca-etiqueta" title="Gluten free"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-sin_gluten"></use></svg><span class="visualmente-oculto">Gluten free</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano sin_gluten ">
-  <div class="plato-datos">
-    <h3>Mushroom risotto</h3>
-    <p class="suave">Creamy rice with sautéed mushrooms</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span><span class="etiqueta-plato">Gluten free</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$10.900</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="36">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Mushroom risotto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
-        
+        </div>
       </section>
     
   
     
-      <section id="cat-13" class="seccion-categoria">
-        <h2>To share</h2>
-        
+      <section id="cat-13" class="seccion-categoria" data-seccion aria-labelledby="titulo-cat-13">
+        <h2 id="titulo-cat-13">To share</h2>
+        <div class="platos">
           
-<article class="tarjeta-plato "
-         data-etiquetas="para_compartir ">
-  <div class="plato-datos">
-    <h3>Chorrillana for two</h3>
-    <p class="suave">Fries topped with beef, onion and fried eggs</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">To share</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$16.900</p>
+<article id="plato-37" class="plato con-foto"
+         data-plato="37"
+         data-etiquetas="para_compartir "
+         data-texto="Chorrillana del puerto Chorrillana for two Fries topped with beef, onion and fried eggs">
+  <button type="button" class="plato-abrir" data-abrir="37" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Chorrillana for two</span>
+      <span class="plato-desc">Fries topped with beef, onion and fried eggs</span>
+      <span class="plato-linea">
+        <span class="precio">$16.900</span>
+        <span class="marca-etiqueta" title="To share"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-para_compartir"></use></svg><span class="visualmente-oculto">To share</span></span>
+        
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/f5c91f50c7314c1790bd2606a031f16e.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/6c5aca20afa541a9967be356754930b5.webp" alt="Chorrillana for two" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="37">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Chorrillana for two"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
-        
+        </div>
       </section>
     
   
     
-      <section id="cat-14" class="seccion-categoria">
-        <h2>Desserts</h2>
-        
+      <section id="cat-14" class="seccion-categoria" data-seccion aria-labelledby="titulo-cat-14">
+        <h2 id="titulo-cat-14">Desserts</h2>
+        <div class="platos">
           
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano ">
-  <div class="plato-datos">
-    <h3>Chocolate strawberry cake</h3>
-    <p class="suave">Chocolate sponge with fresh strawberries</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$4.900</p>
+<article id="plato-45" class="plato con-foto"
+         data-plato="45"
+         data-etiquetas="vegetariano "
+         data-texto="Torta de chocolate con frutillas Chocolate strawberry cake Chocolate sponge with fresh strawberries">
+  <button type="button" class="plato-abrir" data-abrir="45" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Chocolate strawberry cake</span>
+      <span class="plato-desc">Chocolate sponge with fresh strawberries</span>
+      <span class="plato-linea">
+        <span class="precio">$4.900</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span>
+        <span class="chip-3d"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>View in 3D</span>
+      </span>
       
-  <button type="button" class="boton-3d" data-modelo="3d/1b6223ab0c9e405d8ccdad99bcbcbedb.glb"
-          data-nombre="Chocolate strawberry cake" data-poster="fotos/395189fff56444c9b9746bae189698f3.webp">View in 3D</button>
-
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/5250602161e74b8883ce37a071356969.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/395189fff56444c9b9746bae189698f3.webp" alt="Chocolate strawberry cake" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="45">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Chocolate strawberry cake"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      <span class="sello-3d">3D</span>
-    </div>
-  
+
 </article>
 
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano ">
-  <div class="plato-datos">
-    <h3>Carrot cake</h3>
-    <p class="suave">With cream cheese frosting and walnuts</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.900</p>
+<article id="plato-46" class="plato con-foto"
+         data-plato="46"
+         data-etiquetas="vegetariano "
+         data-texto="Queque de zanahoria Carrot cake With cream cheese frosting and walnuts">
+  <button type="button" class="plato-abrir" data-abrir="46" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Carrot cake</span>
+      <span class="plato-desc">With cream cheese frosting and walnuts</span>
+      <span class="plato-linea">
+        <span class="precio">$3.900</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span>
+        <span class="chip-3d"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>View in 3D</span>
+      </span>
       
-  <button type="button" class="boton-3d" data-modelo="3d/6bdff8b7ef534d0c863709ac675be002.glb"
-          data-nombre="Carrot cake" data-poster="fotos/0436129fac1f4e25931f0cb64722091e.webp">View in 3D</button>
-
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/d7cf389eebb041f8a7cb41a84987a789.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/0436129fac1f4e25931f0cb64722091e.webp" alt="Carrot cake" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="46">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Carrot cake"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      <span class="sello-3d">3D</span>
-    </div>
-  
+
 </article>
 
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano ">
-  <div class="plato-datos">
-    <h3>Butter croissant</h3>
-    <p class="suave">To go with your coffee</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$2.900</p>
+<article id="plato-47" class="plato con-foto"
+         data-plato="47"
+         data-etiquetas="vegetariano "
+         data-texto="Croissant de mantequilla Butter croissant To go with your coffee">
+  <button type="button" class="plato-abrir" data-abrir="47" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Butter croissant</span>
+      <span class="plato-desc">To go with your coffee</span>
+      <span class="plato-linea">
+        <span class="precio">$2.900</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span>
+        <span class="chip-3d"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>View in 3D</span>
+      </span>
       
-  <button type="button" class="boton-3d" data-modelo="3d/694c229bda7d4477a677e3354f8b98b2.glb"
-          data-nombre="Butter croissant" data-poster="fotos/c374a51e805f4797b236053cefaa12c3.webp">View in 3D</button>
-
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/d0ee25d7e7ea4796879d2e497fe0c9d6.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/c374a51e805f4797b236053cefaa12c3.webp" alt="Butter croissant" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="47">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Butter croissant"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      <span class="sello-3d">3D</span>
-    </div>
-  
+
 </article>
 
+<article id="plato-38" class="plato con-foto"
+         data-plato="38"
+         data-etiquetas="vegetariano "
+         data-texto="Leche asada Chilean baked custard ">
+  <button type="button" class="plato-abrir" data-abrir="38" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Chilean baked custard</span>
+      
+      <span class="plato-linea">
+        <span class="precio">$3.900</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano ">
-  <div class="plato-datos">
-    <h3>Chilean baked custard</h3>
-    
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.900</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/708887c5f1fa46f990e73da85cad9766.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/ea8cf32d86164f929c1efd932d92898a.webp" alt="Chilean baked custard" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="38">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Chilean baked custard"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegetariano ">
-  <div class="plato-datos">
-    <h3>Crêpe with dulce de leche</h3>
-    
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegetarian</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$4.200</p>
+<article id="plato-39" class="plato"
+         data-plato="39"
+         data-etiquetas="vegetariano "
+         data-texto="Panqueque con manjar Crêpe with dulce de leche ">
+  <button type="button" class="plato-abrir" data-abrir="39" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Crêpe with dulce de leche</span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+      <span class="plato-linea">
+        <span class="precio">$4.200</span>
+        <span class="marca-etiqueta" title="Vegetarian"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegetariano"></use></svg><span class="visualmente-oculto">Vegetarian</span></span>
+        
+      </span>
+      
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="39">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Crêpe with dulce de leche"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
+<article id="plato-40" class="plato con-foto"
+         data-plato="40"
+         data-etiquetas="vegano "
+         data-texto="Mote con huesillo Mote con huesillo Iced peach and wheat drink">
+  <button type="button" class="plato-abrir" data-abrir="40" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Mote con huesillo</span>
+      <span class="plato-desc">Iced peach and wheat drink</span>
+      <span class="plato-linea">
+        <span class="precio">$3.500</span>
+        <span class="marca-etiqueta" title="Vegan"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegano"></use></svg><span class="visualmente-oculto">Vegan</span></span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegano ">
-  <div class="plato-datos">
-    <h3>Mote con huesillo</h3>
-    <p class="suave">Iced peach and wheat drink</p>
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegan</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.500</p>
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/07f796711c244c84bf1a8b2cb5929147.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/fb9776c2aa1d4e3d827958abc0177997.webp" alt="Mote con huesillo" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="40">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Mote con huesillo"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
-        
+        </div>
       </section>
     
   
     
-      <section id="cat-15" class="seccion-categoria">
-        <h2>Drinks</h2>
-        
+      <section id="cat-15" class="seccion-categoria" data-seccion aria-labelledby="titulo-cat-15">
+        <h2 id="titulo-cat-15">Drinks</h2>
+        <div class="platos">
           
-<article class="tarjeta-plato "
-         data-etiquetas="">
-  <div class="plato-datos">
-    <h3>Pisco sour</h3>
-    
-    
-    <div class="plato-pie">
-      <p class="precio">$4.900</p>
+<article id="plato-41" class="plato"
+         data-plato="41"
+         data-etiquetas=""
+         data-texto="Pisco sour Pisco sour ">
+  <button type="button" class="plato-abrir" data-abrir="41" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Pisco sour</span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+      <span class="plato-linea">
+        <span class="precio">$4.900</span>
+        
+        
+      </span>
+      
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="41">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Pisco sour"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="vegano ">
-  <div class="plato-datos">
-    <h3>Fresh raspberry juice</h3>
-    
-    
-      <div class="etiquetas-plato">
-        <span class="etiqueta-plato">Vegan</span>
-      </div>
-    
-    <div class="plato-pie">
-      <p class="precio">$3.500</p>
+<article id="plato-42" class="plato"
+         data-plato="42"
+         data-etiquetas="vegano "
+         data-texto="Jugo natural de frambuesa Fresh raspberry juice ">
+  <button type="button" class="plato-abrir" data-abrir="42" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Fresh raspberry juice</span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+      <span class="plato-linea">
+        <span class="precio">$3.500</span>
+        <span class="marca-etiqueta" title="Vegan"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vegano"></use></svg><span class="visualmente-oculto">Vegan</span></span>
+        
+      </span>
+      
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="42">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Fresh raspberry juice"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
-        
-          
-<article class="tarjeta-plato "
-         data-etiquetas="">
-  <div class="plato-datos">
-    <h3>Soft drink (can)</h3>
-    
-    
-    <div class="plato-pie">
-      <p class="precio">$2.200</p>
+<article id="plato-43" class="plato"
+         data-plato="43"
+         data-etiquetas=""
+         data-texto="Bebida en lata Soft drink (can) ">
+  <button type="button" class="plato-abrir" data-abrir="43" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Soft drink (can)</span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+      <span class="plato-linea">
+        <span class="precio">$2.200</span>
+        
+        
+      </span>
+      
+    </span>
+    
+  </button>
   
+<form class="sumar" method="post" action="#" data-agregar="43">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Soft drink (can)"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
+
+
 </article>
 
+<article id="plato-44" class="plato con-foto"
+         data-plato="44"
+         data-etiquetas=""
+         data-texto="Café de grano Coffee ">
+  <button type="button" class="plato-abrir" data-abrir="44" aria-haspopup="dialog">
+    <span class="plato-texto">
+      <span class="plato-nombre">Coffee</span>
+      
+      <span class="plato-linea">
+        <span class="precio">$2.500</span>
         
-          
-<article class="tarjeta-plato "
-         data-etiquetas="">
-  <div class="plato-datos">
-    <h3>Coffee</h3>
-    
-    
-    <div class="plato-pie">
-      <p class="precio">$2.500</p>
+        
+      </span>
       
-
-  <form method="post" action="#" data-demo="agregar">
-    <input type="hidden" name="cantidad" value="1">
-    <button class="boton boton-chico" type="submit">Add</button>
-  </form>
-
-
-    </div>
-  </div>
+    </span>
+    <span class="plato-foto"><img class="foto-plato" src="fotos/66d068906fb34f99aa9420425110d61f.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+</span>
+  </button>
   
-    <div class="marco-foto">
-      <img class="foto-plato" src="fotos/698b337546c54ca9bd71444f231281bf.webp" alt="Coffee" loading="lazy" decoding="async">
+<form class="sumar" method="post" action="#" data-agregar="44">
+  <input type="hidden" name="cantidad" value="1">
+  <button type="submit" class="boton-sumar" aria-label="Add: Coffee"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+</form>
 
-      
-    </div>
-  
+
 </article>
 
-        
+        </div>
       </section>
     
   
 
   
 
+  <p class="sin-resultados" data-sin-resultados hidden><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-buscar"></use></svg>No dishes match that.</p>
   
+</div>
 
-  
-
-</main>
-<section class="creditos-demo"><h2>Photo and 3D model credits</h2><p>Restaurant, dishes and prices are made up for the demo. Photos adapted (size and format).</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Empanada_Frita.jpg" target="_blank" rel="noopener">Empanada de queso camarón (foto)</a> · Oscaroyarzo · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Machas_a_la_parmesana_-_Flickr_-_Marieloreto.jpg" target="_blank" rel="noopener">Machas a la parmesana (foto)</a> · mariela morales · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ceviche_de_Reineta_(Brama_australis).jpg" target="_blank" rel="noopener">Ceviche de reineta (foto)</a> · TUTOXIC · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pebre_con_tomate.jpg" target="_blank" rel="noopener">Pebre con sopaipillas (foto)</a> · Sebastian Ignacio Saavedra Meza · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paila_marina.jpg" target="_blank" rel="noopener">Paila marina (foto)</a> · Astroguato · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Pastel_de_Jaiba.jpg" target="_blank" rel="noopener">Pastel de jaiba (foto)</a> · DanitzaMan · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Reineta_a_la_matequilla.JPG" target="_blank" rel="noopener">Reineta a la plancha (foto)</a> · Lawenai · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chorrillana.jpg" target="_blank" rel="noopener">Chorrillana del puerto (foto)</a> · P R from Santiago, Chile · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Leche_asada_01.jpg" target="_blank" rel="noopener">Leche asada (foto)</a> · Foofine · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mote_con_huesillo.jpg" target="_blank" rel="noopener">Mote con huesillo (foto)</a> · Nellu Mazilu from Mobile, Terra, Sol, Milky Way · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg" target="_blank" rel="noopener">Café de grano (foto)</a> · Jubair1985 · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/strawberry_chocolate_cake" target="_blank" rel="noopener">Torta de chocolate con frutillas (modelo 3D y foto)</a> · Kuutti Siitonen · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/carrot_cake" target="_blank" rel="noopener">Queque de zanahoria (modelo 3D y foto)</a> · Greg Zaal, James Ray Cock · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/croissant" target="_blank" rel="noopener">Croissant de mantequilla (modelo 3D y foto)</a> · Greg Zaal, Dario Barresi · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li></ul></section>
+  </main>
+  <details class="creditos-demo"><summary>Photo and 3D model credits</summary><p>Restaurant, dishes and prices are made up for the demo. Photos adapted (size and format).</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Isla_Negra_20171109_fRF56.jpg" target="_blank" rel="noopener">Foto de portada</a> · Rodrigo Fernández · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Empanada_Frita.jpg" target="_blank" rel="noopener">Empanada de queso camarón (foto)</a> · Oscaroyarzo · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Machas_a_la_parmesana_-_Flickr_-_Marieloreto.jpg" target="_blank" rel="noopener">Machas a la parmesana (foto)</a> · mariela morales · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ceviche_de_Reineta_(Brama_australis).jpg" target="_blank" rel="noopener">Ceviche de reineta (foto)</a> · TUTOXIC · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pebre_con_tomate.jpg" target="_blank" rel="noopener">Pebre con sopaipillas (foto)</a> · Sebastian Ignacio Saavedra Meza · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paila_marina.jpg" target="_blank" rel="noopener">Paila marina (foto)</a> · Astroguato · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Pastel_de_Jaiba.jpg" target="_blank" rel="noopener">Pastel de jaiba (foto)</a> · DanitzaMan · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Reineta_a_la_matequilla.JPG" target="_blank" rel="noopener">Reineta a la plancha (foto)</a> · Lawenai · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chorrillana.jpg" target="_blank" rel="noopener">Chorrillana del puerto (foto)</a> · P R from Santiago, Chile · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Leche_asada_01.jpg" target="_blank" rel="noopener">Leche asada (foto)</a> · Foofine · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mote_con_huesillo.jpg" target="_blank" rel="noopener">Mote con huesillo (foto)</a> · Nellu Mazilu from Mobile, Terra, Sol, Milky Way · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg" target="_blank" rel="noopener">Café de grano (foto)</a> · Jubair1985 · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/strawberry_chocolate_cake" target="_blank" rel="noopener">Torta de chocolate con frutillas (modelo 3D y foto)</a> · Kuutti Siitonen · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/carrot_cake" target="_blank" rel="noopener">Queque de zanahoria (modelo 3D y foto)</a> · Greg Zaal, James Ray Cock · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li><li><a href="https://polyhaven.com/a/croissant" target="_blank" rel="noopener">Croissant de mantequilla (modelo 3D y foto)</a> · Greg Zaal, Dario Barresi · Poly Haven · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li></ul></details>
 <footer class="pie-publico">
+    
+    <small>Digital menu made with Mostrador · <a href="https://gogodevs.cl" target="_blank" rel="noopener">GoGoDevS</a></small>
+  </footer>
   
-  <small>Hecho por <a href="https://gogodevs.cl" target="_blank" rel="noopener">GoGoDevS</a></small>
-</footer>
+  <div class="muelle" data-muelle>
+    
+      <button type="button" class="muelle-mesa" popovertarget="hoja-mesa" data-abrir-mesa aria-label="Mesa 4: Call the waiter">
+        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-garzon"></use></svg>
+        <span><strong>Mesa 4</strong><small>Call the waiter</small></span>
+      </button>
+    
+    
+      <a class="muelle-pedido" href="#pedido" data-ir-pedido data-vacio>
+        <span class="muelle-unidades" data-unidades>0</span>
+        <span class="muelle-etiqueta">View order</span>
+        <strong class="muelle-total" data-total>$0</strong>
+      </a>
+    
+  </div>
 
   
-    <div class="barra-mesa">
-      <span class="barra-mesa-nombre">Mesa 4</span>
-      <form method="post" action="#" data-demo="garzon"><input type="hidden" name="tipo" value="GARZON">
-        <button class="boton boton-chico" type="submit">🙋 Call the waiter</button>
-      </form>
-      <form method="post" action="#" data-demo="cuenta"><input type="hidden" name="tipo" value="CUENTA">
-        <button class="boton boton-secundario boton-chico" type="submit">🧾 Ask for the bill</button>
-      </form>
+    <div id="hoja-mesa" class="hoja hoja-mesa" popover role="dialog" aria-labelledby="hoja-mesa-titulo" data-hoja-mesa>
+      <div class="hoja-asa" aria-hidden="true"></div>
+      <div class="hoja-mesa-paso" data-paso="elegir">
+        <h2 id="hoja-mesa-titulo">Mesa 4</h2>
+        <p class="suave">Get help without waving.</p>
+        <div class="opciones">
+          <form method="post" action="#" data-llamar><input type="hidden" name="tipo" value="GARZON">
+            <button type="submit" class="opcion">
+              <span class="opcion-icono"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-garzon"></use></svg></span>
+              <span class="opcion-texto"><strong>Call the waiter</strong><small>Staff get a notice right away.</small></span>
+              <svg class="icono opcion-flecha" aria-hidden="true" focusable="false"><use href="#i-seguir"></use></svg>
+            </button>
+          </form>
+          <form method="post" action="#" data-llamar><input type="hidden" name="tipo" value="CUENTA">
+            <button type="submit" class="opcion">
+              <span class="opcion-icono"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-cuenta"></use></svg></span>
+              <span class="opcion-texto"><strong>Ask for the bill</strong><small>They bring it to your table.</small></span>
+              <svg class="icono opcion-flecha" aria-hidden="true" focusable="false"><use href="#i-seguir"></use></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="hoja-mesa-paso hoja-mesa-listo" data-paso="listo" hidden>
+        <span class="sello-listo" aria-hidden="true"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"></use></svg></span>
+        <p class="listo-titulo" data-listo-texto></p>
+        <p class="suave">No need to tap again.</p>
+        <div data-extra-listo></div>
+        <button type="button" class="boton boton-bloque boton-suave" data-cerrar-mesa>Back to the menu</button>
+      </div>
     </div>
   
 
-  
-    <dialog id="visor-3d" class="visor-3d" aria-labelledby="visor-titulo">
-      <div class="visor-cabecera">
-        <h2 id="visor-titulo"></h2>
-        <button type="button" class="boton-quitar visor-cerrar" aria-label="Close">✕</button>
+  <dialog id="hoja-plato" class="hoja hoja-plato" aria-labelledby="hoja-plato-nombre" data-hoja-plato>
+    <div class="hoja-plato-medio" data-medio>
+      <img class="hoja-plato-foto" data-foto alt="" hidden>
+      <span class="hoja-plato-vacia" data-vacia aria-hidden="true" hidden></span>
+      <div class="visor" data-visor hidden></div>
+      <div class="vista-cambio" data-cambio role="group" hidden>
+        <button type="button" data-vista="foto" aria-pressed="true"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-foto"></use></svg>Photo</button>
+        <button type="button" data-vista="3d" aria-pressed="false"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>3D</button>
       </div>
-      <div class="visor-contenedor"></div>
-      <p class="visor-ayuda">Spin it with your finger. To see it on your table, tap the button and point your phone at the table.</p>
-    </dialog>
-    <script>
-      (() => {
-        // El visor (model-viewer de Google) pesa ~1 MB: se baja recién cuando
-        // alguien toca "Ver en 3D", no al abrir la carta con 4G en la playa.
-        const VISOR = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";
-        const dialogo = document.getElementById("visor-3d");
-        const contenedor = dialogo.querySelector(".visor-contenedor");
-        const titulo = document.getElementById("visor-titulo");
-        const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let carga = null;
-        const cargarVisor = () => carga || (carga = new Promise((ok, falla) => {
-          const script = document.createElement("script");
-          script.type = "module";
-          script.src = VISOR;
-          script.onload = ok;
-          script.onerror = () => { carga = null; falla(); };
-          document.head.appendChild(script);
-        }));
-        document.addEventListener("click", async (evento) => {
-          const boton = evento.target.closest(".boton-3d");
-          if (!boton) return;
-          titulo.textContent = boton.dataset.nombre;
-          contenedor.replaceChildren();
-          const visor = document.createElement("model-viewer");
-          const atributos = {
-            src: boton.dataset.modelo, alt: boton.dataset.nombre,
-            "camera-controls": "", "touch-action": "pan-y", "shadow-intensity": "1",
-            ar: "", "ar-modes": "webxr scene-viewer quick-look", "ar-scale": "fixed",
-          };
-          if (boton.dataset.poster) atributos.poster = boton.dataset.poster;
-          if (!reducir) atributos["auto-rotate"] = "";
-          Object.entries(atributos).forEach(([clave, valor]) => visor.setAttribute(clave, valor));
-          const botonAr = document.createElement("button");
-          botonAr.slot = "ar-button";
-          botonAr.className = "boton-ar";
-          botonAr.textContent = "See it on your table";
-          visor.appendChild(botonAr);
-          contenedor.appendChild(visor);
-          dialogo.showModal();
-          try { await cargarVisor(); } catch (e) {
-            contenedor.textContent = "No se pudo cargar el visor 3D. Revisa tu conexión.";
-          }
-        });
-        dialogo.querySelector(".visor-cerrar").addEventListener("click", () => dialogo.close());
-        dialogo.addEventListener("close", () => contenedor.replaceChildren());
-      })();
-    </script>
-  
+      <button type="button" class="boton-cerrar" data-cerrar aria-label="Close"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <div class="hoja-plato-cuerpo">
+      <h2 id="hoja-plato-nombre" data-nombre></h2>
+      <p class="hoja-plato-precio" data-precio></p>
+      <p class="hoja-plato-desc" data-descripcion></p>
+      <ul class="hoja-plato-etiquetas" data-etiquetas-hoja></ul>
+      <p class="ayuda-3d" data-ayuda-3d hidden><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tocar"></use></svg>Spin it with your finger. To see it on your table, tap the button and point your phone at the table.</p>
+    </div>
+    
+      <div class="hoja-plato-pie" data-pie>
+        <div class="contador" role="group" aria-label="Quantity">
+          <button type="button" data-menos aria-label="One less"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-menos"></use></svg></button>
+          <output data-cantidad aria-live="polite">1</output>
+          <button type="button" data-mas aria-label="One more"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mas"></use></svg></button>
+        </div>
+        <button type="button" class="boton boton-primario boton-crece" data-agregar-hoja>
+          <span data-agregar-texto>Add</span><span class="boton-monto" data-monto></span>
+        </button>
+      </div>
+    
+  </dialog>
 
-  
-    <script>
-      (() => {
-        const botones = document.querySelectorAll(".chips-filtro button");
-        botones.forEach((boton) => boton.addEventListener("click", () => {
-          const yaActivo = boton.getAttribute("aria-pressed") === "true";
-          botones.forEach((otro) => otro.setAttribute("aria-pressed", "false"));
-          const filtro = yaActivo ? "" : boton.dataset.filtro;
-          if (filtro) boton.setAttribute("aria-pressed", "true");
-          document.querySelectorAll("[data-etiquetas]").forEach((plato) => {
-            plato.hidden = Boolean(filtro) && !plato.dataset.etiquetas.split(" ").includes(filtro);
-          });
-          document.querySelectorAll(".seccion-categoria, .favoritos").forEach((seccion) => {
-            seccion.hidden = Boolean(filtro) && !seccion.querySelector("[data-etiquetas]:not([hidden])");
-          });
-        }));
-      })();
-    </script>
-  
+  <div class="aviso-flotante" role="status" aria-live="polite" data-aviso></div>
+  <script id="datos-platos" type="application/json">[{"id": 28, "nombre": "Cheese \u0026 shrimp empanada", "descripcion": "Fried to order, with shrimp and melted cheese", "precio": 3900, "precio_texto": "$3.900", "foto": "fotos/ab07b3d7a918417eb75821e8059d1335.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"]], "agotado": false}, {"id": 32, "nombre": "Seafood stew", "descripcion": "Shellfish and catch of the day broth, served in clay", "precio": 14900, "precio_texto": "$14.900", "foto": "fotos/1d7134f049bf47628433ec64ff2186d3.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"]], "agotado": false}, {"id": 45, "nombre": "Chocolate strawberry cake", "descripcion": "Chocolate sponge with fresh strawberries", "precio": 4900, "precio_texto": "$4.900", "foto": "fotos/5250602161e74b8883ce37a071356969.webp", "modelo": "3d/0881086e766a4000a8647bfec1e2184b.glb", "etiquetas": [["vegetariano", "Vegetarian"]], "agotado": false}, {"id": 29, "nombre": "Razor clams parmesan", "descripcion": "Twelve clams baked with parmesan cheese", "precio": 10900, "precio_texto": "$10.900", "foto": "fotos/390aebd17c944d26adc2d0abe5fb352d.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"], ["para_compartir", "To share"]], "agotado": false}, {"id": 33, "nombre": "Crab pie", "descripcion": "Crab meat, cream and baked cheese", "precio": 12500, "precio_texto": "$12.500", "foto": "fotos/b5e30ff72fdf4552b209e8bae8a2bca0.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"]], "agotado": false}, {"id": 30, "nombre": "Reineta ceviche", "descripcion": "Local fish, lime, coriander and green chili", "precio": 9500, "precio_texto": "$9.500", "foto": "fotos/f52a8a3ff7cb4374b8fc7cf29937ba63.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"], ["sin_gluten", "Gluten free"], ["picante", "Spicy"]], "agotado": false}, {"id": 31, "nombre": "Pebre with sopaipillas", "descripcion": "Six fried pumpkin breads with Chilean salsa", "precio": 3500, "precio_texto": "$3.500", "foto": "fotos/76a635c357024739b422dfefdb9d2931.webp", "modelo": "", "etiquetas": [["vegetariano", "Vegetarian"], ["para_compartir", "To share"]], "agotado": false}, {"id": 34, "nombre": "Grilled reineta", "descripcion": "With Chilean salad or fries", "precio": 12900, "precio_texto": "$12.900", "foto": "fotos/b7037f8e2a3a4c90acc8dbf43ad1e352.webp", "modelo": "", "etiquetas": [["del_mar", "Seafood"], ["sin_gluten", "Gluten free"]], "agotado": false}, {"id": 35, "nombre": "Fried conger eel", "descripcion": "Battered conger eel with homemade fries", "precio": 13900, "precio_texto": "$13.900", "foto": "", "modelo": "", "etiquetas": [["del_mar", "Seafood"]], "agotado": false}, {"id": 36, "nombre": "Mushroom risotto", "descripcion": "Creamy rice with saut\u00e9ed mushrooms", "precio": 10900, "precio_texto": "$10.900", "foto": "", "modelo": "", "etiquetas": [["vegetariano", "Vegetarian"], ["sin_gluten", "Gluten free"]], "agotado": false}, {"id": 37, "nombre": "Chorrillana for two", "descripcion": "Fries topped with beef, onion and fried eggs", "precio": 16900, "precio_texto": "$16.900", "foto": "fotos/f5c91f50c7314c1790bd2606a031f16e.webp", "modelo": "", "etiquetas": [["para_compartir", "To share"]], "agotado": false}, {"id": 46, "nombre": "Carrot cake", "descripcion": "With cream cheese frosting and walnuts", "precio": 3900, "precio_texto": "$3.900", "foto": "fotos/d7cf389eebb041f8a7cb41a84987a789.webp", "modelo": "3d/3e589d8555a14616a32a43c57741b259.glb", "etiquetas": [["vegetariano", "Vegetarian"]], "agotado": false}, {"id": 47, "nombre": "Butter croissant", "descripcion": "To go with your coffee", "precio": 2900, "precio_texto": "$2.900", "foto": "fotos/d0ee25d7e7ea4796879d2e497fe0c9d6.webp", "modelo": "3d/17c3a707eec74089bfabed5e6c72429c.glb", "etiquetas": [["vegetariano", "Vegetarian"]], "agotado": false}, {"id": 38, "nombre": "Chilean baked custard", "descripcion": "", "precio": 3900, "precio_texto": "$3.900", "foto": "fotos/708887c5f1fa46f990e73da85cad9766.webp", "modelo": "", "etiquetas": [["vegetariano", "Vegetarian"]], "agotado": false}, {"id": 39, "nombre": "Cr\u00eape with dulce de leche", "descripcion": "", "precio": 4200, "precio_texto": "$4.200", "foto": "", "modelo": "", "etiquetas": [["vegetariano", "Vegetarian"]], "agotado": false}, {"id": 40, "nombre": "Mote con huesillo", "descripcion": "Iced peach and wheat drink", "precio": 3500, "precio_texto": "$3.500", "foto": "fotos/07f796711c244c84bf1a8b2cb5929147.webp", "modelo": "", "etiquetas": [["vegano", "Vegan"]], "agotado": false}, {"id": 41, "nombre": "Pisco sour", "descripcion": "", "precio": 4900, "precio_texto": "$4.900", "foto": "", "modelo": "", "etiquetas": [], "agotado": false}, {"id": 42, "nombre": "Fresh raspberry juice", "descripcion": "", "precio": 3500, "precio_texto": "$3.500", "foto": "", "modelo": "", "etiquetas": [["vegano", "Vegan"]], "agotado": false}, {"id": 43, "nombre": "Soft drink (can)", "descripcion": "", "precio": 2200, "precio_texto": "$2.200", "foto": "", "modelo": "", "etiquetas": [], "agotado": false}, {"id": 44, "nombre": "Coffee", "descripcion": "", "precio": 2500, "precio_texto": "$2.500", "foto": "fotos/66d068906fb34f99aa9420425110d61f.webp", "modelo": "", "etiquetas": [], "agotado": false}]</script>
+  <script id="textos-carta" type="application/json">{"agregado": "{nombre} added to your order", "agotado_msg": "{nombre} is sold out today.", "error_red": "We couldn't connect. Check your signal and try again.", "sin_resultados": "No dishes match that.", "en_tu_mesa": "See it on your table", "girar": "Spin it with your finger. To see it on your table, tap the button and point your phone at the table.", "foto": "Photo", "agregar": "Add", "agotado": "Sold out today", "cerrar": "Close", "unidades": "{n} in your order", "ver_pedido": "View order"}</script>
+  <dialog id="intro-demo" class="hoja hoja-demo" aria-labelledby="intro-demo-titulo"><div class="hoja-asa" aria-hidden="true"></div><div class="hoja-demo-cuerpo"><p class="demo-rotulo">Mostrador demo</p><h2 id="intro-demo-titulo" tabindex="-1" autofocus>You&#x27;re at Mesa 4</h2><p class="suave">It&#x27;s a sample restaurant. Try what your guests would do:</p><ol class="intro-pasos"><li><span class="opcion-icono"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-pedido"></use></svg></span><span>Tap a dish, pick how many and add it to the order.</span></li><li><span class="opcion-icono"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-garzon"></use></svg></span><span>Call the waiter or ask for the bill from the bar below.</span></li><li><span class="opcion-icono"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg></span><span>See a dish in 3D and, on your phone, place it on your table.</span></li></ol><button type="button" class="boton boton-primario boton-bloque boton-grande" data-demo-3d><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-tres-d"></use></svg>See a dish in 3D</button><button type="button" class="boton boton-texto" data-demo-cerrar>Browse the menu</button></div></dialog>
+<dialog id="pedido-demo" class="hoja hoja-demo" aria-labelledby="pedido-demo-titulo"><div class="hoja-asa" aria-hidden="true"></div><div class="hoja-demo-cuerpo" data-demo-paso="pedido"><h2 id="pedido-demo-titulo" tabindex="-1" autofocus>Your order</h2><p class="suave">Mesa 4</p><p class="suave" data-demo-vacio>Nothing here yet. Tap the + on a dish.</p><div class="tarjeta" data-demo-lineas></div><div class="total-pedido" data-demo-total-fila><span>Total</span><strong data-demo-total></strong></div><button type="button" class="boton boton-primario boton-bloque boton-grande" data-demo-enviar><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-cocina"></use></svg>Send to the kitchen</button><button type="button" class="boton boton-texto" data-demo-cerrar>Keep browsing</button></div><div class="hoja-demo-cuerpo hoja-demo-enviado" data-demo-paso="enviado" hidden><span class="sello-listo" aria-hidden="true"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"></use></svg></span><h2 data-demo-enviado tabindex="-1"></h2><p class="suave">In the real version the kitchen gets it right away, with your table, and you follow it here.</p><ol class="pasos"><li class="paso" data-demo-estado><span class="paso-marca"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"></use></svg></span><span>Received</span></li><li class="paso" data-demo-estado><span class="paso-marca"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"></use></svg></span><span>Being prepared</span></li><li class="paso" data-demo-estado><span class="paso-marca"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"></use></svg></span><span>Ready</span></li></ol><p class="demo-rotulo">What the kitchen sees</p><div class="comanda-demo" data-demo-comanda></div><button type="button" class="boton boton-suave boton-bloque" data-demo-cerrar>Back to the menu</button></div></dialog>
+<script type="application/json" id="datos-demo">{"idioma": "en", "mesa": "Mesa 4", "web": "Web", "garzon_ok": "Done, the waiter is on the way.", "cuenta_ok": "Done, your bill is on the way.", "quitar": "Remove", "uno_menos": "One less", "uno_mas": "One more", "enviado": "Order {numero} sent to the kitchen", "local_ve": "What the staff sees", "llama": "Calls the waiter", "pide_cuenta": "Asks for the bill", "ahora": "now"}</script>
+<script src="demo.js"></script>
+<script src="app/core/carta.js" defer></script>
 
 </div>
 
-<script type="application/json" id="avisos-demo">{"agregar": "Added. In the real version your order goes straight to the kitchen, with your table number.", "garzon": "Done, a waiter is coming. In the real version the staff panel shows your table.", "cuenta": "Requested. In the real version the waiter sees your table wants to pay.", "carrito": "In the real version you review your order here before sending it to the kitchen."}</script>
-<script src="demo.js" defer></script>
 </body>
 </html>

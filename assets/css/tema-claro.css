@@ -106,7 +106,6 @@ body:not(.portada-clara) .hero--photo::before {
     linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(245,247,251,.95) 100%),
     var(--hero-photo, none);
 }
-body:not(.portada-clara) .gg-glow { display: none; }
 body:not(.portada-clara) .gg-grain { display: none; }
 
 /* ---------- Tarjetas: blancas con borde fino ---------- */

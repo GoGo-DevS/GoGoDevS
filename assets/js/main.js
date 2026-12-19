@@ -525,47 +525,11 @@ if (!prefersReducedMotion.matches) {
   });
 }
 
-// Cursor propio (anillo + punto) + glow ambiental de fondo que sigue al
-// mouse por TODA la pagina. Se inyecta desde JS (no vive en el HTML de
-// las 23 paginas) asi que aparece en todo el sitio con un solo archivo.
-// Se salta entero en touch (media query pointer:coarse ya lo esconde por
-// CSS, pero tampoco corremos el listener) y con reduced-motion.
+// 18-12-2026: se saco el cursor propio (anillo + punto) y el glow que seguia
+// al mouse. El glow era una capa fija de pantalla completa con mix-blend-mode,
+// asi que cada movimiento del mouse repintaba toda la pagina: el sitio se sentia
+// lento. `finePointer` queda porque lo usan los botones magneticos.
 const finePointer = window.matchMedia("(pointer: fine)");
-if (finePointer.matches && !prefersReducedMotion.matches) {
-  const cursor = document.createElement("div");
-  cursor.className = "gg-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  const glow = document.createElement("div");
-  glow.className = "gg-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.append(glow, cursor);
-  document.body.classList.add("gg-has-cursor");
-
-  const hoverSelector = 'a, button, input, textarea, select, [role="button"], .service-card, .svc-card, .project-card';
-  let rafId = 0;
-
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-    if (!rafId) {
-      rafId = requestAnimationFrame(() => {
-        cursor.style.setProperty("--cx", `${event.clientX}px`);
-        cursor.style.setProperty("--cy", `${event.clientY}px`);
-        glow.style.setProperty("--gx", `${event.clientX}px`);
-        glow.style.setProperty("--gy", `${event.clientY}px`);
-        cursor.classList.add("is-ready");
-        glow.classList.add("is-active");
-        rafId = 0;
-      });
-    }
-    const hovering = event.target.closest && event.target.closest(hoverSelector);
-    cursor.classList.toggle("is-hover", Boolean(hovering));
-  });
-
-  document.addEventListener("pointerleave", () => {
-    cursor.classList.remove("is-ready");
-    glow.classList.remove("is-active");
-  });
-}
 
 // Grano sutil (siempre, incluso en touch/reduced-motion: es estatico,
 // no una animacion) y barra de progreso de scroll (se salta con

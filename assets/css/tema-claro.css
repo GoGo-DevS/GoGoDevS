@@ -169,3 +169,164 @@ body:not(.portada-clara) :is(.site-footer, .tc-oscuro, .cta-final, .navidad-ofer
 }
 body:not(.portada-clara) .site-footer { background: #050d1a; }
 body:not(.portada-clara) :is(.site-footer, .tc-oscuro, .cta-final, .navidad-oferta__caja) .campana-ahora.campana-ahora { color: #FFB627; }
+
+/* =========================================================
+   IDENTIDAD "STICKER" EN TODO EL SITIO (20-12-2026)
+   La portada la estreno el mismo dia (al final de portada-clara.css). Diego:
+   "se vera mal si solo la portada". Mismo lenguaje en las internas: fondo
+   crema, borde navy de 2px con sombra dura desplazada, titulos en Anton
+   cursiva mayuscula y el CTA final como bloque azul.
+
+   - Va AQUI y no en una hoja nueva: una hoja mas bloquea el primer pintado
+     (en la portada subia el LCP en celular ~200 ms). Esta ya se descarga.
+   - Solo CSS estatico. Nada sigue al mouse ni corre en loop.
+   - Header opaco => sin backdrop-filter (desenfocaba algo que no se ve).
+   - Footer, franja de campana y bandas de Navidad siguen oscuros.
+   ========================================================= */
+body:not(.portada-clara) {
+  --st-ink: #0A1428;
+  --st-amber: #FFB627;
+  --st-amber-claro: #FFE6AE;
+  --st-blue: #2563EB;
+  --st-cream: #F6F1E6;
+  --st-paper: #FFFDF8;
+  --st-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --color-bg: #F6F1E6;
+  --color-surface: #FFFDF8;
+  --color-card: #FFFDF8;
+  background: var(--st-cream);
+}
+
+/* ---------- Menu ---------- */
+body:not(.portada-clara) .site-header,
+body:not(.portada-clara) .site-header.is-scrolled {
+  background: var(--st-cream); border-bottom: 2px solid var(--st-ink); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body:not(.portada-clara) .nav-list a:hover { color: var(--st-ink); background: var(--st-amber-claro); }
+body:not(.portada-clara) .nav-list a[aria-current="page"] { color: var(--st-ink); background: var(--st-amber); }
+body:not(.portada-clara) .navbar .button--small {
+  background: var(--st-amber); color: var(--st-ink); border: 2px solid var(--st-ink);
+  box-shadow: 3px 3px 0 var(--st-ink);
+}
+body:not(.portada-clara) .navbar .button--small:hover {
+  background: var(--st-amber); color: var(--st-ink); border-color: var(--st-ink);
+  box-shadow: 4px 4px 0 var(--st-ink); transform: translate(-1px, -1px);
+}
+@media (max-width: 960px) {
+  body:not(.portada-clara) .nav-menu { background: var(--st-paper); border: 2px solid var(--st-ink); box-shadow: 5px 5px 0 var(--st-ink); }
+}
+
+/* ---------- Encabezado de cada pagina ---------- */
+body:not(.portada-clara) :is(.hero, .hero-home) { border-bottom: 2px solid var(--st-ink); }
+body:not(.portada-clara) .hero--photo::before {
+  background-image:
+    linear-gradient(180deg, rgba(246,241,230,.90) 0%, rgba(246,241,230,.96) 100%),
+    var(--hero-photo, none);
+}
+body:not(.portada-clara) .hero-home__bg {
+  background-color: var(--st-cream);
+  background-image:
+    linear-gradient(180deg, rgba(246,241,230,.92) 0%, rgba(246,241,230,.97) 100%),
+    var(--hero-photo, none);
+}
+
+/* ---------- Titulos en Anton ---------- */
+body:not(.portada-clara) :is(.hero h1, .hero-home__title, [id="post-title"], .section-heading h2, .service-card h3, .svc-card h3, .article-prose h2) {
+  font-family: var(--st-display); font-weight: 400; font-style: italic;
+  text-transform: uppercase; letter-spacing: .01em; color: var(--st-ink);
+  overflow-wrap: break-word;
+}
+body:not(.portada-clara) :is(.hero h1, .hero-home__title) {
+  font-size: clamp(2.4rem, 5.2vw, 4.3rem); line-height: .98;
+  text-shadow: 3px 3px 0 var(--st-amber);
+}
+/* [id=] y no #: un id dentro de :is() le da peso de id a TODA la regla y pisaba el h2 blanco del CTA */
+body:not(.portada-clara) [id="post-title"] { font-size: clamp(2rem, 3.9vw, 3.2rem); line-height: 1; text-shadow: 3px 3px 0 var(--st-amber); margin-bottom: .9rem; }
+body:not(.portada-clara) :is(.hero h1 span, .hero-home__title .txt-accent) { color: var(--st-blue); text-shadow: 3px 3px 0 var(--st-ink); }
+/* El rubro debajo del nombre del caso sigue siendo texto normal */
+body:not(.portada-clara) .hero h1 .caso-rubro {
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-style: normal; text-transform: none;
+  font-size: max(1rem, .32em); letter-spacing: 0; color: var(--color-text-muted); text-shadow: none;
+}
+body:not(.portada-clara) .section-heading h2 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1; text-shadow: 3px 3px 0 var(--st-amber);
+}
+body:not(.portada-clara) :is(.service-card, .svc-card) h3 { font-size: 1.55rem; line-height: 1.02; }
+body:not(.portada-clara) .article-prose h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.04; }
+
+/* ---------- Etiquetas ---------- */
+body:not(.portada-clara) .eyebrow {
+  padding: .35rem .75rem; border-radius: 6px;
+  background: var(--st-ink); color: var(--st-amber); transform: rotate(-2deg);
+}
+body:not(.portada-clara) .eyebrow::before { display: none; }
+
+/* ---------- Botones: borde + sombra dura ---------- */
+body:not(.portada-clara) :is(.button, .btn-primary, .btn-secondary, .btn-outline) {
+  border: 2px solid var(--st-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--st-ink);
+}
+body:not(.portada-clara) :is(.button, .btn-primary, .btn-secondary, .btn-outline):hover { box-shadow: 6px 6px 0 var(--st-ink); }
+body:not(.portada-clara) :is(.button--primary, .btn-primary, .button--blue),
+body:not(.portada-clara) :is(.button--primary, .btn-primary, .button--blue):hover { background: var(--st-blue); border-color: var(--st-ink); color: #fff; }
+body:not(.portada-clara) :is(.button--secondary, .btn-secondary, .btn-outline) { background: var(--st-paper); color: var(--st-ink); }
+body:not(.portada-clara) :is(.button--secondary, .btn-secondary, .btn-outline):hover { background: var(--st-amber-claro); color: var(--st-ink); }
+body:not(.portada-clara) .button--gold { background: var(--st-amber); color: var(--st-ink); border-color: var(--st-ink); }
+body:not(.portada-clara) .button--whatsapp { border-color: var(--st-ink); }
+body:not(.portada-clara) :is(.button--small, .btn-small) { border-radius: 10px; box-shadow: 3px 3px 0 var(--st-ink); }
+/* Sobre fondo oscuro la sombra navy no se ve: va ambar */
+body:not(.portada-clara) :is(.site-footer, .tc-oscuro, .cta-final, .navidad-oferta__caja) :is(.button, .btn-primary, .btn-secondary, .btn-outline) { box-shadow: 4px 4px 0 var(--st-amber); }
+
+/* ---------- Tarjetas ---------- */
+body:not(.portada-clara) :is(.hero-card, .service-card, .project-card, .case-card, .pricing-card, .metric,
+  .contact-card, .trust-card, .contact-form-card, .contact-info, .faq-item, .cot-opt, .svc-card, .blog-card,
+  .blog-featured, .about__panel, .factor-card) {
+  background: var(--st-paper); border: 2px solid var(--st-ink); border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--st-amber);
+}
+body:not(.portada-clara) :is(.services-grid, .cases-grid, .blog-grid) > :nth-child(3n+2) { box-shadow: 6px 6px 0 var(--st-blue); }
+body:not(.portada-clara) :is(.services-grid, .cases-grid, .blog-grid) > :nth-child(3n) { box-shadow: 6px 6px 0 var(--st-ink); }
+body:not(.portada-clara) :is(.service-card, .project-card, .case-card, .svc-card, .blog-card, .blog-featured):hover {
+  border-color: var(--st-ink); transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--st-ink);
+}
+body:not(.portada-clara) :is(.hero-card, .contact-form-card) { box-shadow: 8px 8px 0 var(--st-blue); }
+body:not(.portada-clara) :is(.service-card__icon, .svc-card__icon) { background: var(--st-ink); color: var(--st-amber); border-radius: 10px; }
+body:not(.portada-clara) :is(.blog-card__tag, .blog-featured__tag, .case-card__tag) { color: var(--st-blue); }
+body:not(.portada-clara) :is(.case-card__media, .blog-card__media, .blog-featured__media) { border-bottom: 2px solid var(--st-ink); }
+
+/* Preguntas frecuentes */
+body:not(.portada-clara) .faq-item { border-radius: 12px; box-shadow: 4px 4px 0 var(--st-ink); }
+body:not(.portada-clara) .faq-item[open] { border-color: var(--st-ink); box-shadow: 4px 4px 0 var(--st-amber); }
+
+/* Grilla tecnica: un solo marco, las celdas siguen con su linea fina */
+body:not(.portada-clara) .tech-grid {
+  background: var(--st-paper); border: 2px solid var(--st-ink); border-radius: 16px; overflow: hidden;
+  box-shadow: 6px 6px 0 var(--st-blue);
+}
+body:not(.portada-clara) .tech-grid > .tech-card { background: var(--st-paper); }
+
+/* Cotizador: la opcion elegida se ve (tema-claro la dejaba en blanco) */
+body:not(.portada-clara) .cot-opt { border-radius: 12px; box-shadow: 4px 4px 0 var(--st-ink); }
+body:not(.portada-clara) .cot-opt.cot-opt:has(input:checked) { background: var(--st-amber-claro); border-color: var(--st-ink); box-shadow: 4px 4px 0 var(--st-blue); }
+
+/* Formularios */
+body:not(.portada-clara) :is(.form-field input, .form-field select, .form-field textarea,
+  .cot-campo input, .cot-campo select, .cot-campo textarea) {
+  background: var(--st-paper); border: 2px solid var(--st-ink); border-radius: 10px;
+}
+body:not(.portada-clara) :is(.form-field input, .form-field select, .form-field textarea,
+  .cot-campo input, .cot-campo select, .cot-campo textarea):focus {
+  background: #fff; border-color: var(--st-ink); box-shadow: 3px 3px 0 var(--st-blue);
+}
+
+/* ---------- Secciones ---------- */
+body:not(.portada-clara) .section--surface { background: var(--st-paper); border-top: 2px solid var(--st-ink); border-bottom: 2px solid var(--st-ink); }
+
+/* CTA final de cada pagina: bloque azul, como en la portada */
+body:not(.portada-clara) :is(.contact, .cta-inner) {
+  background: var(--st-blue); border: 2px solid var(--st-ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--st-ink);
+}
+body:not(.portada-clara) :is(.contact, .cta-inner) .section-heading h2 { color: #fff; text-shadow: 3px 3px 0 var(--st-ink); }
+body:not(.portada-clara) :is(.contact, .cta-inner) :is(.section-heading p, p) { color: #E4ECFF; }
+body:not(.portada-clara) :is(.contact, .cta-inner) a:not(.button) { color: #fff; }
+body:not(.portada-clara) :is(.contact, .cta-inner) :is(.button--primary, .button--blue) { background: var(--st-amber); color: var(--st-ink); }

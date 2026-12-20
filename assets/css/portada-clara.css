@@ -298,7 +298,7 @@ body.portada-clara .nav-toggle span { background: #475569; }
   display: inline-flex; align-items: center; gap: .5rem;
   min-height: 42px; padding: .5rem 1rem; border-radius: 999px;
   background: #fff; border: 1px solid var(--pc-line-2); color: var(--pc-ink);
-  font: 700 .88rem/1 'Montserrat', system-ui, sans-serif; cursor: pointer;
+  font: 700 .88rem/1 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; cursor: pointer;
   box-shadow: var(--pc-shadow-sm);
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -555,7 +555,7 @@ body.sticker .pc-hero__title {
   text-shadow: 4px 4px 0 var(--a-amber);
 }
 body.sticker .pc-hero__title .pc-pill {
-  font-family: 'Montserrat', system-ui, sans-serif; font-style: normal; text-transform: none;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-style: normal; text-transform: none;
   text-shadow: none; letter-spacing: 0;
 }
 body.sticker .pc-resalte {

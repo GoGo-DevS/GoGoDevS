@@ -59,7 +59,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem)
 
 /* === Base === */
 body {
-  font-family: 'Montserrat', system-ui, sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
   background-image:
@@ -84,7 +84,7 @@ ul { list-style: none; padding: 0; }
 
 /* === Typography helpers === */
 h1, h2, h3 {
-  font-family: 'Montserrat', system-ui, sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.1;
@@ -115,7 +115,7 @@ h3 { font-weight: 700; }
   position: absolute; top: 1rem; left: 1rem; z-index: 40;
   padding: 0.6rem 1rem; border-radius: 6px;
   background: var(--gg-blue); color: #000; font-weight: 700;
-  font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.85rem;
   text-transform: uppercase; letter-spacing: 0.06em;
   transform: translateY(-150%); transition: transform var(--transition);
 }
@@ -137,7 +137,7 @@ h3 { font-weight: 700; }
   display: inline-flex; align-items: center; gap: 0.5rem;
   margin-bottom: 1rem;
   color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase;
 }
@@ -158,7 +158,7 @@ h3 { font-weight: 700; }
 .section-heading p {
   color: var(--color-text-muted);
   font-size: 1rem; line-height: 1.75;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 400;
   text-transform: none;
   letter-spacing: normal;
@@ -204,7 +204,7 @@ h3 { font-weight: 700; }
    tamaño); el badge queda como icono/sello, no como el unico portador
    del nombre. */
 .brand-name {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
   line-height: 1;
@@ -221,7 +221,7 @@ h3 { font-weight: 700; }
 .nav-list a {
   display: block; padding: 0.4rem 0.7rem;
   color: var(--color-text-muted);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase;
   border-radius: 6px;
@@ -307,7 +307,7 @@ h3 { font-weight: 700; }
   padding: 0.85rem 1.9rem;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 700; font-size: 0.92rem;
   letter-spacing: -0.01em;
   line-height: 1; white-space: nowrap;
@@ -471,7 +471,7 @@ h3 { font-weight: 700; }
 .hero__proof {
   margin-top: 1rem;
   color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase;
   text-shadow: 0 0 20px rgba(37,99,235,0.4);
@@ -509,13 +509,13 @@ h3 { font-weight: 700; }
 }
 .hero-services-strip__item:hover { background: rgba(37,99,235,0.05); }
 .hero-services-strip__num {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.65rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--gg-blue);
 }
 .hero-services-strip__title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.85rem; font-weight: 700;
   color: var(--color-text); display: block;
   text-transform: uppercase; letter-spacing: 0.04em;
@@ -543,13 +543,13 @@ h3 { font-weight: 700; }
 .hero-card__label {
   margin: 0 0 0.6rem;
   color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.7rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .hero-card__title {
   display: block;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 1rem; font-weight: 700;
   text-transform: none; letter-spacing: normal;
   color: var(--color-text); line-height: 1.4;
@@ -558,7 +558,7 @@ h3 { font-weight: 700; }
 .hero-card__item { padding: 1rem 0; border-top: 1px solid var(--color-line); }
 .hero-card__item strong {
   display: block; margin-bottom: 0.35rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.85rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--color-text);
@@ -578,7 +578,7 @@ h3 { font-weight: 700; }
 }
 .hero-card__metric strong {
   display: block; margin-bottom: 0.3rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--color-text);
@@ -682,7 +682,7 @@ h3 { font-weight: 700; }
 .service-card > .button { margin-top: auto; }
 
 .service-card__icon {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 2.25rem; font-weight: 900; line-height: 1;
   color: var(--gg-blue);
   text-shadow: 0 0 20px rgba(37,99,235,0.4);
@@ -715,7 +715,7 @@ h3 { font-weight: 700; }
 .project-card > .button { margin-top: auto; }
 
 .project-card__tag {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.65rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--gg-blue); display: block;
@@ -762,7 +762,7 @@ h3 { font-weight: 700; }
 }
 .tech-card:hover { background: rgba(37,99,235,0.04); }
 .tech-card__label {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 2rem; font-weight: 900; line-height: 1;
   color: var(--gg-blue);
   text-shadow: 0 0 20px rgba(37,99,235,0.4);
@@ -822,7 +822,7 @@ h3 { font-weight: 700; }
      escalon que se vende (commit ad3cfba) y eso es decision comercial. Lo que
      cambia es que se lea como etiqueta y no como una linea mas de parrafo. */
   align-self: flex-start;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.62rem; font-weight: 700;
   letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--gg-blue);
@@ -861,7 +861,7 @@ h3 { font-weight: 700; }
   content: 'Más popular';
   position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
   background: var(--gg-gold); color: #000;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.62rem; font-weight: 700;
   letter-spacing: 0.1em; text-transform: uppercase;
   padding: 0.25rem 0.875rem; border-radius: 50px; white-space: nowrap;
@@ -872,7 +872,7 @@ h3 { font-weight: 700; }
   font-weight: 700;
 }
 .pricing-card__price {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 2rem; font-weight: 700;
   color: var(--gg-gold); letter-spacing: -0.025em; line-height: 1;
 }
@@ -902,7 +902,7 @@ h3 { font-weight: 700; }
 }
 .metric:hover { background: rgba(37,99,235,0.04); }
 .metric strong {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.85rem; font-weight: 700;
   color: var(--color-text);
   display: flex; align-items: center; gap: 0.6rem;
@@ -986,7 +986,7 @@ h3 { font-weight: 700; }
 .contact-card__label, .trust-card__label {
   margin: 0 0 0.7rem;
   color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.68rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
@@ -1011,7 +1011,7 @@ h3 { font-weight: 700; }
 .form-field--full { grid-column: 1 / -1; }
 .form-field label {
   color: var(--color-text);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.75rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.06em;
 }
@@ -1024,7 +1024,7 @@ h3 { font-weight: 700; }
   border: 1px solid rgba(37,99,235,0.2);
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 .form-field input::placeholder,
@@ -1080,7 +1080,7 @@ h3 { font-weight: 700; }
 .faq-item summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 1.1rem 1.25rem; cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.875rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--color-text); list-style: none;
@@ -1090,7 +1090,7 @@ h3 { font-weight: 700; }
   content: "+"; flex: 0 0 auto;
   font-size: 1.3rem; line-height: 1;
   color: var(--gg-blue); font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
 }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p {
@@ -1225,7 +1225,7 @@ body.lightbox-open { overflow: hidden; }
   background: linear-gradient(135deg, #25d366, #16a34a);
   color: #fff;
   box-shadow: 0 18px 42px rgba(22,163,74,0.32);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.04em;
   transition: transform var(--transition), box-shadow var(--transition);
@@ -1242,7 +1242,7 @@ body.lightbox-open { overflow: hidden; }
   background: linear-gradient(135deg, #f58529, #dd2a7b 45%, #8134af 72%, #515bd4);
   color: #fff;
   box-shadow: 0 18px 42px rgba(221,42,123,0.28);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.04em;
   transition: transform var(--transition), box-shadow var(--transition);
@@ -1285,7 +1285,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .site-footer__brand { display: grid; gap: 0.5rem; }
 .site-footer__brand p {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--color-text);
@@ -1308,7 +1308,7 @@ body.lightbox-open { overflow: hidden; }
 .site-footer__brand a:hover { opacity: 0.75; }
 .site-footer__nav-title {
   display: block;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.65rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--gg-blue); margin-bottom: 0.875rem;
@@ -1565,7 +1565,7 @@ body.lightbox-open { overflow: hidden; }
   max-width: 56rem; text-align: center;
 }
 .hero-home__title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 900;
   /* 11-09: era 4rem (64px). La portada pesa algo mas que las internas, pero
      no el doble que la referencia. */
@@ -1593,7 +1593,7 @@ body.lightbox-open { overflow: hidden; }
   border: 1px solid rgba(37,99,235,0.28);
   backdrop-filter: blur(8px);
   color: var(--color-text-muted);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
 }
 .hero-home__badge-dot {
@@ -1680,7 +1680,7 @@ body.lightbox-open { overflow: hidden; }
   background: rgba(37,99,235,0.08);
 }
 .feat__icon svg { width: 1.5rem; height: 1.5rem; }
-.feat strong { font-family: 'Montserrat', sans-serif; font-size: 1rem; color: var(--color-text); }
+.feat strong { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 1rem; color: var(--color-text); }
 .feat__text { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5; }
 
 /* ===== SERVICIOS ===== */
@@ -1717,13 +1717,13 @@ body.lightbox-open { overflow: hidden; }
   background: rgba(37,99,235,0.1);
 }
 .svc-card__icon svg { width: 1.7rem; height: 1.7rem; }
-.svc-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; color: var(--color-text); margin-bottom: 0.3rem; }
-.svc-card__price { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--color-gold); margin-bottom: 0.7rem; display: block; }
+.svc-card h3 { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 1.2rem; color: var(--color-text); margin-bottom: 0.3rem; }
+.svc-card__price { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--color-gold); margin-bottom: 0.7rem; display: block; }
 .svc-card p { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.3rem; }
 .svc-card__link {
   margin-top: auto;
   display: inline-flex; align-items: center; gap: 0.4rem;
-  color: var(--gg-blue); font-family: 'Montserrat', sans-serif;
+  color: var(--gg-blue); font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   transition: gap var(--transition);
 }
@@ -1746,7 +1746,7 @@ body.lightbox-open { overflow: hidden; }
   overflow: hidden;
 }
 .home-split__logo { width: clamp(110px, 22vw, 180px); height: auto; filter: drop-shadow(0 0 30px rgba(37,99,235,0.45)); }
-.home-split__content h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 1.2rem; color: var(--color-text); }
+.home-split__content h2 { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 1.2rem; color: var(--color-text); }
 .home-split__content p { color: var(--color-text-muted); line-height: 1.8; margin-bottom: 1.4rem; }
 .home-split__list { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.7rem; }
 .home-split__list li { position: relative; padding-left: 1.7rem; color: var(--color-text-muted); font-size: 0.95rem; }
@@ -1770,7 +1770,7 @@ body.lightbox-open { overflow: hidden; }
 .case-tile__media { aspect-ratio: 16 / 10; overflow: hidden; }
 .case-tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
 .case-tile:hover .case-tile__media img { transform: scale(1.05); }
-.case-tile__name { display: block; padding: 1rem 1.2rem; font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--color-text); font-size: 0.95rem; }
+.case-tile__name { display: block; padding: 1rem 1.2rem; font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700; color: var(--color-text); font-size: 0.95rem; }
 .cases-strip__cta { text-align: center; margin-top: 2.5rem; }
 
 /* ===== CTA FINAL ===== */
@@ -1797,7 +1797,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .cta-final__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
 .cta-final__text { flex: 1 1 360px; }
-.cta-final__text h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: var(--color-text); margin-bottom: 0.7rem; }
+.cta-final__text h2 { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: var(--color-text); margin-bottom: 0.7rem; }
 .cta-final__text p { color: var(--color-text-muted); line-height: 1.7; max-width: 40rem; }
 .cta-final__actions { flex: 0 0 auto; }
 
@@ -1822,7 +1822,7 @@ body.lightbox-open { overflow: hidden; }
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
 }
-.contact-info__title { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; color: var(--color-text); margin-bottom: 0.2rem; }
+.contact-info__title { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 1.15rem; color: var(--color-text); margin-bottom: 0.2rem; }
 .contact-info__row { display: flex; align-items: flex-start; gap: 0.9rem; }
 .contact-info__ico {
   flex: 0 0 auto; display: grid; place-items: center;
@@ -1830,7 +1830,7 @@ body.lightbox-open { overflow: hidden; }
   border-radius: var(--radius-md); background: rgba(37,99,235,0.1);
 }
 .contact-info__ico svg { width: 1.3rem; height: 1.3rem; }
-.contact-info__row strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.15rem; }
+.contact-info__row strong { display: block; font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.15rem; }
 .contact-info__row span, .contact-info__row a { color: var(--color-text); font-size: 0.98rem; }
 .contact-info__row a:hover { color: var(--gg-blue); }
 .contact-info__divider { height: 1px; background: var(--color-line); margin: 0.2rem 0; }
@@ -1866,7 +1866,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .trust-bar__title {
   text-align: center; margin-bottom: 1.8rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--color-text-soft);
@@ -1914,12 +1914,12 @@ body.lightbox-open { overflow: hidden; }
 .trust-logo__img + .trust-logo__name,
 .trust-logo__img ~ .trust-logo__type { display: none; }
 .trust-logo__name {
-  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900;
   font-size: 1.05rem; line-height: 1.1; letter-spacing: 0.01em;
   text-transform: uppercase; color: var(--color-text);
 }
 .trust-logo__type {
-  font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700;
   font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--gg-blue);
 }
@@ -1953,7 +1953,7 @@ body.lightbox-open { overflow: hidden; }
   box-shadow: var(--shadow-md), 0 0 30px rgba(37,99,235,0.08);
 }
 .testi-card__quote-mark {
-  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900;
   font-size: 3.2rem; line-height: 0.5; color: var(--gg-blue);
   opacity: 0.45;
 }
@@ -1963,9 +1963,9 @@ body.lightbox-open { overflow: hidden; }
   display: grid; place-items: center;
   width: 2.8rem; height: 2.8rem; border-radius: 50%; flex: 0 0 auto;
   background: rgba(37,99,235,0.12); color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900;
 }
-.testi-card__meta strong { display: block; font-family: 'Montserrat', sans-serif; color: var(--color-text); font-size: 0.9rem; }
+.testi-card__meta strong { display: block; font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; color: var(--color-text); font-size: 0.9rem; }
 .testi-card__meta span { color: var(--color-text-muted); font-size: 0.8rem; }
 
 /* ===== Panel de valoraciones ===== */
@@ -1976,7 +1976,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .valoracion-resumen__nota { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; }
 .valoracion-resumen__numero {
-  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.6rem; line-height: 1;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900; font-size: 2.6rem; line-height: 1;
   color: var(--color-text); font-variant-numeric: tabular-nums;
 }
 .valoracion-resumen__nota .estrellas { font-size: 1.5rem; }
@@ -2038,7 +2038,7 @@ body.lightbox-open { overflow: hidden; }
   filter: drop-shadow(0 0 26px rgba(37,99,235,0.45));
 }
 .project-placeholder__note {
-  font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700;
   font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--color-text-soft);
 }
@@ -2068,13 +2068,13 @@ body.lightbox-open { overflow: hidden; }
 }
 .blog-featured:hover .blog-featured__media { background-size: 112%; }
 .blog-featured__tag {
-  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.72rem;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700; font-size: 0.72rem;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold);
   background: rgba(255,182,39,0.12); border: 1px solid rgba(255,182,39,0.35);
   border-radius: 999px; padding: 0.35rem 0.85rem; display: inline-block;
 }
 .blog-featured__content { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
-.blog-featured__content h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.25; }
+.blog-featured__content h3 { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.25; }
 .blog-featured__meta { display: flex; gap: 0.75rem; align-items: center; font-size: 0.85rem; color: var(--color-text-soft); }
 
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.35rem; margin-top: 2rem; }
@@ -2088,13 +2088,13 @@ body.lightbox-open { overflow: hidden; }
   border-color: rgba(37,99,235,0.4);
   box-shadow: var(--shadow-md), 0 0 30px rgba(37,99,235,0.08);
 }
-.blog-card__tag { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); }
+.blog-card__tag { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary); }
 .blog-card h3 { font-size: 1.05rem; }
 .blog-card p { color: var(--color-text-muted); font-size: 0.92rem; }
 .blog-card__link { font-weight: 700; color: var(--color-gold); text-decoration: none; font-size: 0.9rem; }
 
 .article-prose { max-width: 700px; margin-inline: auto; font-size: 1.02rem; line-height: 1.75; color: var(--color-text-muted); }
-.article-prose h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--color-text); font-size: 1.4rem; margin-top: 2.2rem; margin-bottom: 0.9rem; }
+.article-prose h2 { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 800; color: var(--color-text); font-size: 1.4rem; margin-top: 2.2rem; margin-bottom: 0.9rem; }
 .article-prose p { margin-bottom: 1.2rem; }
 .article-prose ul { margin: 0 0 1.2rem 1.2rem; padding: 0; list-style: disc; }
 .article-prose li { margin-bottom: 0.5rem; }
@@ -2126,7 +2126,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .cot-paso {
   display: flex; align-items: center; gap: 0.5rem;
-  font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.78rem; font-weight: 600;
   color: var(--color-text-soft);
   padding-top: 0.85rem; border-top: 2px solid var(--color-line);
   transition: color 0.25s ease, border-color 0.25s ease;
@@ -2155,12 +2155,12 @@ body.lightbox-open { overflow: hidden; }
 .js-cot .cot-panel { display: none; border: 0; padding: 0; margin: 0; min-width: 0; }
 .cot-panel.is-activo { display: block; }
 .cot-kicker {
-  font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.7rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--gg-blue);
   margin-bottom: 0.5rem;
 }
 .cot-titulo {
-  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900;
   font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.2;
   color: var(--color-text); padding: 0; margin-bottom: 0.5rem;
 }
@@ -2187,7 +2187,7 @@ body.lightbox-open { overflow: hidden; }
 .cot-opt:has(input:focus-visible) { outline: 2px solid var(--gg-blue); outline-offset: 3px; }
 .cot-opt__cuerpo { display: flex; flex-direction: column; gap: 0.3rem; }
 .cot-opt__cuerpo strong {
-  font-family: 'Montserrat', sans-serif; font-size: 0.95rem; color: var(--color-text);
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.95rem; color: var(--color-text);
 }
 .cot-opt__cuerpo small { color: var(--color-text-muted); font-size: 0.8rem; line-height: 1.5; }
 .cot-opt--chica { padding: 0.9rem 1rem; }
@@ -2198,14 +2198,14 @@ body.lightbox-open { overflow: hidden; }
 .cot-campo--ancho { grid-column: 1 / -1; }
 .cot-campo--solo { margin-top: 1.25rem; max-width: 22rem; }
 .cot-campo > span {
-  font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600;
   color: var(--color-text-soft);
 }
 .cot-campo input, .cot-campo select, .cot-campo textarea {
   width: 100%; padding: 0.75rem 0.9rem;
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--color-line); border-radius: var(--radius-md);
-  color: var(--color-text); font-family: 'Montserrat', sans-serif; font-size: 0.92rem;
+  color: var(--color-text); font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.92rem;
 }
 .cot-campo input:focus, .cot-campo select:focus, .cot-campo textarea:focus {
   outline: none; border-color: var(--gg-blue); background: rgba(37,99,235,0.08);
@@ -2250,7 +2250,7 @@ body.lightbox-open { overflow: hidden; }
    Estilo deliberadamente sobrio: son documentos para leer, no para vender. */
 .legal-doc { max-width: 46rem; }
 .legal-doc h2 {
-  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 800;
   font-size: 1.15rem; color: var(--color-text);
   margin: 2.25rem 0 0.75rem; padding-top: 1.5rem;
   border-top: 1px solid var(--color-line);
@@ -2318,7 +2318,7 @@ body.lightbox-open { overflow: hidden; }
   background: var(--color-bg);
   border: 1px solid rgba(37, 99, 235, 0.35);
   color: var(--gg-blue);
-  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900; font-size: 1rem;
   position: relative; z-index: 1;
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
@@ -2328,7 +2328,7 @@ body.lightbox-open { overflow: hidden; }
   transform: translateY(-3px);
 }
 .proceso__paso h3 {
-  font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 700;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.92rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--color-text); margin-bottom: 0.5rem;
   /* Dos de los cinco titulos se parten en dos lineas ("Estructura y contenido",
@@ -2466,12 +2466,12 @@ html.js [data-cascada].is-visible > * { opacity: 1; transform: none; }
   margin: 0; padding: 1.5rem 1rem; background: none; border: 0;
 }
 .valoracion-resumen__titulo {
-  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.55rem;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900; font-size: 1.55rem;
   letter-spacing: .12em; text-transform: uppercase; color: var(--color-text);
 }
 .testi-layout .valoracion-resumen .estrellas { font-size: 1.9rem; }
 .testi-layout .valoracion-resumen__total strong { color: var(--color-text); }
-.valoracion-resumen__google { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.valoracion-resumen__google { font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
 .valoracion-resumen__google b { font-weight: 700; }
 .testi-layout .valoracion-resumen__acciones { flex-direction: column; align-items: center; gap: .5rem; margin-top: .4rem; }
 .valoracion-resumen__link { color: var(--color-text-muted); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
@@ -2511,7 +2511,7 @@ html.js [data-cascada].is-visible > * { opacity: 1; transform: none; }
 .campana-barra {
   background: linear-gradient(90deg, #FFB627 0%, #ff8f1f 100%);
   color: #0A1428;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 700;
   font-size: .86rem;
   line-height: 1.35;
@@ -2542,7 +2542,7 @@ html.js [data-cascada].is-visible > * { opacity: 1; transform: none; }
   display: inline-block;
   background: var(--color-gold, #FFB627);
   color: #0A1428;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 800;
   font-size: .64rem;
   letter-spacing: .06em;
@@ -2776,7 +2776,7 @@ html.tema-navidad .brand::before {
 }
 .navidad-oferta__cabeza { max-width: 640px; position: relative; }
 .navidad-oferta__eyebrow {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 800;
   font-size: .74rem;
   letter-spacing: .12em;
@@ -2785,7 +2785,7 @@ html.tema-navidad .brand::before {
   margin: 0 0 .6rem;
 }
 .navidad-oferta__titulo {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(1.7rem, 3.6vw, 2.6rem);
   line-height: 1.12;
@@ -2823,7 +2823,7 @@ html.tema-navidad .brand::before {
 .navidad-regalo--destacado .navidad-regalo__icono { background: var(--color-gold, #FFB627); color: #0A1428; }
 .navidad-regalo__icono svg { width: 22px; height: 22px; }
 .navidad-regalo h3 {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.08rem;
   line-height: 1.3;
@@ -2856,7 +2856,7 @@ html.tema-navidad .brand::before {
 }
 .button--navidad:hover { background: linear-gradient(135deg, #F04A60 0%, #E02E46 55%, #B8182F 100%); color: #fff; }
 .navidad-oferta__reloj {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-weight: 700;
   font-size: .82rem;
   color: #FFD27A;
@@ -3017,7 +3017,7 @@ html.gg-menu-abierto .gg-chat-fab {
 .historia__activar {
   margin-top: 1rem; padding: 0.55rem 1rem; border-radius: 999px;
   background: rgba(10,20,40,0.7); border: 1px solid rgba(168,179,207,0.45);
-  color: var(--color-text); font: 600 0.85rem 'Montserrat', sans-serif; cursor: pointer;
+  color: var(--color-text); font: 600 0.85rem 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; cursor: pointer;
 }
 .historia__activar:hover { border-color: var(--gg-gold); }
 
@@ -3028,7 +3028,7 @@ html.gg-menu-abierto .gg-chat-fab {
 .historia__fija img { width: 100%; height: auto; max-height: 26rem; object-fit: cover; object-position: center 62%; border-radius: var(--radius-lg); display: block; }
 .historia__capa--fase .historia__caja { text-align: left; }
 .historia__titulo {
-  font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--color-text);
+  font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-weight: 900; color: var(--color-text);
   font-size: clamp(1.55rem, 6vw, 2.5rem); line-height: 1.08; letter-spacing: -0.02em;
   margin: 0 0 0.7rem; text-wrap: balance;
 }
@@ -3045,7 +3045,7 @@ html.gg-menu-abierto .gg-chat-fab {
 }
 .caso3d img { width: 5rem; height: 3.5rem; object-fit: cover; object-position: top; border-radius: var(--radius-sm); display: block; background: var(--color-surface-2); }
 .caso3d__cuerpo { display: block; min-width: 0; }
-.caso3d__nombre { display: block; font: 800 0.98rem/1.2 'Montserrat', sans-serif; }
+.caso3d__nombre { display: block; font: 800 0.98rem/1.2 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; }
 .caso3d__que { display: block; margin-top: 0.15rem; color: var(--color-text-muted); font-size: 0.82rem; line-height: 1.35; }
 .caso3d:hover, .caso3d:focus-visible { border-color: var(--gg-gold); background: rgba(15,31,56,0.98); }
 .caso3d:active { transform: scale(0.985); }
@@ -3124,7 +3124,7 @@ html.historia-viva .historia__controles {
 .historia__sonido, .historia__saltar {
   display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.3rem 0.85rem; border-radius: 999px;
   background: rgba(10,20,40,0.78); border: 1px solid rgba(168,179,207,0.38);
-  color: var(--color-text); font: 600 0.78rem 'Montserrat', sans-serif; text-decoration: none; cursor: pointer;
+  color: var(--color-text); font: 600 0.78rem 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; text-decoration: none; cursor: pointer;
   transition: border-color var(--transition), background var(--transition);
 }
 .historia__sonido:hover, .historia__saltar:hover { border-color: var(--gg-gold); }
@@ -3188,6 +3188,11 @@ html.historia-viva .historia__controles {
    (ascendente 968, descendente 251 sobre 1000). Los anchos se midieron con los
    textos reales de la portada, por peso: Montserrat es entre 8% y 22% mas ancha.
    Si cambia la fuente del sitio, estas caras se recalculan o se borran.
+   20-12-2026: hasta hoy solo la usaban la barra de campana, la marca y la
+   historia; las otras ~75 declaraciones de 'Montserrat', sans-serif caian a
+   la fuente del sistema SIN ajustar. En la portada el parrafo del hero cambiaba
+   de alto al llegar Montserrat y empujaba botones y oferta: CLS 0,12 en 4 de 7
+   cargas (celular, 4G lenta). Con la reserva en todas: 0,005 en 7 de 7.
    --------------------------------------------------------------------------- */
 @font-face { font-family: 'Montserrat Reserva R'; src: local('Roboto'), local('Roboto-Regular'); font-weight: 100 500; size-adjust: 112.63%; ascent-override: 85.95%; descent-override: 22.29%; line-gap-override: 0%; }
 @font-face { font-family: 'Montserrat Reserva R'; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); font-weight: 600; size-adjust: 114.83%; ascent-override: 84.30%; descent-override: 21.86%; line-gap-override: 0%; }

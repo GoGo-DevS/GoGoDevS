@@ -212,10 +212,14 @@ def jsonld_articulo(d):
             "inLanguage": "es-CL",
             "wordCount": contar_palabras(d),
             "articleSection": d["categoria"],
+            # 20-12-2026: el autor es la MISMA entidad que "Quien esta detras" en
+            # /sobre-gogodevs/ (mismo @id); LinkedIn pasa a sameAs.
             "author": {
                 "@type": "Person",
+                "@id": SITIO + "/sobre-gogodevs/#diego",
                 "name": "Diego Dinamarca",
-                "url": "https://www.linkedin.com/in/diegodinamarca/",
+                "url": SITIO + "/sobre-gogodevs/",
+                "sameAs": ["https://www.linkedin.com/in/diegodinamarca/"],
             },
             "publisher": {"@id": ORG_ID},
             "mainEntityOfPage": {"@type": "WebPage", "@id": url},

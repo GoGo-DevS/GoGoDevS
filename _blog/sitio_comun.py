@@ -45,7 +45,8 @@ STYLE_LINK_RE = re.compile(r'([ \t]*)(<link[^>]*href="/?assets/css/style\.css\?v
 def con_tema_claro(texto):
     """Inserta (o reubica) la hoja del tema claro justo despues de style.css."""
     sin = TEMA_RE.sub("", texto)
-    if 'class="portada-clara"' in sin or not STYLE_LINK_RE.search(sin):
+    # La portada lleva mas clases en <body> ("portada-clara sticker"): se busca la clase, no el atributo exacto.
+    if re.search(r'<body[^>]*class="[^"]*\bportada-clara\b', sin) or not STYLE_LINK_RE.search(sin):
         return sin
     salto = "\r\n" if "\r\n" in sin else "\n"
     return STYLE_LINK_RE.sub(lambda m: m.group(1) + m.group(2) + salto + m.group(1) + TEMA_LINK + (m.group(3) or ""),

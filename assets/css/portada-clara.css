@@ -482,3 +482,182 @@ body.portada-clara .navbar .button--small:hover {
   box-shadow: 0 8px 20px rgba(37,99,235,.28); transform: translateY(-1px);
 }
 body.portada-clara .navbar .button--small:hover::after { transform: translateX(2px); }
+
+/* =========================================================
+   IDENTIDAD "STICKER" (elegida por Diego el 20-12-2026)
+   Firma: borde navy de 2px + sombra dura desplazada (ambar o azul) en
+   botones, capturas y tarjetas. Titulos en Anton, mayuscula y cursiva.
+   Secciones enteras de color. Todo es CSS estatico: ningun efecto sigue al
+   mouse (el 18-12 se saco el cursor + glow porque ponia lenta la web).
+   Aplica a <body class="... sticker">; hoy solo la portada. Va al final de
+   portada-clara.css y NO en hoja aparte: una hoja mas bloqueaba el primer
+   pintado y subia el LCP en celular ~200 ms (medido el 20-12).
+   Referencia y alternativas descartadas: memoria referencia-alienigena-cl.
+   ========================================================= */
+/* ---- Franja que corre con los servicios (bajo el hero) ----
+   transform sobre un elemento chico: no repinta la pagina. */
+.franja-servicios { position: relative; z-index: 2; overflow: hidden; }
+.franja-servicios__pista { display: flex; width: max-content; }
+.franja-servicios__pista span,
+.franja-servicios__pista i { flex: none; margin-right: 1.6rem; font-style: normal; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .franja-servicios__pista { animation: franja-correr 38s linear infinite; }
+  @keyframes franja-correr { to { transform: translateX(-50%); } }
+}
+
+body.sticker {
+  --a-ink: #0A1428;
+  --a-amber: #FFB627;
+  --a-blue: #2563EB;
+  --a-cream: #F6F1E6;
+  --a-paper: #FFFDF8;
+  --a-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --pc-bg: var(--a-cream);
+  --pc-surface: var(--a-paper);
+  background: var(--a-cream);
+}
+
+/* ---- Rendimiento (20-12: Diego sintio la portada "con delay") ----
+   Nada de esto se ve, todo costaba en cada cuadro:
+   - el grano es una capa fija de pantalla completa con mix-blend-mode: con 5
+     animaciones corriendo debajo (chips, logos, franja, luces, WhatsApp) el
+     navegador volvia a mezclar TODA la pantalla en cada cuadro. Las internas
+     y el celular ya lo tenian apagado; la portada de escritorio no.
+   - header y chips son opacos con el sticker: su backdrop-filter desenfocaba
+     algo que no se ve, el header en cada scroll y los chips mientras flotan. */
+body.sticker .gg-grain { display: none; }
+body.sticker .site-header,
+body.sticker .pc-chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---- Header ---- */
+body.sticker .site-header,
+body.sticker .site-header.is-scrolled { background: var(--a-cream); border-bottom: 2px solid var(--a-ink); box-shadow: none; }
+body.sticker .nav-list a[aria-current="page"] { background: var(--a-amber); color: var(--a-ink); }
+body.sticker .navbar .button--small {
+  background: var(--a-amber); color: var(--a-ink); border: 2px solid var(--a-ink);
+  box-shadow: 3px 3px 0 var(--a-ink); border-radius: 10px;
+}
+
+/* ---- Titulos ---- */
+body.sticker .pc-hero__title,
+body.sticker .pc-cabecera h2,
+body.sticker .pc-nosotros h2,
+body.sticker .pc-cta__caja h2,
+body.sticker .pc-caso h3,
+body.sticker .pc-servicio h3,
+body.sticker .pc-paso h3,
+body.sticker .pc-cifras dt {
+  font-family: var(--a-display); font-weight: 400; font-style: italic;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+body.sticker .pc-hero__title {
+  font-size: clamp(2.7rem, 6.2vw, 5.4rem); line-height: .96;
+  text-shadow: 4px 4px 0 var(--a-amber);
+}
+body.sticker .pc-hero__title .pc-pill {
+  font-family: 'Montserrat', system-ui, sans-serif; font-style: normal; text-transform: none;
+  text-shadow: none; letter-spacing: 0;
+}
+body.sticker .pc-resalte {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: var(--a-blue); text-shadow: 4px 4px 0 var(--a-ink);
+}
+body.sticker .pc-cabecera h2 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: .98; text-shadow: 3px 3px 0 var(--a-amber);
+}
+body.sticker .pc-caso h3 { font-size: 1.9rem; line-height: 1; }
+body.sticker .pc-servicio h3 { font-size: 1.7rem; line-height: 1; }
+body.sticker .pc-paso h3 { font-size: 1.35rem; }
+body.sticker .pc-cifras dt { font-size: 2.6rem; }
+
+/* ---- Piezas chicas ---- */
+body.sticker .pc-eyebrow {
+  display: inline-block; padding: .35rem .75rem; border-radius: 6px;
+  background: var(--a-ink); color: var(--a-amber); transform: rotate(-2deg);
+}
+body.sticker .pc-eyebrow::before { display: none; }
+body.sticker .pc-pill { border: 2px solid var(--a-ink); box-shadow: 3px 3px 0 var(--a-amber); }
+
+/* ---- La firma: borde + sombra dura ---- */
+body.sticker .pc-btn {
+  border: 2px solid var(--a-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--a-ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+body.sticker .pc-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--a-ink); }
+body.sticker .pc-btn--primario { background: var(--a-blue); }
+body.sticker .pc-btn--primario:hover { background: var(--a-blue); }
+body.sticker .pc-btn--borde { background: var(--a-paper); color: var(--a-ink); }
+
+body.sticker .pc-ventana { border: 2px solid var(--a-ink); border-radius: 14px; box-shadow: 9px 9px 0 var(--a-amber); }
+body.sticker .pc-ventana--atras { box-shadow: 9px 9px 0 var(--a-blue); }
+body.sticker .pc-telefono img { border: 3px solid var(--a-ink); box-shadow: 7px 7px 0 var(--a-blue); }
+body.sticker .pc-chip { border: 2px solid var(--a-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--a-ink); background: var(--a-paper); }
+
+/* ---- Hero ---- */
+body.sticker .pc-hero { background: var(--a-cream); }
+body.sticker .pc-hero::before { opacity: .7; }
+
+/* ---- Franja ---- */
+/* La franja mide 104% y va girada: sin esto la página se corre 29 px hacia el lado */
+body.sticker main { overflow-x: clip; }
+body.sticker .franja-servicios {
+  width: 104%; margin: -.4rem 0 -.4rem -2%; padding: .85rem 0;
+  background: var(--a-ink); color: var(--a-amber);
+  border-top: 2px solid var(--a-ink); border-bottom: 2px solid var(--a-ink);
+  transform: rotate(-1.2deg);
+  font-family: var(--a-display); font-style: italic; text-transform: uppercase; font-size: 1.55rem; letter-spacing: .02em;
+}
+body.sticker .franja-servicios__pista i::before { content: "\2726"; color: var(--a-cream); }
+
+/* ---- Logos ---- */
+body.sticker .pc-logos { background: var(--a-cream); border-top: 0; border-bottom: 2px solid var(--a-ink); padding-top: 2.6rem; }
+body.sticker .pc-logos__titulo span { background: var(--a-ink); color: var(--a-amber); border-radius: 6px; }
+body.sticker .pc-logo { border: 2px solid var(--a-ink); box-shadow: 3px 3px 0 var(--a-ink); background: var(--a-paper); }
+
+/* ---- Casos ---- */
+body.sticker #sistemas { background: var(--a-cream); }
+body.sticker .pc-filtro { border: 2px solid var(--a-ink); background: var(--a-paper); color: var(--a-ink); }
+body.sticker .pc-filtro[aria-pressed="true"] { background: var(--a-ink); color: var(--a-amber); }
+body.sticker .pc-caso {
+  border: 2px solid var(--a-ink); border-radius: 16px; background: var(--a-paper);
+  box-shadow: 7px 7px 0 var(--a-amber); transition: transform 140ms ease, box-shadow 140ms ease;
+}
+body.sticker .pc-caso:nth-child(3n+2) { box-shadow: 7px 7px 0 var(--a-blue); }
+body.sticker .pc-caso:nth-child(3n) { box-shadow: 7px 7px 0 var(--a-ink); }
+body.sticker .pc-caso:hover { transform: translate(-3px, -3px); }
+body.sticker .pc-caso__ventana { border: 2px solid var(--a-ink); }
+body.sticker .pc-etiquetas li { background: #FFE6AE; color: var(--a-ink); border: 1.5px solid var(--a-ink); }
+
+/* ---- Servicios: seccion entera en ambar ---- */
+body.sticker section[aria-labelledby="home-serv-title"] {
+  background: var(--a-amber); border-top: 2px solid var(--a-ink); border-bottom: 2px solid var(--a-ink);
+}
+body.sticker section[aria-labelledby="home-serv-title"] .pc-cabecera h2 { text-shadow: 3px 3px 0 #fff; }
+body.sticker section[aria-labelledby="home-serv-title"] .pc-cabecera p,
+body.sticker section[aria-labelledby="home-serv-title"] .pc-servicios__nota { color: var(--a-ink); }
+body.sticker section[aria-labelledby="home-serv-title"] .pc-cabecera p a,
+body.sticker section[aria-labelledby="home-serv-title"] .pc-servicios__nota a { color: var(--a-ink); }
+body.sticker .pc-servicio {
+  background: var(--a-paper); border: 2px solid var(--a-ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--a-ink);
+}
+body.sticker .pc-servicio:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--a-ink); }
+body.sticker .pc-servicio__icono { background: var(--a-ink); color: var(--a-amber); border-radius: 10px; }
+body.sticker .pc-servicio__link { color: var(--a-ink); text-decoration: underline; text-decoration-color: var(--a-blue); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+/* ---- Proceso ---- */
+body.sticker .pc-paso { background: var(--a-paper); border: 2px solid var(--a-ink); box-shadow: 5px 5px 0 var(--a-blue); }
+body.sticker .pc-paso__n {
+  background: var(--a-amber); color: var(--a-ink); border: 2px solid var(--a-ink);
+  font-family: var(--a-display); font-style: italic; font-size: 1.1rem; font-weight: 400;
+}
+
+/* ---- Nosotros ---- */
+body.sticker section[aria-labelledby="home-split-title"] { background: var(--a-paper); border-top: 2px solid var(--a-ink); border-bottom: 2px solid var(--a-ink); }
+body.sticker .pc-nosotros h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1; text-shadow: 3px 3px 0 var(--a-amber); }
+
+/* ---- CTA final: bloque azul ---- */
+body.sticker .pc-cta__caja {
+  background: var(--a-blue); border: 2px solid var(--a-ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--a-ink);
+}
+body.sticker .pc-cta__caja h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1; text-shadow: 4px 4px 0 var(--a-ink); }
+body.sticker .pc-cta__caja p { color: #E4ECFF; }

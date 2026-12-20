@@ -34,6 +34,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261220-reserva">
   <link rel="stylesheet" href="/assets/css/tema-claro.css?v=20261220-sticker">
+  <style>
+    /* "Quien esta detras" (20-12-2026): solo vive en esta pagina, por eso no va en tema-claro.css. */
+    .fundador__grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    .fundador__foto { margin: 0; display: grid; justify-items: center; gap: .9rem; transform: rotate(-2deg); }
+    .fundador__foto img { width: 134px; height: 134px; object-fit: cover; border: 2px solid var(--st-ink, #0A1428); border-radius: 26px; box-shadow: 6px 6px 0 var(--st-amber, #FFB627); background: #fff; }
+    .fundador__foto figcaption { font-size: .8rem; font-weight: 700; color: var(--st-ink, #0A1428); background: var(--st-paper, #FFFDF8); border: 2px solid var(--st-ink, #0A1428); border-radius: 999px; padding: .3rem .8rem; white-space: nowrap; }
+    .fundador__casos { list-style: none; margin: 1.25rem 0 1.75rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+    .fundador__casos a { display: block; height: 100%; padding: .8rem 1rem; background: var(--st-paper, #FFFDF8); border: 2px solid var(--st-ink, #0A1428); border-radius: 12px; box-shadow: 4px 4px 0 var(--st-ink, #0A1428); color: var(--st-ink, #0A1428); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+    .fundador__casos a:hover, .fundador__casos a:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--st-amber, #FFB627); }
+    .fundador__casos strong { display: block; font-weight: 800; }
+    .fundador__casos span { display: block; font-size: .88rem; color: #334155; }
+    .fundador__acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .fundador .section-heading p { color: #334155; }
+    .fundador .section-heading p + p { margin-top: .85rem; }
+    @media (max-width: 700px) { .fundador__grid { grid-template-columns: 1fr; } .fundador__foto { justify-items: start; } }
+    @media (prefers-reduced-motion: reduce) { .fundador__casos a { transition: none; } }
+  </style>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,7 +68,26 @@
             "@type": "PostalAddress",
             "addressLocality": "Santiago",
             "addressCountry": "CL"
+          },
+          "founder": {
+            "@id": "https://www.gogodevs.cl/sobre-gogodevs/#diego"
           }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.gogodevs.cl/sobre-gogodevs/#diego",
+          "name": "Diego Dinamarca",
+          "jobTitle": "Ingeniero en Informática",
+          "url": "https://www.gogodevs.cl/sobre-gogodevs/#diego",
+          "image": "https://www.gogodevs.cl/assets/img/diego-dinamarca.webp",
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Duoc UC"
+          },
+          "worksFor": {
+            "@id": "https://www.gogodevs.cl/#organization"
+          },
+          "sameAs": ["https://www.linkedin.com/in/diegodinamarca/"]
         },
         {
           "@type": "WebSite",
@@ -130,6 +166,37 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section fundador" id="diego" aria-labelledby="fundador-title">
+      <div class="container fundador__grid">
+        <figure class="fundador__foto">
+          <img src="/assets/img/diego-dinamarca.webp" alt="Diego Dinamarca, fundador de GoGoDevS" width="134" height="134" loading="lazy" decoding="async">
+          <figcaption>Ingeniero en Informática · Duoc UC</figcaption>
+        </figure>
+        <div class="section-heading section-heading--left">
+          <span class="eyebrow">Quién está detrás</span>
+          <h2 id="fundador-title">Diego Dinamarca, fundador de GoGoDevS</h2>
+          <p>
+            Soy Ingeniero en Informática de Duoc UC, con especialidad en Gestión de Proyectos TI. Antes de partir con GoGoDevS trabajé en empresas como CMPC, AFP Habitat y Comtec, y fui ingeniero de datos en Bertonati.
+          </p>
+          <p>
+            Cuando le escribes a GoGoDevS, hablas conmigo. Veo qué necesitas, diseño, programo, publico el sitio y después sigo a cargo de la mantención. Nadie te pasa de una persona a otra.
+          </p>
+          <p>Algunos de los sitios que hice, en internet ahora mismo y con clientes usándolos todos los días:</p>
+          <ul class="fundador__casos">
+            <li><a href="/proyectos/medina4x4/"><strong>Medina 4x4</strong><span>Más de 2.100 repuestos, carrito y panel de pedidos</span></a></li>
+            <li><a href="/proyectos/popi/"><strong>Popi Uniformes Clínicos</strong><span>Uniformes por talla y color, despacho a todo Chile</span></a></li>
+            <li><a href="/proyectos/punto-parcelas/"><strong>Punto Parcelas</strong><span>Fichas con video, mapa y panel propio</span></a></li>
+            <li><a href="/proyectos/dulcecita/"><strong>Dulcecita</strong><span>Tienda de repostería con Arma tu box</span></a></li>
+            <li><a href="/proyectos/puas-tatuajes/"><strong>Púas Tatuajes</strong><span>Estudio desde 1992, sitio en tres idiomas</span></a></li>
+          </ul>
+          <div class="fundador__acciones">
+            <a class="button button--primary" href="https://wa.me/56956392509?text=Hola%20Diego%2C%20quiero%20conversar%20un%20proyecto" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+            <a class="button button--secondary" href="https://www.linkedin.com/in/diegodinamarca/" target="_blank" rel="noopener">Mi perfil en LinkedIn</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -242,7 +309,7 @@
     <section class="section" aria-labelledby="cta-title">
       <div class="container contact cta-inner">
         <div class="section-heading section-heading--left cta-text">
-          <span class="eyebrow">CTA final</span>
+          <span class="eyebrow">Conversemos</span>
           <h2 id="cta-title">Si quieres construir una solución digital con más criterio y mejor ejecución, conversemos</h2>
           <p>
             Puedes revisar nuestros servicios o escribirnos directamente para revisar qué tipo de proyecto hace más sentido para tu negocio hoy.

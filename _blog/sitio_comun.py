@@ -28,7 +28,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # campana que se ve desde el primer cuadro). Si el CSS cambia y la version no, quien lo tenia
 # guardado sigue con el viejo: la portada nueva saldria sin sus estilos.
 # 20-12-2026: fuente de reserva ajustada en todas las declaraciones de Montserrat (CLS de la portada).
-CSS_VERSION = "20261220-reserva"
+# 20-12-2026 (tarde): contrastes del footer y del skip-link, y fuera el grano.
+CSS_VERSION = "20261220-contraste"
 # Los scripts se versionan igual que el CSS: medicion.js iba SIN versión, y el
 # navegador que lo tenía guardado seguía midiendo sin pedir consentimiento.
 # 11-11-2026: medicion.js expone window.gtag con consentimiento (el tree_click
@@ -38,7 +39,8 @@ JS_VERSION = {"medicion.js": "20261116-movil", "chat-widget.js": "20261130-3d"}
 # 09-12-2026: tema claro en todo el sitio (la portada lo estreno con portada-clara.css).
 # Va DESPUES de style.css en cada pagina que lo carga, salvo la portada, que tiene su hoja.
 # 20-12-2026: identidad sticker al final de tema-claro.css (y Anton en la fuente de cada pagina).
-TEMA_VERSION = "20261220-sticker"
+# 20-12-2026 (tarde): gris suave y texto del CTA azul con contraste AA.
+TEMA_VERSION = "20261220-contraste"
 TEMA_LINK = '<link rel="stylesheet" href="/assets/css/tema-claro.css?v=%s">' % TEMA_VERSION
 TEMA_RE = re.compile(r'\r?\n?[ \t]*<link rel="stylesheet" href="/assets/css/tema-claro\.css(?:\?v=[0-9A-Za-z_-]+)?">')
 STYLE_LINK_RE = re.compile(r'([ \t]*)(<link[^>]*href="/?assets/css/style\.css\?v=[0-9A-Za-z_-]+"[^>]*>)(\r?\n)?')

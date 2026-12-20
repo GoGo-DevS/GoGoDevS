@@ -531,13 +531,10 @@ if (!prefersReducedMotion.matches) {
 // lento. `finePointer` queda porque lo usan los botones magneticos.
 const finePointer = window.matchMedia("(pointer: fine)");
 
-// Grano sutil (siempre, incluso en touch/reduced-motion: es estatico,
-// no una animacion) y barra de progreso de scroll (se salta con
-// reduced-motion junto con el resto del movimiento del sitio).
-const grain = document.createElement("div");
-grain.className = "gg-grain";
-grain.setAttribute("aria-hidden", "true");
-document.body.appendChild(grain);
+// Barra de progreso de scroll (se salta con reduced-motion junto con el resto
+// del movimiento del sitio). 20-12-2026: se saco el grano: era una capa fija de
+// pantalla completa con mix-blend-mode que todas las paginas ya escondian, y
+// mientras se veia hacia lenta la portada.
 
 if (!prefersReducedMotion.matches) {
   const progress = document.createElement("div");

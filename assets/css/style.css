@@ -114,7 +114,7 @@ h3 { font-weight: 700; }
 .skip-link {
   position: absolute; top: 1rem; left: 1rem; z-index: 40;
   padding: 0.6rem 1rem; border-radius: 6px;
-  background: var(--gg-blue); color: #000; font-weight: 700;
+  background: var(--gg-blue); color: #fff; font-weight: 700;
   font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif; font-size: 0.85rem;
   text-transform: uppercase; letter-spacing: 0.06em;
   transform: translateY(-150%); transition: transform var(--transition);
@@ -1272,6 +1272,8 @@ body.lightbox-open { overflow: hidden; }
    FOOTER
    ========================================================= */
 .site-footer {
+  /* 20-12-2026: el gris del texto chico (#4a5a7a) daba 2,8:1 sobre este fondo; con #93A4C4, 7,7:1. */
+  --color-text-soft: #93A4C4;
   background: #050d1a;
   border-top: 1px solid rgba(37,99,235,0.1);
   padding: 2rem 0 2.5rem;
@@ -1302,7 +1304,7 @@ body.lightbox-open { overflow: hidden; }
   margin-top: 0.25rem !important;
 }
 .site-footer__brand a {
-  font-size: 0.82rem; color: var(--gg-blue); font-weight: 600;
+  font-size: 0.82rem; color: #60A5FA; font-weight: 600;
   transition: opacity var(--transition);
 }
 .site-footer__brand a:hover { opacity: 0.75; }
@@ -1311,14 +1313,14 @@ body.lightbox-open { overflow: hidden; }
   font-family: 'Montserrat', 'Montserrat Reserva R', 'Montserrat Reserva S', 'Montserrat Reserva A', system-ui, sans-serif;
   font-size: 0.65rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--gg-blue); margin-bottom: 0.875rem;
+  color: #60A5FA; margin-bottom: 0.875rem; /* el azul de marca da 3,8:1 sobre el navy; este, 7,7:1 */
 }
 .site-footer__links { display: grid; gap: 0.5rem; }
 .site-footer__links a {
   font-size: 0.875rem; color: var(--color-text-muted);
   transition: color var(--transition);
 }
-.site-footer__links a:hover { color: var(--gg-blue); }
+.site-footer__links a:hover { color: #60A5FA; }
 
 /* =========================================================
    REVEAL ANIMATIONS
@@ -1642,13 +1644,6 @@ body.lightbox-open { overflow: hidden; }
   height: 3px; transform-origin: left; transform: scaleX(0);
   background: linear-gradient(90deg, var(--gg-blue), #7db2ff);
   box-shadow: 0 0 12px rgba(37,99,235,0.6);
-}
-
-/* Textura de grano, muy sutil, sobre todo el sitio */
-.gg-grain {
-  position: fixed; inset: -100px; z-index: 2; pointer-events: none;
-  opacity: 0.035; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Boton magnetico: el CTA principal se corre un poco hacia el cursor
@@ -2917,11 +2912,9 @@ html.tema-navidad .brand::before {
   html.js .reveal--der { transform: translateY(10px); }
   html.js .reveal--zoom { transform: none; }
 
-  /* El grano mezcla toda la pantalla en cada cuadro (mix-blend-mode) y el
-     desenfoque del encabezado vuelve a desenfocar todo lo que pasa debajo.
-     Con opacidad 0,035 el grano no se distingue en un telefono; el encabezado
-     queda casi opaco, como ya se veia al bajar (is-scrolled). */
-  .gg-grain { display: none; }
+  /* El desenfoque del encabezado vuelve a desenfocar todo lo que pasa debajo
+     en cada cuadro; el encabezado queda casi opaco, como ya se veia al bajar
+     (is-scrolled). (El grano que tambien se apagaba aca ya no existe: 20-12-2026.) */
   .site-header {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

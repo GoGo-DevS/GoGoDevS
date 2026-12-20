@@ -24,7 +24,7 @@ body:not(.portada-clara) {
   --color-card:        #FFFFFF;
   --color-text:        #0A1428;
   --color-text-muted:  #475569;
-  --color-text-soft:   #64748B;
+  --color-text-soft:   #475569; /* 20-12-2026: #64748B daba 4,2:1 sobre el crema del sticker */
   --color-line:        #E2E8F0;
   --gg-white:          #0A1428;
   --tc-line-2:         #D5DDEA;
@@ -106,7 +106,6 @@ body:not(.portada-clara) .hero--photo::before {
     linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(245,247,251,.95) 100%),
     var(--hero-photo, none);
 }
-body:not(.portada-clara) .gg-grain { display: none; }
 
 /* ---------- Tarjetas: blancas con borde fino ---------- */
 body:not(.portada-clara) :is(.hero-card, .service-card, .project-card, .tech-card, .case-card,
@@ -327,6 +326,6 @@ body:not(.portada-clara) :is(.contact, .cta-inner) {
   background: var(--st-blue); border: 2px solid var(--st-ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--st-ink);
 }
 body:not(.portada-clara) :is(.contact, .cta-inner) .section-heading h2 { color: #fff; text-shadow: 3px 3px 0 var(--st-ink); }
-body:not(.portada-clara) :is(.contact, .cta-inner) :is(.section-heading p, p) { color: #E4ECFF; }
+body:not(.portada-clara) :is(.contact, .cta-inner) :is(.section-heading p, p) { color: #FFFFFF; } /* #E4ECFF daba 4,4:1 */
 body:not(.portada-clara) :is(.contact, .cta-inner) a:not(.button) { color: #fff; }
 body:not(.portada-clara) :is(.contact, .cta-inner) :is(.button--primary, .button--blue) { background: var(--st-amber); color: var(--st-ink); }

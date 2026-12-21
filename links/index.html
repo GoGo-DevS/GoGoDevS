@@ -5,33 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GoGoDevS — Links</title>
   <meta name="description" content="Agencia web premium en Chile. Webs que generan clientes reales.">
-  <meta name="theme-color" content="#0A1428">
+  <meta name="theme-color" content="#F6F1E6">
   <link rel="icon" href="/favicon.ico?v=20261006" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20261006">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp?v=20261006">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* GoGoDevS Tree (link en la bio de IG/TikTok/YouTube/Facebook).
        Todo el trafico de redes aterriza aca: el trabajo de esta pagina es
        convertir a alguien curioso en una conversacion por WhatsApp o en una
        visita a /cotizar/. Esta pagina NO carga el CSS global del sitio, asi que
-       todos los estilos viven aca. */
+       todos los estilos viven aca.
+       21-12-2026: identidad sticker, la misma del resto del sitio desde el 20-12
+       (crema, tinta, ambar, Anton, borde de 2 px y sombra dura). Esta pagina esta
+       fuera de _blog/sitio_comun.py, por eso no la habia recibido. Colores y
+       medidas copiados de portada-clara.css (bloque body.sticker). */
     :root {
-      --bg:      #0A1428;
-      --bg-2:    #0E1B34;
-      --card:    rgba(255,255,255,.035);
-      --line:    rgba(255,255,255,.08);
+      --ink:     #0A1428;
+      --cream:   #F6F1E6;
+      --paper:   #FFFDF8;
+      --amber:   #FFB627;
+      --amber-s: #FFE6AE;
       --blue:    #2563EB;
-      --blue-2:  #3B82F6;
-      --gold:    #D4AF37;
-      --gold-2:  #EBCB6B;
-      --white:   #F5F7FB;
-      --gray:    #A8B3CF;
-      --gray-2:  #7C88A6;
+      --blue-t:  #1D4ED8;   /* azul para TEXTO chico: #2563EB sobre crema queda justo */
+      --text:    #334155;
+      --muted:   #5B6782;   /* 5:1 sobre crema */
       --green:   #25D366;
-      --radius:  16px;
+      --rojo:    #DC2626;
+      --radius:  14px;
+      --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+      --body:    'Montserrat', system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,24 +44,13 @@
     html { -webkit-text-size-adjust: 100%; }
 
     body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
       min-height: 100vh;
       padding: 1.75rem 1rem 3rem;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 38% at 50% -6%, rgba(37,99,235,.24) 0%, transparent 70%),
-        radial-gradient(ellipse 45% 30% at 90% 100%, rgba(37,99,235,.08) 0%, transparent 65%);
-      pointer-events: none;
-      z-index: 0;
     }
 
     .page {
@@ -74,7 +68,7 @@
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
     /* ── Entrada ── cada bloque sube con un desfase propio (--i). */
     .reveal {
@@ -86,49 +80,52 @@
     @keyframes subir { to { opacity: 1; transform: none; } }
 
     /* ── Header ── */
-    .header { text-align: center; margin-bottom: 1.4rem; }
+    .header { text-align: center; margin-bottom: 1.6rem; }
 
     .logo-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background: var(--bg-2);
-      border: 1px solid rgba(59,130,246,.35);
-      box-shadow: 0 0 0 6px rgba(37,99,235,.07), 0 10px 36px rgba(37,99,235,.28);
-      margin-bottom: .85rem;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--amber);
+      margin-bottom: 1rem;
       overflow: hidden;
     }
-    .logo-wrap img { width: 56px; height: 56px; object-fit: contain; }
+    .logo-wrap img { width: 62px; height: 62px; object-fit: contain; }
 
     .header h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.1;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 2.6rem;
+      letter-spacing: .01em;
+      line-height: 1;
+      text-shadow: 3px 3px 0 var(--amber);
     }
-    .header h1 span { color: var(--blue-2); }
+    .header h1 span { color: var(--blue); }
 
     .verificado {
       display: inline-block;
       vertical-align: middle;
-      margin-left: .3rem;
-      width: 18px; height: 18px;
-      transform: translateY(-2px);
+      margin-left: .35rem;
+      width: 22px; height: 22px;
+      transform: translateY(-4px);
+      filter: drop-shadow(2px 2px 0 var(--ink));
     }
 
     .propuesta {
-      margin: .5rem auto 0;
+      margin: .7rem auto 0;
       max-width: 22rem;
-      font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 1.02rem;
       line-height: 1.3;
-      color: var(--white);
+      color: var(--ink);
       text-wrap: balance;
     }
 
@@ -136,17 +133,19 @@
       display: inline-flex;
       align-items: center;
       gap: .45rem;
-      margin-top: .7rem;
-      padding: .32rem .75rem;
+      margin-top: .85rem;
+      padding: .35rem .8rem;
       border-radius: 999px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--line);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--amber);
       font-size: .76rem;
-      color: var(--gray);
+      font-weight: 600;
+      color: var(--text);
     }
-    .confianza strong { color: var(--white); font-weight: 600; }
+    .confianza strong { color: var(--ink); font-weight: 800; }
     .punto-vivo {
-      width: 7px; height: 7px; border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 0 0 rgba(37,211,102,.55);
       animation: latir 2.4s ease-out infinite;
@@ -158,187 +157,204 @@
       100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
     }
 
-    /* ── Botones principales ── */
-    .acciones { display: flex; flex-direction: column; gap: .65rem; }
+    /* ── Botones principales: la firma del sticker (borde + sombra dura) ── */
+    .acciones { display: flex; flex-direction: column; gap: .9rem; }
 
     .boton {
       display: flex;
       align-items: center;
       gap: .9rem;
       width: 100%;
-      min-height: 66px;
+      min-height: 68px;
       padding: .8rem 1rem;
       border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--white);
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       text-decoration: none;
       text-align: left;
       font-family: inherit;
       font-size: .95rem;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
-    .boton:hover { transform: translateY(-2px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); box-shadow: 0 10px 28px rgba(0,0,0,.32); }
-    .boton:active { transform: translateY(0) scale(.985); }
+    .boton:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    /* Al apretar el sticker se hunde: en el telefono es la unica respuesta que se siente. */
+    .boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 
     .boton__icono {
-      width: 42px; height: 42px;
-      border-radius: 12px;
+      width: 44px; height: 44px;
+      border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      background: rgba(37,99,235,.14);
+      background: var(--ink);
       font-size: 1.15rem;
     }
     .boton__icono svg { display: block; }
 
     .boton__texto { flex: 1; min-width: 0; }
-    .boton__titulo { display: block; font-weight: 600; line-height: 1.2; }
-    .boton__sub { display: block; margin-top: 3px; font-size: .76rem; color: var(--gray); line-height: 1.3; }
+    .boton__titulo { display: block; font-weight: 800; line-height: 1.2; }
+    .boton__sub { display: block; margin-top: 3px; font-size: .76rem; font-weight: 500; color: var(--text); line-height: 1.3; }
 
     .boton__flecha {
       flex-shrink: 0;
-      color: var(--gray-2);
-      transition: transform 160ms ease;
+      color: var(--ink);
+      transition: transform 120ms ease;
     }
     .boton:hover .boton__flecha { transform: translateX(3px); }
 
-    /* Cotizar: el CTA principal del Tree. Azul de marca. */
-    .boton--cotizar {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-      border-color: rgba(147,197,253,.25);
-      box-shadow: 0 10px 30px rgba(37,99,235,.35), inset 0 1px 0 rgba(255,255,255,.14);
+    /* Titulo grande de los dos botones fuertes: Anton, como los titulos del sitio. */
+    .boton--cotizar .boton__titulo,
+    .boton--campana .boton__titulo {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 1.35rem;
+      letter-spacing: .01em;
+      line-height: 1.05;
     }
-    .boton--cotizar:hover { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); border-color: rgba(147,197,253,.4); box-shadow: 0 14px 36px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.16); }
-    .boton--cotizar .boton__icono { background: rgba(255,255,255,.16); }
-    .boton--cotizar .boton__titulo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.02rem; }
-    .boton--cotizar .boton__sub { color: rgba(255,255,255,.82); }
+
+    /* Cotizar: el CTA principal del Tree. Bloque azul, como el CTA final de la portada. */
+    .boton--cotizar { background: var(--blue); color: #fff; }
+    .boton--cotizar .boton__titulo { text-shadow: 2px 2px 0 var(--ink); }
+    .boton--cotizar .boton__sub { color: #fff; }
     .boton--cotizar .boton__flecha { color: #fff; }
 
-    .boton--wa { border-color: rgba(37,211,102,.28); background: rgba(37,211,102,.07); }
-    .boton--wa:hover { background: rgba(37,211,102,.12); border-color: rgba(37,211,102,.45); }
-    .boton--wa .boton__icono { background: rgba(37,211,102,.16); }
+    .boton--wa .boton__titulo { font-size: 1rem; }
+    /* El de Navidad es largo: un poco mas chico y en dos lineas parejas, sin una palabra sola abajo. */
+    .boton--campana .boton__titulo { font-size: 1.2rem; text-wrap: balance; }
 
     /* Campana: nace con [hidden] y la muestra /assets/js/campana.js solo dentro de
-       la ventana (05-10 al 12-10-2026 23:59). El !important es porque `hidden`
-       es el contrato con el script: ninguna regla de layout puede ganarle
-       (un display:flex propio pesa lo mismo que el [hidden] del navegador y
-       ganaria por orden). */
+       la ventana de la campana. El !important es porque `hidden` es el contrato
+       con el script: ninguna regla de layout puede ganarle (un display:flex
+       propio pesa lo mismo que el [hidden] del navegador y ganaria por orden). */
     [data-campana][hidden], [data-campana-normal][hidden] { display: none !important; }
 
     .boton--campana {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #E9C55A 0%, #D4AF37 55%, #B8912A 100%);
-      border-color: transparent;
-      color: #0A1428;
-      box-shadow: 0 10px 30px rgba(212,175,55,.32);
+      background: var(--amber);
+      color: var(--ink);
     }
-    .boton--campana:hover { background: linear-gradient(135deg, #F0D06C 0%, #DDB942 55%, #C29A2E 100%); border-color: transparent; box-shadow: 0 14px 36px rgba(212,175,55,.42); }
     .boton--campana::after {
       /* brillo que cruza una vez cada tanto: senal de "oferta viva" */
       content: '';
       position: absolute; top: 0; bottom: 0; left: -40%;
       width: 35%;
-      background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
       transform: skewX(-18deg);
       animation: brillo 4.5s ease-in-out 1.2s infinite;
       pointer-events: none;
     }
     @keyframes brillo { 0% { left: -40%; } 30%, 100% { left: 130%; } }
-    .boton--campana .boton__icono { background: rgba(10,20,40,.14); }
-    .boton--campana .boton__titulo { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #0A1428; }
-    .boton--campana .boton__sub { color: rgba(10,20,40,.8); font-weight: 600; }
-    .boton--campana .boton__flecha { color: #0A1428; }
-    .boton--campana .boton__sub { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; }
+    .boton--campana .boton__icono { background: var(--paper); border: 2px solid var(--ink); }
+    .boton--campana .boton__sub { color: var(--ink); font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; }
     .campana-pill {
       display: inline-block;
-      padding: .06rem .5rem;
-      border-radius: 999px;
-      background: rgba(10,20,40,.16);
+      padding: .1rem .5rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--amber);
       font-size: .7rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
+      transform: rotate(-2deg);
     }
 
     /* ── Secciones ── */
-    .seccion { margin-top: 2rem; }
+    .seccion { margin-top: 2.3rem; }
     .seccion__cabeza {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: .75rem;
-      margin-bottom: .8rem;
+      margin-bottom: .9rem;
     }
     .seccion__titulo {
-      font-family: 'Montserrat', sans-serif;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .12em;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.55rem;
+      letter-spacing: .01em;
+      line-height: 1;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--ink);
+      text-shadow: 2px 2px 0 var(--amber);
     }
     .seccion__link {
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--blue-2);
-      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--blue);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
       white-space: nowrap;
     }
-    .seccion__link:hover { color: #93C5FD; text-decoration: underline; text-underline-offset: 3px; }
+    .seccion__link:hover { color: var(--blue-t); }
 
     /* ── Trabajos recientes: tira horizontal ── */
     .tira {
       display: flex;
-      gap: .75rem;
+      gap: .9rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: 1rem;
-      padding: .15rem 1rem .9rem;
+      /* arriba y abajo hay aire para la sombra dura y para el salto del hover */
+      padding: .45rem 1rem 1.1rem;
       margin: 0 -1rem;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,.15) transparent;
+      scrollbar-color: rgba(10,20,40,.3) transparent;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
     }
     .tira::-webkit-scrollbar { height: 4px; }
-    .tira::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+    .tira::-webkit-scrollbar-thumb { background: rgba(10,20,40,.3); border-radius: 4px; }
 
     .caso {
       flex: 0 0 236px;
       scroll-snap-align: start;
-      border-radius: 14px;
+      border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--bg-2);
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 5px 5px 0 var(--amber);
       text-decoration: none;
-      color: var(--white);
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      color: var(--ink);
+      transition: transform 140ms ease, box-shadow 140ms ease;
     }
-    .caso:hover { transform: translateY(-3px); border-color: rgba(59,130,246,.45); box-shadow: 0 14px 30px rgba(0,0,0,.4); }
-    .caso:active { transform: scale(.985); }
+    .caso:nth-child(3n+2) { box-shadow: 5px 5px 0 var(--blue); }
+    .caso:nth-child(3n) { box-shadow: 5px 5px 0 var(--ink); }
+    .caso:hover { transform: translate(-3px, -3px); }
+    .caso:active { transform: translate(2px, 2px); }
     .caso, .caso__media, .caso__cuerpo { display: block; }
-    .caso__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1a30; }
+    .caso__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream); border-bottom: 2px solid var(--ink); }
     .caso__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms ease; }
     .caso:hover .caso__media img { transform: scale(1.04); }
-    .caso__media::after {
-      content: '';
-      position: absolute; inset: auto 0 0 0; height: 40%;
-      background: linear-gradient(to top, rgba(14,27,52,.85), transparent);
-      pointer-events: none;
-    }
-    .caso__cuerpo { padding: .7rem .85rem .8rem; }
+    .caso__cuerpo { padding: .7rem .85rem .85rem; }
     .caso__tipo {
       display: inline-block;
       font-size: .66rem;
-      font-weight: 600;
-      letter-spacing: .05em;
+      font-weight: 800;
+      letter-spacing: .06em;
       text-transform: uppercase;
-      color: #93C5FD;
+      color: var(--blue-t);
     }
-    .caso__nombre { display: block; margin-top: .15rem; font-weight: 600; font-size: .92rem; }
-    .caso__ver { display: block; margin-top: .25rem; font-size: .74rem; color: var(--gray); }
+    .caso__nombre {
+      display: block;
+      margin-top: .2rem;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      line-height: 1;
+      letter-spacing: .01em;
+    }
+    .caso__ver { display: block; margin-top: .4rem; font-size: .76rem; font-weight: 700; color: var(--text); }
 
     .caso--todos {
       display: flex;
@@ -348,122 +364,136 @@
       gap: .4rem;
       text-align: center;
       padding: 1rem;
-      background: linear-gradient(160deg, rgba(37,99,235,.18), rgba(37,99,235,.04));
-      border-color: rgba(59,130,246,.3);
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 5px 5px 0 var(--ink);
       flex-basis: 160px;
     }
-    .caso--todos strong { font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--white); }
-    .caso--todos span { font-size: .82rem; color: var(--gray); }
+    .caso--todos:nth-child(3n+2), .caso--todos:nth-child(3n) { box-shadow: 5px 5px 0 var(--ink); }
+    .caso--todos strong {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: 2.6rem; line-height: 1; color: #fff; text-shadow: 3px 3px 0 var(--ink);
+    }
+    .caso--todos span { font-size: .82rem; font-weight: 700; color: #fff; }
 
     /* ── Escalera de precios ── */
-    .precios { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .precios { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
     .precio {
       display: block;
       padding: .85rem .9rem;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--card);
+      border-radius: var(--radius);
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
       text-decoration: none;
-      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
-    .precio:hover { transform: translateY(-2px); border-color: rgba(59,130,246,.4); background: rgba(255,255,255,.055); }
-    .precio:active { transform: scale(.985); }
-    .precio__tipo { display: block; font-size: .8rem; color: var(--gray); }
-    .precio__desde { display: block; margin-top: .3rem; font-size: .68rem; color: var(--gray-2); letter-spacing: .04em; text-transform: uppercase; }
+    .precio:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .precio:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .precio__tipo { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); }
+    .precio__desde { display: block; margin-top: .3rem; font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
     .precio__monto {
       display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1.35rem;
-      line-height: 1.1;
-      color: var(--white);
+      margin-top: .1rem;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.05;
+      color: var(--ink);
       white-space: nowrap;
     }
-    .precio__monto small { font-size: .7em; font-weight: 700; color: var(--gray); }
-    .precio__antes { font-size: .72em; font-weight: 700; color: var(--gray-2); text-decoration: line-through; margin-right: .3rem; }
-    .precio__campana { color: var(--gold); }
-    .precio__campana small { color: var(--gold-2); }
+    .precio__monto small { font-size: .62em; color: var(--muted); }
+    .precio__antes { font-size: .62em; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; margin-right: .3rem; }
+    .precio__campana { color: var(--blue-t); }
+    .precio__campana small { color: var(--blue-t); }
     .precio__sello {
       display: inline-block;
-      margin-left: .3rem;
-      padding: 0 .4rem;
-      border-radius: 6px;
-      background: rgba(212,175,55,.16);
-      color: var(--gold-2);
-      font-size: .62rem;
-      font-weight: 700;
+      margin-left: .35rem;
+      padding: .05rem .4rem;
+      border-radius: 5px;
+      background: var(--rojo);
+      color: #fff;
+      font-size: .6rem;
+      font-weight: 800;
       letter-spacing: .06em;
       text-transform: uppercase;
       vertical-align: middle;
     }
     .nota {
-      margin-top: .7rem;
-      font-size: .76rem;
-      color: var(--gray);
+      margin-top: .9rem;
+      font-size: .78rem;
+      color: var(--text);
       line-height: 1.45;
     }
-    .nota a { color: var(--blue-2); font-weight: 600; text-decoration: none; }
-    .nota a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .nota a {
+      color: var(--ink); font-weight: 800;
+      text-decoration: underline; text-decoration-color: var(--blue);
+      text-decoration-thickness: 2px; text-underline-offset: 3px;
+    }
+    .nota a:hover { color: var(--blue-t); }
 
     /* ── Mas formas de contacto ── */
-    .secundarios { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .secundarios { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
     .secundario {
       display: flex;
       align-items: center;
       gap: .6rem;
       min-height: 54px;
       padding: .6rem .8rem;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--white);
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
       text-decoration: none;
       font-family: inherit;
       font-size: .84rem;
-      font-weight: 500;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
-    .secundario:hover { transform: translateY(-2px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
-    .secundario:active { transform: scale(.985); }
+    .secundario:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .secundario:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
     .secundario svg { flex-shrink: 0; }
     .secundario span { min-width: 0; line-height: 1.25; }
 
     /* ── Redes ── */
-    .redes { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+    .redes { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; }
     .red {
       width: 50px; height: 50px;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      color: var(--white);
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
+      transition: transform 120ms ease, background 120ms ease, color 120ms ease, box-shadow 120ms ease;
     }
     .red svg { display: block; fill: currentColor; }
-    .red:hover { transform: translateY(-3px); border-color: transparent; }
-    .red:active { transform: scale(.94); }
-    .red--ig:hover { background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%); box-shadow: 0 8px 22px rgba(253,29,29,.3); }
-    .red--tt:hover { background: #010101; box-shadow: 0 8px 22px rgba(0,0,0,.5), -2px -2px 0 rgba(37,244,238,.5), 2px 2px 0 rgba(254,44,85,.5); }
-    .red--yt:hover { background: #FF0000; box-shadow: 0 8px 22px rgba(255,0,0,.3); }
-    .red--fb:hover { background: #1877F2; box-shadow: 0 8px 22px rgba(24,119,242,.35); }
-    .red--li:hover { background: #0A66C2; box-shadow: 0 8px 22px rgba(10,102,194,.35); }
-    .redes__handle { margin-top: .65rem; text-align: center; font-size: .8rem; color: var(--gray); }
-    .redes__handle strong { color: var(--white); font-weight: 600; }
+    .red:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); color: #fff; }
+    .red:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .red--ig:hover { background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%); }
+    .red--tt:hover { background: #010101; }
+    .red--yt:hover { background: #FF0000; }
+    .red--fb:hover { background: #1877F2; }
+    .red--li:hover { background: #0A66C2; }
+    .redes__handle { margin-top: .8rem; text-align: center; font-size: .8rem; color: var(--text); }
+    .redes__handle strong { color: var(--ink); font-weight: 800; }
 
     /* ── Pie ── */
     .pie {
-      margin-top: 2.2rem;
+      margin-top: 2.4rem;
       padding-top: 1.1rem;
-      border-top: 1px solid var(--line);
+      border-top: 2px solid var(--ink);
       text-align: center;
       font-size: .76rem;
-      color: var(--gray-2);
+      color: var(--muted);
       line-height: 1.7;
     }
-    .pie a { color: var(--gray); text-decoration: none; }
-    .pie a:hover { color: var(--white); }
+    .pie a { color: var(--ink); font-weight: 700; text-decoration: none; }
+    .pie a:hover { color: var(--blue-t); text-decoration: underline; }
 
     /* Toast clipboard */
     .toast {
@@ -471,13 +501,14 @@
       bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%) translateY(1rem);
-      background: #1e3a5f;
-      color: #fff;
+      background: var(--ink);
+      color: var(--amber);
       padding: .6rem 1.2rem;
-      border-radius: 999px;
+      border-radius: 12px;
       font-size: .85rem;
-      font-weight: 500;
-      border: 1px solid rgba(37,99,235,.35);
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--amber);
       opacity: 0;
       transition: opacity 200ms ease, transform 200ms ease;
       pointer-events: none;
@@ -508,8 +539,10 @@
       body { padding-left: .75rem; padding-right: .75rem; }
       .tira { margin: 0 -.75rem; padding-left: .75rem; padding-right: .75rem; scroll-padding-inline: .75rem; }
       .boton { gap: .7rem; padding: .75rem .85rem; }
-      .header h1 { font-size: 1.3rem; }
-      .precio__monto { font-size: 1.2rem; }
+      .header h1 { font-size: 2.2rem; }
+      .boton--cotizar .boton__titulo { font-size: 1.18rem; }
+      .boton--campana .boton__titulo { font-size: 1.08rem; }
+      .precio__monto { font-size: 1.5rem; }
       .secundario { font-size: .8rem; }
     }
 
@@ -651,11 +684,11 @@
     <section class="seccion reveal" style="--i:6" aria-label="Más formas de contacto">
       <div class="secundarios">
         <a class="secundario" href="/contacto/">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           <span>Cuéntanos tu proyecto</span>
         </a>
         <button type="button" class="secundario" onclick="copyEmail()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 7 10-7"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 7 10-7"/></svg>
           <span>Copiar email</span>
         </button>
       </div>
@@ -734,7 +767,7 @@
       }
     }
   </script>
-  <script src="/assets/js/chat-widget.js?v=20261116-movil" defer></script>
+  <script src="/assets/js/chat-widget.js?v=20261130-3d" defer></script>
   <script>
     /* GoGoDevS Tree: cada boton que se aprieta en esta pagina se manda a GA4
        como evento "tree_click" con el parametro "destino" (whatsapp,

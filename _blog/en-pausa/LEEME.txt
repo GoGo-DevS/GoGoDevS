@@ -12,3 +12,11 @@ no se publica.
   10-11-2026: texto corregido al modelo de la regla (servidor y dominio a
   nombre del cliente, pagados directo al proveedor; administrarlos va en la
   mantencion). Sigue en pausa: falta que Diego lo revise y le ponga fecha.
+
+2026-11-19-desarrollador-freelance-o-empresa.html (pausado el 21-12-2026)
+  Recomienda "Todo a tu nombre: dominio, hosting, codigo y cuentas de Google"
+  y marca como alerta que el proveedor deje el hosting a su nombre. Eso calza
+  con lo que publica hoy /servicios/mantencion-web/ y /legal/terminos/, pero
+  choca con la regla de Diego del 10-12 (con mantencion, el servidor va en la
+  cuenta de GoGoDevS). Vuelve a _blog/programados/ con fecha nueva cuando Diego
+  decida que modelo se publica, junto con el articulo de hosting.

@@ -20,3 +20,9 @@ no se publica.
   choca con la regla de Diego del 10-12 (con mantencion, el servidor va en la
   cuenta de GoGoDevS). Vuelve a _blog/programados/ con fecha nueva cuando Diego
   decida que modelo se publica, junto con el articulo de hosting.
+
+21-12-2026: Diego confirmo el modelo (con mantencion, servidor en la cuenta de
+  GoGoDevS y su costo en la cuota; sin mantencion, todo a nombre del cliente;
+  dominio siempre del cliente; mantencion anual mas barata). Los dos articulos
+  se corrigieron a ese modelo y volvieron a _blog/programados/:
+  hosting 2027-01-29 y freelance 2027-02-02.

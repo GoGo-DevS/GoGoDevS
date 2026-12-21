@@ -3300,3 +3300,27 @@ html.historia-viva .historia__velo { top: calc(min(100vh - var(--header-h), 2400
   html.historia-viva .historia__lienzo { height: min(calc(100lvh - var(--header-h)), 2400px); }
   html.historia-viva .historia__velo { top: calc(min(100lvh - var(--header-h), 2400px) - 8rem); }
 }
+
+/* =========================================================
+   ENTRADA ATADA AL SCROLL EN CELULAR (21-12-2026)
+   =========================================================
+   main.js le pone .gg-entra-scroll a cada bloque que entra (solo celular, solo
+   si el navegador soporta animation-timeline y la persona no pidio menos
+   movimiento). El bloque ya esta en su estado visible; la animacion solo le suma
+   el recorrido mientras cruza los primeros 200 px de la pantalla. translate y
+   scale son propiedades sueltas: se suman al transform propio del elemento en vez
+   de pisarlo. Sin soporte, la clase no existe y nada de esto aplica. */
+@keyframes gg-entra-scroll {
+  from { opacity: 0.08; translate: 0 38px; scale: 0.96; }
+  to   { opacity: 1;    translate: 0 0;    scale: 1; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gg-entra-scroll {
+      transition-delay: 0s;
+      animation: gg-entra-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+  }
+}

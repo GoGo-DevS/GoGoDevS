@@ -191,6 +191,39 @@ const setActiveSectionLink = () => {
 const pantallaChica = window.matchMedia("(max-width: 768px)").matches;
 const margenEntrada = pantallaChica ? "0px 0px 25% 0px" : "0px";
 
+/* CELULAR (21-12-2026). El arreglo de arriba tenia un costo: como cada bloque
+   entraba un cuarto de pantalla ANTES de llegar, en el telefono nadie veia una
+   sola entrada ("en el telefono no se aprecian las animaciones", Diego). Donde el
+   navegador sabe atar una animacion al scroll (Chrome 115+ en Android, Safari 26)
+   la entrada sigue al dedo: el bloque sube y aparece MIENTRAS entra a la pantalla.
+   Nunca llega tarde, asi que no vuelven los huecos vacios del 16-11, y el
+   movimiento se ve. Va en el hilo de composicion (opacity y translate): no le
+   cuesta al scroll. Lo demas (escritorio, iPhone viejo, Firefox) sigue igual.
+   Solo bloques cuyo scroll es el de la pagina: dentro de un carrusel o de una
+   caja con overflow la linea de tiempo seria la de esa caja, que no se mueve
+   en vertical, y la entrada quedaria congelada. */
+const entradaConScroll =
+  pantallaChica &&
+  !prefersReducedMotion.matches &&
+  !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
+// Revisa la caja dada y sus ancestros (el overflow PROPIO del bloque no importa).
+const scrollDeLaPagina = (desde) => {
+  for (let p = desde; p && p !== document.documentElement; p = p.parentElement) {
+    const s = getComputedStyle(p);
+    if (!/^(visible|clip)$/.test(s.overflowX) || !/^(visible|clip)$/.test(s.overflowY)) {
+      // El body con overflow-x se propaga a la ventana: no es una caja propia.
+      if (p === document.body && getComputedStyle(document.documentElement).overflowX === "visible") continue;
+      return false;
+    }
+  }
+  return true;
+};
+const atarAlScroll = (el) => {
+  if (!entradaConScroll || !scrollDeLaPagina(el.parentElement)) return false;
+  el.classList.add("is-visible", "gg-entra-scroll");
+  return true;
+};
+
 if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -210,6 +243,7 @@ if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   revealItems.forEach((item, index) => {
     item.classList.add("reveal");
     item.style.setProperty("--reveal-delay", pantallaChica ? "0ms" : `${Math.min(index * 70, 320)}ms`);
+    if (atarAlScroll(item)) return;
     observer.observe(item);
   });
 } else {
@@ -615,7 +649,16 @@ if (cascadaBloques.length) {
         ? { threshold: 0, rootMargin: margenEntrada }
         : { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
     );
-    cascadaBloques.forEach((b) => obsCascada.observe(b));
+    cascadaBloques.forEach((b) => {
+      // El bloque entero queda visible y cada hijo entra con su propio scroll:
+      // en una columna eso ya es escalonado, sin retrasos.
+      if (entradaConScroll && scrollDeLaPagina(b)) {
+        b.classList.add("is-visible");
+        Array.from(b.children).forEach((hijo) => hijo.classList.add("gg-entra-scroll"));
+        return;
+      }
+      obsCascada.observe(b);
+    });
   }
 }
 

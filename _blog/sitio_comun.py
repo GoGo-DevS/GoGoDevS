@@ -29,7 +29,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # guardado sigue con el viejo: la portada nueva saldria sin sus estilos.
 # 20-12-2026: fuente de reserva ajustada en todas las declaraciones de Montserrat (CLS de la portada).
 # 20-12-2026 (tarde): contrastes del footer y del skip-link, y fuera el grano.
-CSS_VERSION = "20261220-contraste"
+# 21-12-2026: entrada atada al scroll en celular (.gg-entra-scroll, con main.js?v=20261221-scroll).
+CSS_VERSION = "20261221-scroll"
 # Los scripts se versionan igual que el CSS: medicion.js iba SIN versión, y el
 # navegador que lo tenía guardado seguía midiendo sin pedir consentimiento.
 # 11-11-2026: medicion.js expone window.gtag con consentimiento (el tree_click

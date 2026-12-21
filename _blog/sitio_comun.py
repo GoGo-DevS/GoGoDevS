@@ -40,7 +40,7 @@ JS_VERSION = {"medicion.js": "20261116-movil", "chat-widget.js": "20261130-3d"}
 # Va DESPUES de style.css en cada pagina que lo carga, salvo la portada, que tiene su hoja.
 # 20-12-2026: identidad sticker al final de tema-claro.css (y Anton en la fuente de cada pagina).
 # 20-12-2026 (tarde): gris suave y texto del CTA azul con contraste AA.
-TEMA_VERSION = "20261220-contraste"
+TEMA_VERSION = "20261221-casos"
 TEMA_LINK = '<link rel="stylesheet" href="/assets/css/tema-claro.css?v=%s">' % TEMA_VERSION
 TEMA_RE = re.compile(r'\r?\n?[ \t]*<link rel="stylesheet" href="/assets/css/tema-claro\.css(?:\?v=[0-9A-Za-z_-]+)?">')
 STYLE_LINK_RE = re.compile(r'([ \t]*)(<link[^>]*href="/?assets/css/style\.css\?v=[0-9A-Za-z_-]+"[^>]*>)(\r?\n)?')
@@ -61,6 +61,7 @@ def con_tema_claro(texto):
 CASOS = [
     ("medina4x4", "Medina4x4", "tienda online de repuestos 4x4"),
     ("villarreal", "Comercial Villarreal", "ecommerce de repuestos automotrices"),
+    ("ruta-motors", "Ruta Motors", "catálogo web para automotora de camionetas"),
     ("popi", "Popi Uniformes Clínicos", "ecommerce de uniformes clínicos"),
     ("dulcecita", "Dulcecita", "tienda online de repostería"),
     ("punto-parcelas", "Punto Parcelas", "página web para venta de parcelas"),
@@ -70,6 +71,7 @@ CASOS = [
     ("voa-chile", "VOA Chile", "página web de transporte y turismo"),
     ("travesia-logistica", "Travesía Logística", "página web para empresa de logística"),
     ("fco-climatizacion", "FCO Climatización", "página web para empresa de climatización"),
+    ("mida", "MIDA", "página web para mantención de salas de bombas y calderas"),
     ("sindicato-aza", "Sindicato AZA", "sitio web para sindicato"),
     ("la-dolce-mammina", "La Dolce Mammina", "sitio web para marca gastronómica"),
     ("max-services-spa", "MAX SERVICES SPA", "sitio web corporativo de servicios"),
@@ -116,6 +118,9 @@ RUBROS = [
     ("sindicatos", "Sitio web para sindicatos", ["sindicato-aza"], "sitio-web-para-sindicatos"),
     ("estudio-de-tatuajes", "Página web para estudio de tatuajes", ["puas-tatuajes"], None),
     ("seguridad", "Plataforma web para empresa de seguridad", ["saferoom"], None),
+    # 21-12-2026: casos nuevos, sin guia del blog todavia.
+    ("automotoras", "Catálogo web para automotoras", ["ruta-motors"], None),
+    ("mantencion-industrial", "Página web para empresas de mantención industrial", ["mida"], None),
 ]
 HUB = "paginas-web-por-rubro"
 HUB_H1 = "Páginas web por rubro"

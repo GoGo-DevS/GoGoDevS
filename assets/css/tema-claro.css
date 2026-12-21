@@ -290,7 +290,8 @@ body:not(.portada-clara) :is(.service-card, .project-card, .case-card, .svc-card
 }
 body:not(.portada-clara) :is(.hero-card, .contact-form-card) { box-shadow: 8px 8px 0 var(--st-blue); }
 body:not(.portada-clara) :is(.service-card__icon, .svc-card__icon) { background: var(--st-ink); color: var(--st-amber); border-radius: 10px; }
-body:not(.portada-clara) :is(.blog-card__tag, .blog-featured__tag, .case-card__tag) { color: var(--st-blue); }
+/* 21-12-2026: #2563EB sobre la pastilla con tinte azul daba 4,3:1 (AA pide 4,5). #1D4ED8 da mas de 6. */
+body:not(.portada-clara) :is(.blog-card__tag, .blog-featured__tag, .case-card__tag) { color: #1D4ED8; }
 body:not(.portada-clara) :is(.case-card__media, .blog-card__media, .blog-featured__media) { border-bottom: 2px solid var(--st-ink); }
 
 /* Preguntas frecuentes */

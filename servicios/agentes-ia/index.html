@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agentes de IA para empresas en Chile desde 2,5 UF al mes | GoGoDevS</title>
-  <meta name="description" content="Agentes de IA que responden a tus clientes por WhatsApp o correo, siguen tus cotizaciones y recuerdan tus cobros. Implementación desde 6 UF y 2,5 UF al mes por agente.">
+  <meta name="description" content="Agentes de IA que responden por WhatsApp o correo, siguen cotizaciones y recuerdan cobros. Desde 6 UF de implementación y 2,5 UF al mes por agente.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="GoGoDevS">
   <meta name="theme-color" content="#0A1428">
@@ -89,6 +89,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Cuánto cuesta un agente de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En GoGoDevS, desde 6 UF de implementación, que se paga una sola vez, y 2,5 UF al mes por cada agente, con un tope de consumo escrito en la propuesta. Cada agente se cotiza por separado: puedes partir con uno y sumar los otros después."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Qué pasa si el agente no sabe la respuesta?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -108,7 +116,7 @@
       "name": "Funciona con mi número de WhatsApp?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Trabajamos con WhatsApp Business conectado a la plataforma oficial de Meta, así tu número no corre riesgo por usar programas no autorizados. Revisamos contigo si conviene conectar tu número actual o uno nuevo. También puede atender por correo o por el chat de tu página."
+        "text": "Trabajamos con la API oficial de WhatsApp Business, la plataforma de Meta para empresas, así tu número no corre riesgo por usar programas no autorizados. Revisamos contigo si conviene conectar tu número actual o uno nuevo. También puede atender por correo o por el chat de tu página."
       }
     },
     {
@@ -160,8 +168,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://www.gogodevs.cl/servicios/agentes-ia/#servicio",
   "name": "Agentes de IA para empresas",
-  "serviceType": "Agentes de inteligencia artificial para atención, seguimiento y cobranza",
+  "serviceType": "Agentes de inteligencia artificial para atención, seguimiento de cotizaciones y cobranza",
+  "description": "Agentes de IA que responden a los clientes por WhatsApp, correo o chat web, hacen seguimiento de cotizaciones y recuerdan cobros. GoGoDevS los arma con la información del negocio y los opera cada mes por una cuota fija por agente.",
   "provider": {
     "@id": "https://www.gogodevs.cl/#organization"
   },
@@ -169,7 +179,59 @@
     "@type": "Country",
     "name": "Chile"
   },
-  "url": "https://www.gogodevs.cl/servicios/agentes-ia/"
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Empresas y pymes"
+  },
+  "url": "https://www.gogodevs.cl/servicios/agentes-ia/",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.gogodevs.cl/servicios/agentes-ia/#precios",
+    "priceCurrency": "CLF",
+    "priceSpecification": [
+      {
+        "@type": "PriceSpecification",
+        "name": "Implementación por agente, pago único",
+        "minPrice": 6,
+        "priceCurrency": "CLF"
+      },
+      {
+        "@type": "UnitPriceSpecification",
+        "name": "Cuota mensual por agente",
+        "minPrice": 2.5,
+        "priceCurrency": "CLF",
+        "unitCode": "MON",
+        "unitText": "mes"
+      }
+    ]
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Agentes de IA de GoGoDevS",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Agente de IA que responde en WhatsApp, correo o chat web"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Agente de IA de seguimiento de cotizaciones"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Agente de IA de cobranza"
+        }
+      }
+    ]
+  }
 }
   </script>
 <!-- campana-temprano --><script>(function(){var d=new Date(),h=document.documentElement;if(d>=new Date("2026-11-16T00:00:00-03:00")&&d<=new Date("2026-12-26T23:59:59-03:00"))h.classList.add("tema-navidad");if(d>=new Date("2026-11-17T00:00:00-03:00")&&d<=new Date("2026-12-24T23:59:59-03:00"))h.classList.add("campana-activa");})();</script><!-- /campana-temprano --></head>
@@ -214,7 +276,7 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <span class="eyebrow">Agentes de IA</span>
-          <h1 id="page-title">Agentes de IA que responden a tus clientes, siguen tus cotizaciones y recuerdan tus cobros</h1>
+          <h1 id="page-title">Agentes de IA para empresas: responden a tus clientes, siguen cotizaciones y recuerdan cobros</h1>
           <p class="hero__text">
             Armamos el agente con la información de tu negocio, lo dejamos andando y lo operamos cada mes. Tú apruebas desde el celular lo que se sale de lo normal y pagas una cuota fija por agente, sin aprender a usar ninguna herramienta.
           </p>
@@ -260,13 +322,13 @@
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Los agentes y su precio</span>
-          <h2 id="agentes-title">Elige uno para partir y suma los otros cuando te convenza</h2>
-          <p>Cada agente se cotiza por separado. La implementación se paga una vez; la cuota mensual cubre la operación y tiene un tope de consumo escrito en la propuesta.</p>
+          <h2 id="agentes-title">Cuánto cuesta un agente de IA</h2>
+          <p>Elige uno para partir y suma los otros cuando te convenza. Cada agente se cotiza por separado: la implementación se paga una vez y la cuota mensual cubre la operación, con un tope de consumo escrito en la propuesta.</p>
         </div>
         <div class="services-grid" data-cascada="0.07">
           <article class="service-card">
             <div class="service-card__icon" aria-hidden="true">01</div>
-            <h3>Agente que responde</h3>
+            <h3>Agente que responde en WhatsApp, correo o chat web</h3>
             <p>Contesta las preguntas de siempre por WhatsApp, correo o el chat de tu página, de día y de noche.</p>
             <ul class="ag-lista">
               <li>Usa solo tu información: precios, horarios, servicios y condiciones.</li>
@@ -305,8 +367,8 @@
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Comparación</span>
-          <h2 id="comparar-title">Agente de IA, chatbot de menú o hacerlo a mano</h2>
-          <p>Un chatbot de menú obliga al cliente a elegir entre botones. Un agente entiende lo que el cliente escribe con sus palabras y sabe cuándo pasarte la conversación.</p>
+          <h2 id="comparar-title">Qué es un agente de IA y en qué se diferencia de un chatbot</h2>
+          <p>Un agente de IA es un programa que entiende lo que el cliente escribe con sus palabras, responde con la información de tu negocio y hace la tarea que le toca: contestar, anotar los datos, volver a escribir el día acordado o pasarte la conversación. Un chatbot de menú obliga al cliente a elegir entre botones y no distingue lo delicado.</p>
         </div>
         <div class="ag-tabla-wrap">
           <table class="ag-tabla">
@@ -385,6 +447,10 @@
         </div>
         <div class="faq-list">
           <details class="faq-item">
+            <summary>Cuánto cuesta un agente de IA?</summary>
+            <p>En GoGoDevS, desde 6 UF de implementación, que se paga una sola vez, y 2,5 UF al mes por cada agente, con un tope de consumo escrito en la propuesta. Cada agente se cotiza por separado: puedes partir con uno y sumar los otros después.</p>
+          </details>
+          <details class="faq-item">
             <summary>Qué pasa si el agente no sabe la respuesta?</summary>
             <p>Le dice al cliente que una persona le va a responder y te pasa la conversación con un aviso al celular. No improvisa: lo que no está en la información que cargaste, lo deriva.</p>
           </details>
@@ -394,7 +460,7 @@
           </details>
           <details class="faq-item">
             <summary>Funciona con mi número de WhatsApp?</summary>
-            <p>Trabajamos con WhatsApp Business conectado a la plataforma oficial de Meta, así tu número no corre riesgo por usar programas no autorizados. Revisamos contigo si conviene conectar tu número actual o uno nuevo. También puede atender por correo o por el chat de tu página.</p>
+            <p>Trabajamos con la API oficial de WhatsApp Business, la plataforma de Meta para empresas, así tu número no corre riesgo por usar programas no autorizados. Revisamos contigo si conviene conectar tu número actual o uno nuevo. También puede atender por correo o por el chat de tu página.</p>
           </details>
           <details class="faq-item">
             <summary>Qué incluye la cuota mensual?</summary>

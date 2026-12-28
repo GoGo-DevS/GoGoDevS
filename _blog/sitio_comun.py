@@ -84,6 +84,7 @@ SERVICIOS = [
     ("sistemas-a-medida", "Sistemas a medida"),
     ("apps-a-medida", "Apps a medida"),
     ("automatizacion-de-procesos", "Automatización de procesos"),
+    ("agentes-ia", "Agentes de IA"),  # 28-12-2026: agentes con cuota mensual (motor A)
     ("integraciones", "Integraciones de pago"),
     ("mantencion-web", "Mantención web"),
     ("webs-con-animacion-3d", "Webs con animación 3D"),

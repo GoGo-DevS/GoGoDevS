@@ -330,3 +330,10 @@ body:not(.portada-clara) :is(.contact, .cta-inner) .section-heading h2 { color: 
 body:not(.portada-clara) :is(.contact, .cta-inner) :is(.section-heading p, p) { color: #FFFFFF; } /* #E4ECFF daba 4,4:1 */
 body:not(.portada-clara) :is(.contact, .cta-inner) a:not(.button) { color: #fff; }
 body:not(.portada-clara) :is(.contact, .cta-inner) :is(.button--primary, .button--blue) { background: var(--st-amber); color: var(--st-ink); }
+
+/* 01-01-2027: cifras grandes en "Resultados medidos" de /proyectos/ */
+body:not(.portada-clara) .tech-card .tech-card__label.resultado-cifra {
+  font-family: 'Anton', Impact, sans-serif; font-weight: 400; letter-spacing: 0.01em;
+  font-size: clamp(2.2rem, 3.2vw, 3rem); line-height: 1.05;
+  color: var(--st-blue); margin-bottom: 0.6rem;
+}
